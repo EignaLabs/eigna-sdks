@@ -1,0 +1,24 @@
+[package]
+name = "eigna-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "Official Rust SDK for Eigna (REST, Realtime WebSockets, and buffa Protobuf v3)."
+license = "Apache-2.0"
+repository = "https://github.com/EignaLabs/eigna-sdks"
+
+[dependencies]
+buffa = { version = "0.9.2", features = ["json"] }
+buffa-types = { version = "0.9.2", features = ["json"] }
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "time"] }
+tokio-tungstenite = { version = "0.26", features = ["rustls-tls-webpki-roots"] }
+uuid = { version = "1", features = ["v4"] }
+
+[build-dependencies]
+buffa-build = "0.9.2"
+protoc-bin-vendored = "3"
+serde_json = "1.0"

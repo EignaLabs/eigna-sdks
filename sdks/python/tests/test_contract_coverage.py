@@ -1,0 +1,208 @@
+"""Contract coverage unit tests for eigna-sdk (100% REST, AsyncAPI, and Protobuf)."""
+
+from __future__ import annotations
+
+import json
+import re
+import unittest
+import urllib.parse
+from pathlib import Path
+from typing import Any
+
+from eigna_sdk import (
+    ASYNCAPI_CHANNELS,
+    OPENAPI_OPERATION_SPECS,
+    AsyncEignaClient,
+    EignaClient,
+    HttpResponse,
+    proto_models,
+    resolve_operation_path,
+    rest_models,
+)
+
+CONTRACTS_DIR = Path(__file__).resolve().parents[3] / "contracts"
+HTTP_METHODS = ("get", "post", "put", "patch", "delete")
+MUTATING_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
+
+
+def _to_snake(name: str) -> str:
+    s = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", name)
+    s = re.sub(r"([A-Z]+)([A-Z][a-z])", r"\1_\2", s)
+    return re.sub(r"[^a-zA-Z0-9]+", "_", s).strip("_").lower()
+
+
+class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
+    def test_covers_all_143_schemas_and_11_proto_files(self) -> None:
+        openapi = json.loads(
+            (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        spec_schemas = tuple(sorted(openapi["components"]["schemas"].keys()))
+        self.assertEqual(len(spec_schemas), 143)
+        self.assertEqual(rest_models.OPENAPI_SCHEMA_NAMES, spec_schemas)
+
+        proto_files = sorted(
+            f"eigna/v1/{p.name}"
+            for p in (CONTRACTS_DIR / "proto" / "eigna" / "v1").glob("*.proto")
+        )
+        self.assertEqual(len(proto_files), 11)
+        self.assertEqual(list(proto_models.PROTO_FILES), proto_files)
+        self.assertGreater(len(proto_models.PROTO_MESSAGE_NAMES), 100)
+        self.assertGreater(len(proto_models.PROTO_ENUM_NAMES), 10)
+
+    def test_covers_and_mock_invokes_all_41_rest_operations_sync(self) -> None:
+        openapi = json.loads(
+            (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        spec_ops: list[tuple[str, str, str, bool]] = []
+        for path_template, path_item in openapi["paths"].items():
+            for method in HTTP_METHODS:
+                op = path_item.get(method)
+                if isinstance(op, dict) and op.get("operationId"):
+                    spec_ops.append(
+                        (
+                            str(op["operationId"]),
+                            method.upper(),
+                            path_template,
+                            "requestBody" in op,
+                        )
+                    )
+
+        self.assertEqual(len(spec_ops), 41)
+        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 41)
+        missing = [op_id for op_id, _, _, _ in spec_ops if op_id not in OPENAPI_OPERATION_SPECS]
+        self.assertEqual(missing, [])
+
+        recorded: list[tuple[str, str, dict[str, str], bytes | None]] = []
+
+        def fake_transport(
+            method: str, url: str, headers: dict[str, str], body: bytes | None
+        ) -> HttpResponse:
+            recorded.append((method, url, headers, body))
+            parsed = urllib.parse.urlsplit(url)
+            return HttpResponse(
+                status_code=200,
+                text=json.dumps({"ok": True, "method": method, "path": parsed.path}),
+            )
+
+        client = EignaClient(
+            bearer_token="py_contract_token",
+            pq_auth_header="eigna-pq-pop-v1 proof=py",
+            max_retries=0,
+            transport=fake_transport,
+        )
+
+        for op_id, method, path_template, has_body in spec_ops:
+            method_name = _to_snake(op_id)
+            fn = getattr(client.operations, method_name)
+            path_params = {
+                key: f"test_{key}" for key in re.findall(r"\{([^}]+)\}", path_template)
+            }
+            expected_path = resolve_operation_path(path_template, path_params)
+            res = fn(
+                path_params=path_params,
+                params={"contractTest": "1"},
+                json_body={"sample": op_id} if has_body else None,
+            )
+            self.assertTrue(res["ok"])
+            self.assertEqual(res["method"], method)
+            self.assertEqual(res["path"], expected_path)
+
+            req_method, req_url, req_headers, req_body = recorded[-1]
+            self.assertEqual(req_method, method)
+            self.assertIn("contractTest=1", req_url)
+            self.assertEqual(req_headers["Authorization"], "Bearer py_contract_token")
+            self.assertEqual(req_headers["X-Eigna-PQ-Auth"], "eigna-pq-pop-v1 proof=py")
+            if method in MUTATING_METHODS:
+                self.assertIn("Idempotency-Key", req_headers)
+            if has_body:
+                self.assertEqual(json.loads(req_body.decode("utf-8")), {"sample": op_id})
+
+        self.assertEqual(len(recorded), 41)
+
+    async def test_covers_and_mock_invokes_all_41_rest_operations_async(self) -> None:
+        recorded: list[str] = []
+
+        async def fake_async_transport(
+            method: str, url: str, headers: dict[str, str], body: bytes | None
+        ) -> HttpResponse:
+            recorded.append(f"{method} {urllib.parse.urlsplit(url).path}")
+            return HttpResponse(status_code=200, text='{"ok": true}')
+
+        async with AsyncEignaClient(
+            bearer_token="py_async_token",
+            max_retries=0,
+            transport=fake_async_transport,
+        ) as client:
+            for op_id, spec in OPENAPI_OPERATION_SPECS.items():
+                path_params = {p: f"test_{p}" for p in spec.path_params}
+                res = await client.call_operation(
+                    op_id,
+                    path_params=path_params,
+                    json_body={"sample": op_id} if spec.has_body else None,
+                )
+                self.assertTrue(res["ok"])
+
+        self.assertEqual(len(recorded), 41)
+
+    async def test_covers_and_mock_subscribes_all_15_asyncapi_channels(self) -> None:
+        asyncapi = json.loads(
+            (CONTRACTS_DIR / "eigna-realtime.asyncapi.json").read_text(encoding="utf-8")
+        )
+        spec_channels = sorted(asyncapi["channels"].keys())
+        self.assertEqual(len(spec_channels), 15)
+        self.assertEqual(list(ASYNCAPI_CHANNELS), spec_channels)
+
+        sent: list[str] = []
+        connected_headers: list[dict[str, str]] = []
+
+        class FakeWs:
+            async def send(self, payload: str) -> None:
+                sent.append(payload)
+
+            async def recv(self) -> str:
+                last = json.loads(sent[-1])
+                return json.dumps(
+                    {
+                        "type": "session.subscribed",
+                        "org_id": "org-acme",
+                        "channels": last["channels"],
+                        "current_sequence": len(sent),
+                    }
+                )
+
+            async def close(self) -> None:
+                return None
+
+        async def fake_connect(url: str, **kwargs: Any) -> FakeWs:
+            self.assertEqual(url, "wss://api.eigna.ai/v1/ws")
+            connected_headers.append(kwargs.get("additional_headers", {}))
+            return FakeWs()
+
+        client = EignaClient(
+            bearer_token="py_ws_token",
+            pq_auth_header="eigna-pq-pop-v1 proof=ws",
+        )
+        rt = client.realtime(connect_fn=fake_connect)
+        await rt.connect()
+        self.assertEqual(connected_headers[0]["Authorization"], "Bearer py_ws_token")
+        self.assertEqual(
+            connected_headers[0]["X-Eigna-PQ-Auth"], "eigna-pq-pop-v1 proof=ws"
+        )
+
+        for ch in spec_channels:
+            helper = getattr(rt.channels, f"subscribe_{_to_snake(ch)}")
+            await helper(last_sequence=3)
+            ack = await rt.receive()
+            self.assertEqual(ack["type"], "session.subscribed")
+            self.assertEqual(ack["channels"], [ch])
+
+        await rt.close()
+        self.assertEqual(len(sent), 15)
+
+
+if __name__ == "__main__":
+    unittest.main()

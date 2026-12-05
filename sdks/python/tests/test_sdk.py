@@ -1,0 +1,142 @@
+"""Unit tests for EignaClient, AsyncEignaClient, EignaRealtimeClient, and generated models."""
+
+from __future__ import annotations
+
+import json
+import unittest
+
+from eigna_sdk import (
+    DEFAULT_BASE_URL,
+    DEFAULT_WS_URL,
+    EignaApiError,
+    EignaClient,
+    HttpResponse,
+    build_subscribe_frame,
+    proto_models,
+    resolve_operation_path,
+    rest_models,
+)
+
+
+class TestEignaSdk(unittest.TestCase):
+    def test_default_endpoints(self) -> None:
+        client = EignaClient()
+        self.assertEqual(client.base_url, DEFAULT_BASE_URL)
+        self.assertEqual(client.base_url, "https://api.eigna.ai")
+        self.assertEqual(client.ws_url, DEFAULT_WS_URL)
+        self.assertEqual(client.ws_url, "wss://api.eigna.ai/v1/ws")
+
+    def test_retries_503_with_stable_idempotency_key_and_auth_headers(self) -> None:
+        attempts: list[dict[str, str]] = []
+
+        def fake_transport(
+            method: str, url: str, headers: dict[str, str], body: bytes | None
+        ) -> HttpResponse:
+            attempts.append(headers)
+            if len(attempts) == 1:
+                return HttpResponse(
+                    status_code=503,
+                    text=json.dumps({"code": "unavailable", "message": "try again"}),
+                )
+            return HttpResponse(
+                status_code=200,
+                text=json.dumps({"id": "chatcmpl_py_1", "object": "chat.completion"}),
+            )
+
+        client = EignaClient(
+            api_key="eigna_py_secret",
+            pq_auth_header="eigna-pq-pop-v1 proof=retry",
+            max_retries=2,
+            retry_base_delay=0.001,
+            transport=fake_transport,
+        )
+
+        res = client.operations.create_chat_completion(
+            json_body={
+                "model": "eigna://org/org-acme/model/acme-coding",
+                "messages": [{"role": "user", "content": "Hello"}],
+            }
+        )
+        self.assertEqual(res["id"], "chatcmpl_py_1")
+        self.assertEqual(len(attempts), 2)
+        self.assertEqual(attempts[0]["Authorization"], "Bearer eigna_py_secret")
+        self.assertEqual(attempts[0]["X-Eigna-PQ-Auth"], "eigna-pq-pop-v1 proof=retry")
+        self.assertIn("Idempotency-Key", attempts[0])
+        self.assertEqual(attempts[0]["Idempotency-Key"], attempts[1]["Idempotency-Key"])
+
+    def test_does_not_retry_400_and_raises_api_error(self) -> None:
+        calls = 0
+
+        def fake_transport(
+            method: str, url: str, headers: dict[str, str], body: bytes | None
+        ) -> HttpResponse:
+            nonlocal calls
+            calls += 1
+            return HttpResponse(
+                status_code=400,
+                text=json.dumps({"error": {"code": "invalid_request", "message": "bad payload"}}),
+            )
+
+        client = EignaClient(
+            max_retries=3,
+            retry_base_delay=0.001,
+            transport=fake_transport,
+        )
+        with self.assertRaises(EignaApiError) as ctx:
+            client.operations.create_chat_completion(json_body={})
+
+        self.assertEqual(ctx.exception.status, 400)
+        self.assertEqual(ctx.exception.code, "invalid_request")
+        self.assertEqual(ctx.exception.message, "bad payload")
+        self.assertEqual(calls, 1)
+
+    def test_path_parameter_encoding_and_dot_segment_rejection(self) -> None:
+        with self.assertRaises(ValueError):
+            resolve_operation_path("/v1/devices/{device_id}", {"device_id": ".."})
+        with self.assertRaises(ValueError):
+            resolve_operation_path("/v1/devices/{device_id}", {"device_id": "."})
+        with self.assertRaises(ValueError):
+            resolve_operation_path("/v1/devices/{device_id}", {})
+        self.assertEqual(
+            resolve_operation_path("/v1/devices/{device_id}/relay", {"device_id": "dev/1?x=2"}),
+            "/v1/devices/dev%2F1%3Fx%3D2/relay",
+        )
+
+    def test_generated_rest_and_proto_models_roundtrip(self) -> None:
+        health = rest_models.HealthCheckResponse.from_dict({"status": "ok"})
+        self.assertEqual(health.to_dict(), {"status": "ok"})
+
+        req = proto_models.CreateChatCompletionRequest(
+            model="eigna://org/org-acme/model/acme-coding",
+            messages=[proto_models.ChatMessage(role="user", content="Ping")],
+            stream=True,
+        )
+        as_dict = req.to_dict()
+        self.assertEqual(as_dict["model"], "eigna://org/org-acme/model/acme-coding")
+        self.assertEqual(as_dict["messages"][0]["content"], "Ping")
+
+        envelope = proto_models.EventEnvelope(
+            org_id="org-acme",
+            sequence=7,
+            token=proto_models.TokenEvent(
+                type="token",
+                request_id="req-1",
+                model="acme-coding",
+                delta="Hello",
+            ),
+        )
+        env_dict = envelope.to_dict()
+        self.assertEqual(env_dict["org_id"], "org-acme")
+        self.assertEqual(env_dict["sequence"], 7)
+        self.assertEqual(env_dict["token"]["delta"], "Hello")
+
+        frame = json.loads(
+            build_subscribe_frame(["organization.events.token"], last_sequence=7)
+        )
+        self.assertEqual(frame["type"], "session.subscribe")
+        self.assertEqual(frame["channels"], ["organization.events.token"])
+        self.assertEqual(frame["last_sequence"], 7)
+
+
+if __name__ == "__main__":
+    unittest.main()

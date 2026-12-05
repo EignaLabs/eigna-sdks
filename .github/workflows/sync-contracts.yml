@@ -1,0 +1,171 @@
+name: Sync Backend Contracts
+
+on:
+  repository_dispatch:
+    types:
+      - backend-contracts-changed
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag in EignaLabs/eigna-backend (for example v0.1.0-alpha.253)"
+        required: false
+        type: string
+      commit_sha:
+        description: "Commit SHA in EignaLabs/eigna-backend when syncing an untagged main commit"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-contracts:
+    name: Pull compiled contracts and regenerate SDKs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout eigna-sdks
+        uses: actions/checkout@v4
+
+      - name: Resolve target ref
+        id: target
+        shell: bash
+        env:
+          DISPATCH_TAG: ${{ github.event.client_payload.release_tag }}
+          DISPATCH_SHA: ${{ github.event.client_payload.commit_sha }}
+          INPUT_TAG: ${{ github.event.inputs.release_tag }}
+          INPUT_SHA: ${{ github.event.inputs.commit_sha }}
+        run: |
+          set -euo pipefail
+          TAG="${INPUT_TAG:-$DISPATCH_TAG}"
+          SHA="${INPUT_SHA:-$DISPATCH_SHA}"
+          if [[ -n "$TAG" ]]; then
+            if [[ "$TAG" == *$'\n'* || "$TAG" == *$'\r'* || ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
+              echo "Invalid release_tag format: must match v<major>.<minor>.<patch>[-prerelease]" >&2
+              exit 1
+            fi
+            REF="$TAG"
+            LABEL="$TAG"
+          elif [[ -n "$SHA" ]]; then
+            if [[ ! "$SHA" =~ ^[0-9a-f]{40}$ ]]; then
+              echo "Invalid commit_sha format: expected 40 lowercase hex characters" >&2
+              exit 1
+            fi
+            REF="$SHA"
+            LABEL="${SHA:0:12}"
+          else
+            echo "Neither release_tag nor commit_sha was provided." >&2
+            exit 1
+          fi
+          printf 'ref=%s\n' "$REF" >> "$GITHUB_OUTPUT"
+          printf 'release_tag=%s\n' "$LABEL" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout backend contracts
+        uses: actions/checkout@v4
+        with:
+          repository: EignaLabs/eigna-backend
+          ref: ${{ steps.target.outputs.ref }}
+          token: ${{ secrets.EIGNA_CONTRACTS_SYNC_TOKEN }}
+          path: .backend-checkout
+          sparse-checkout: |
+            api/generated
+
+      - name: Copy contracts and update manifest
+        env:
+          RELEASE_TAG: ${{ steps.target.outputs.release_tag }}
+        run: |
+          set -euo pipefail
+          COMMIT_SHA=$(git -C .backend-checkout rev-parse HEAD)
+          rm -rf contracts
+          mkdir -p contracts
+          cp -R .backend-checkout/api/generated/. contracts/
+          node -e '
+            const fs = require("node:fs");
+            const path = require("node:path");
+            const crypto = require("node:crypto");
+            const contractsDir = path.resolve("contracts");
+            const existing = JSON.parse(fs.readFileSync(path.join(contractsDir, "manifest.json"), "utf8"));
+            const walk = (dir, out = []) => {
+              for (const entry of fs.readdirSync(dir)) {
+                const full = path.join(dir, entry);
+                if (fs.statSync(full).isDirectory()) walk(full, out);
+                else {
+                  const rel = path.relative(contractsDir, full).split(path.sep).join("/");
+                  if (rel !== "manifest.json") out.push(rel);
+                }
+              }
+              return out.sort();
+            };
+            const files = {};
+            for (const rel of walk(contractsDir)) {
+              const sha256 = crypto.createHash("sha256").update(fs.readFileSync(path.join(contractsDir, rel))).digest("hex");
+              const format = existing.files?.[rel]?.format ?? (rel.endsWith(".proto") ? "proto3" : "json");
+              files[rel] = { format, sha256 };
+            }
+            const manifest = {
+              schemaVersion: existing.schemaVersion ?? "1.0.0",
+              protoSchemaVersion: existing.protoSchemaVersion ?? "eigna.v1",
+              source: {
+                repository: "EignaLabs/eigna-backend",
+                releaseTag: process.env.RELEASE_TAG,
+                commitSha: process.argv[1],
+                basePath: "api/generated",
+              },
+              files,
+            };
+            fs.writeFileSync(path.join(contractsDir, "manifest.json"), JSON.stringify(manifest, null, 2) + "\n");
+          ' "$COMMIT_SHA"
+          rm -rf .backend-checkout
+
+      - name: Setup Buf CLI
+        uses: bufbuild/buf-setup-action@v1
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Verify contracts and regenerate SDKs
+        run: |
+          node scripts/generate-sdks.mjs --verify-only
+          node scripts/generate-sdks.mjs
+
+      - name: Run Rust, TypeScript, and Python SDK tests
+        run: |
+          (cd sdks/rust && cargo test --all-targets)
+          pnpm install --frozen-lockfile
+          pnpm typecheck
+          pnpm test
+          PYTHONPATH=sdks/python/src python3 -m unittest discover -s sdks/python/tests -v
+
+      - name: Open Pull Request with updated contracts and SDKs
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: sync/contracts-${{ steps.target.outputs.release_tag }}
+          commit-message: "chore(contracts): sync compiled contracts from ${{ steps.target.outputs.release_tag }}"
+          title: "chore(contracts): sync compiled contracts (${{ steps.target.outputs.release_tag }})"
+          body: |
+            Automated contract sync from `EignaLabs/eigna-backend@${{ steps.target.outputs.release_tag }}`.
+
+            Updated artifacts:
+            - `contracts/eigna-public-rest.openapi.json`
+            - `contracts/eigna-realtime.asyncapi.json`
+            - `contracts/eigna-realtime-contract.json`
+            - `contracts/eigna-v1.binpb`
+            - `contracts/proto/eigna/v1/*.proto`
+            - `contracts/manifest.json`
+            - Regenerated TypeScript and Python bindings

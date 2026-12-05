@@ -1,0 +1,19 @@
+version: v2
+# 100% local Buf CLI code generation with zero remote BSR plugins.
+# Rust compiles contracts/proto/eigna/v1/*.proto natively via buffa-build +
+# protoc-bin-vendored in sdks/rust/build.rs. TypeScript and Python contract
+# models are generated locally by scripts/generate-ts-contracts.mjs and
+# scripts/generate-python-contracts.py.
+#
+# Optional local protoc plugins (used when installed on PATH):
+#   - protoc-gen-es (@bufbuild/protoc-gen-es)
+managed:
+  enabled: true
+plugins:
+  - local: protoc-gen-es
+    out: sdks/typescript/src/generated/proto
+    opt:
+      - target=ts
+      - import_extension=js
+inputs:
+  - directory: contracts/proto

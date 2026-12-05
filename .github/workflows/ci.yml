@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-contracts:
+    name: Contracts, Buf lint, and codegen drift
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Buf CLI
+        uses: bufbuild/buf-setup-action@v1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Lint Protobuf v3 contracts
+        run: buf lint
+
+      - name: Verify contract SHA-256 manifest and public boundaries
+        run: node scripts/generate-sdks.mjs --verify-only
+
+      - name: Verify generated TypeScript and Python files are up to date
+        run: |
+          node scripts/generate-sdks.mjs
+          git diff --exit-code sdks/typescript/src/generated sdks/python/src/eigna_sdk/generated
+
+  verify-rust:
+    name: Rust SDK (buffa, fmt, clippy, test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache Cargo registry and target
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: sdks/rust
+
+      - name: Check Rust formatting
+        working-directory: sdks/rust
+        run: cargo fmt --all -- --check
+
+      - name: Lint Rust SDK with clippy
+        working-directory: sdks/rust
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Run Rust SDK unit, proto parity, and contract coverage tests
+        working-directory: sdks/rust
+        run: cargo test --all-targets
+
+  verify-typescript:
+    name: TypeScript SDK (pnpm, typecheck, build, test)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "pnpm"
+
+      - name: Install workspace dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck TypeScript SDK
+        run: pnpm typecheck
+
+      - name: Build TypeScript SDK
+        run: pnpm build
+
+      - name: Test TypeScript SDK
+        run: pnpm test
+
+  verify-python:
+    name: Python SDK (unittest)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run Python SDK unit and contract coverage tests
+        env:
+          PYTHONPATH: sdks/python/src
+        run: python3 -m unittest discover -s sdks/python/tests -v

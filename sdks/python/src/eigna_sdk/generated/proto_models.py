@@ -1,0 +1,4471 @@
+"""Auto-generated stdlib dataclasses and IntEnums from contracts/proto/eigna/v1/*.proto.
+
+Do not edit by hand. Regenerate with `python3 scripts/generate-python-contracts.py`.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field, fields
+from enum import IntEnum
+from typing import Any
+
+
+def _proto_to_dict(instance: Any, wire_map: dict[str, str]) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for f in fields(instance):
+        val = getattr(instance, f.name)
+        if val is None:
+            continue
+        key = wire_map.get(f.name, f.name)
+        if isinstance(val, IntEnum):
+            out[key] = int(val)
+        elif hasattr(val, 'to_dict'):
+            out[key] = val.to_dict()
+        elif isinstance(val, list):
+            out[key] = [
+                item.to_dict() if hasattr(item, 'to_dict') else (int(item) if isinstance(item, IntEnum) else item)
+                for item in val
+            ]
+        else:
+            out[key] = val
+    return out
+
+class BillingTier(IntEnum):
+    BILLING_TIER_UNSPECIFIED = 0
+    BILLING_TIER_FREE = 1
+    BILLING_TIER_PAID_CREDITS = 2
+    BILLING_TIER_PAID_SUBSCRIPTION = 3
+
+class AutoLearningCycleStatus(IntEnum):
+    AUTO_LEARNING_CYCLE_STATUS_UNSPECIFIED = 0
+    AUTO_LEARNING_CYCLE_STATUS_PENDING = 1
+    AUTO_LEARNING_CYCLE_STATUS_PROMOTED = 2
+    AUTO_LEARNING_CYCLE_STATUS_HELD = 3
+
+class SharingDisposition(IntEnum):
+    SHARING_DISPOSITION_UNSPECIFIED = 0
+    SHARING_DISPOSITION_SHAREABLE = 1
+    SHARING_DISPOSITION_NOT_SHAREABLE = 2
+
+class ComputeTenancy(IntEnum):
+    COMPUTE_TENANCY_UNSPECIFIED = 0
+    COMPUTE_TENANCY_DEDICATED_EXCLUSIVE = 1
+    COMPUTE_TENANCY_SERVERLESS_OPT_IN = 2
+
+class HandoverState(IntEnum):
+    HANDOVER_STATE_UNSPECIFIED = 0
+    HANDOVER_STATE_CREDIT_DEMO = 1
+    HANDOVER_STATE_HANDED_OVER = 2
+    HANDOVER_STATE_CLIENT_OWNED = 3
+    HANDOVER_STATE_SERVERLESS_SHARED = 4
+
+class DeviceKind(IntEnum):
+    DEVICE_KIND_UNSPECIFIED = 0
+    DEVICE_KIND_MAC = 1
+    DEVICE_KIND_LINUX = 2
+    DEVICE_KIND_WINDOWS = 3
+    DEVICE_KIND_IOS = 4
+    DEVICE_KIND_ANDROID = 5
+    DEVICE_KIND_CLOUD_VM = 6
+
+class DeviceTransport(IntEnum):
+    DEVICE_TRANSPORT_UNSPECIFIED = 0
+    DEVICE_TRANSPORT_TAILSCALE_DIRECT = 1
+    DEVICE_TRANSPORT_LAN_DIRECT = 2
+    DEVICE_TRANSPORT_IROH_P2P = 3
+    DEVICE_TRANSPORT_PQ_RELAY = 4
+
+class FeedbackRating(IntEnum):
+    FEEDBACK_RATING_UNSPECIFIED = 0
+    FEEDBACK_RATING_LIKE = 1
+    FEEDBACK_RATING_DISLIKE = 2
+
+class PluginTab(IntEnum):
+    PLUGIN_TAB_UNSPECIFIED = 0
+    PLUGIN_TAB_EXTERNAL = 1
+    PLUGIN_TAB_COMPANY = 2
+    PLUGIN_TAB_MINE = 3
+
+class InferenceProgressStatus(IntEnum):
+    INFERENCE_PROGRESS_STATUS_UNSPECIFIED = 0
+    INFERENCE_PROGRESS_STATUS_QUEUED = 1
+    INFERENCE_PROGRESS_STATUS_RUNNING = 2
+    INFERENCE_PROGRESS_STATUS_COMPLETED = 3
+    INFERENCE_PROGRESS_STATUS_FAILED = 4
+
+class ModelLoadStatus(IntEnum):
+    MODEL_LOAD_STATUS_UNSPECIFIED = 0
+    MODEL_LOAD_STATUS_LOADING = 1
+    MODEL_LOAD_STATUS_READY = 2
+    MODEL_LOAD_STATUS_FAILED = 3
+
+class TrainingRunStatus(IntEnum):
+    TRAINING_RUN_STATUS_UNSPECIFIED = 0
+    TRAINING_RUN_STATUS_QUEUED = 1
+    TRAINING_RUN_STATUS_RUNNING = 2
+    TRAINING_RUN_STATUS_COMPLETED = 3
+    TRAINING_RUN_STATUS_FAILED = 4
+
+class GpuMachineStartStatus(IntEnum):
+    GPU_MACHINE_START_STATUS_UNSPECIFIED = 0
+    GPU_MACHINE_START_STATUS_REQUESTED = 1
+    GPU_MACHINE_START_STATUS_STARTING = 2
+    GPU_MACHINE_START_STATUS_READY = 3
+    GPU_MACHINE_START_STATUS_FAILED = 4
+
+class GpuMachineStopStatus(IntEnum):
+    GPU_MACHINE_STOP_STATUS_UNSPECIFIED = 0
+    GPU_MACHINE_STOP_STATUS_REQUESTED = 1
+    GPU_MACHINE_STOP_STATUS_STOPPING = 2
+    GPU_MACHINE_STOP_STATUS_STOPPED = 3
+    GPU_MACHINE_STOP_STATUS_FAILED = 4
+
+class GpuMachineSwitchStatus(IntEnum):
+    GPU_MACHINE_SWITCH_STATUS_UNSPECIFIED = 0
+    GPU_MACHINE_SWITCH_STATUS_REQUESTED = 1
+    GPU_MACHINE_SWITCH_STATUS_SWITCHING = 2
+    GPU_MACHINE_SWITCH_STATUS_READY = 3
+    GPU_MACHINE_SWITCH_STATUS_FAILED = 4
+
+class GpuMachineRefusedStatus(IntEnum):
+    GPU_MACHINE_REFUSED_STATUS_UNSPECIFIED = 0
+    GPU_MACHINE_REFUSED_STATUS_REFUSED = 1
+
+@dataclass
+class HttpRule:
+    method: str = ""
+    path: str = ""
+    operation_id: str = ""
+    summary: str = ""
+    description: str = ""
+    tag: str = ""
+    auth: str = ""
+    content_type: str = ""
+    streaming: bool = False
+    success_status: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HttpRule:
+        kwargs: dict[str, Any] = {}
+        if 'method' in data:
+            kwargs['method'] = data['method']
+        if 'path' in data:
+            kwargs['path'] = data['path']
+        if 'operation_id' in data:
+            kwargs['operation_id'] = data['operation_id']
+        if 'summary' in data:
+            kwargs['summary'] = data['summary']
+        if 'description' in data:
+            kwargs['description'] = data['description']
+        if 'tag' in data:
+            kwargs['tag'] = data['tag']
+        if 'auth' in data:
+            kwargs['auth'] = data['auth']
+        if 'content_type' in data:
+            kwargs['content_type'] = data['content_type']
+        if 'streaming' in data:
+            kwargs['streaming'] = data['streaming']
+        if 'success_status' in data:
+            kwargs['success_status'] = data['success_status']
+        return cls(**kwargs)
+
+@dataclass
+class WsChannelRule:
+    channel: str = ""
+    direction: str = ""
+    summary: str = ""
+    event_type: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> WsChannelRule:
+        kwargs: dict[str, Any] = {}
+        if 'channel' in data:
+            kwargs['channel'] = data['channel']
+        if 'direction' in data:
+            kwargs['direction'] = data['direction']
+        if 'summary' in data:
+            kwargs['summary'] = data['summary']
+        if 'event_type' in data:
+            kwargs['event_type'] = data['event_type']
+        return cls(**kwargs)
+
+@dataclass
+class CreateTranscriptionRequest:
+    file: bytes = b""
+    filename: str | None = None
+    model: str | None = None
+    language: str | None = None
+    audio_base64: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateTranscriptionRequest:
+        kwargs: dict[str, Any] = {}
+        if 'file' in data:
+            kwargs['file'] = data['file']
+        if 'filename' in data:
+            kwargs['filename'] = data['filename']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'language' in data:
+            kwargs['language'] = data['language']
+        if 'audio_base64' in data:
+            kwargs['audio_base64'] = data['audio_base64']
+        return cls(**kwargs)
+
+@dataclass
+class CreateTranscriptionResponse:
+    text: str = ""
+    duration_seconds: float = 0.0
+    model: str = ""
+    seconds_billed: int = 0
+    tier: BillingTier = BillingTier(0)
+    usage_month: str = ""
+    remaining_free_seconds: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateTranscriptionResponse:
+        kwargs: dict[str, Any] = {}
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        if 'duration_seconds' in data:
+            kwargs['duration_seconds'] = data['duration_seconds']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'seconds_billed' in data:
+            kwargs['seconds_billed'] = data['seconds_billed']
+        if 'tier' in data:
+            kwargs['tier'] = data['tier']
+        if 'usage_month' in data:
+            kwargs['usage_month'] = data['usage_month']
+        if 'remaining_free_seconds' in data:
+            kwargs['remaining_free_seconds'] = data['remaining_free_seconds']
+        return cls(**kwargs)
+
+@dataclass
+class GeneratedImage:
+    b64_json: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GeneratedImage:
+        kwargs: dict[str, Any] = {}
+        if 'b64_json' in data:
+            kwargs['b64_json'] = data['b64_json']
+        return cls(**kwargs)
+
+@dataclass
+class CreateImageGenerationRequest:
+    model: str = ""
+    prompt: str = ""
+    size: str | None = None
+    n: int | None = None
+    response_format: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateImageGenerationRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'prompt' in data:
+            kwargs['prompt'] = data['prompt']
+        if 'size' in data:
+            kwargs['size'] = data['size']
+        if 'n' in data:
+            kwargs['n'] = data['n']
+        if 'response_format' in data:
+            kwargs['response_format'] = data['response_format']
+        return cls(**kwargs)
+
+@dataclass
+class CreateImageGenerationResponse:
+    created: int = 0
+    data: list[GeneratedImage] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateImageGenerationResponse:
+        kwargs: dict[str, Any] = {}
+        if 'created' in data:
+            kwargs['created'] = data['created']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class CreateVideoGenerationRequest:
+    model: str = ""
+    prompt: str = ""
+    size: str | None = None
+    seconds: int | None = None
+    response_format: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateVideoGenerationRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'prompt' in data:
+            kwargs['prompt'] = data['prompt']
+        if 'size' in data:
+            kwargs['size'] = data['size']
+        if 'seconds' in data:
+            kwargs['seconds'] = data['seconds']
+        if 'response_format' in data:
+            kwargs['response_format'] = data['response_format']
+        return cls(**kwargs)
+
+@dataclass
+class CreateVideoGenerationResponse:
+    id: str = ""
+    object: str = ""
+    status: str = ""
+    seconds: int = 0
+    size: str = ""
+    b64_json: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateVideoGenerationResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'seconds' in data:
+            kwargs['seconds'] = data['seconds']
+        if 'size' in data:
+            kwargs['size'] = data['size']
+        if 'b64_json' in data:
+            kwargs['b64_json'] = data['b64_json']
+        return cls(**kwargs)
+
+@dataclass
+class GrantSelector:
+    grant_ref: str = ""
+    grant_revision: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GrantSelector:
+        kwargs: dict[str, Any] = {}
+        if 'grant_ref' in data:
+            kwargs['grant_ref'] = data['grant_ref']
+        if 'grant_revision' in data:
+            kwargs['grant_revision'] = data['grant_revision']
+        return cls(**kwargs)
+
+@dataclass
+class CollectionJobRef:
+    job_id: str = ""
+    revision: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CollectionJobRef:
+        kwargs: dict[str, Any] = {}
+        if 'job_id' in data:
+            kwargs['job_id'] = data['job_id']
+        if 'revision' in data:
+            kwargs['revision'] = data['revision']
+        return cls(**kwargs)
+
+@dataclass
+class CollectionJobStatus:
+    job: CollectionJobRef | None = None
+    source_id: str = ""
+    status: str = ""
+    tool: str | None = None
+    collected_at: str | None = None
+    item_count: int = 0
+    progress: float | None = None
+    failure_reason: str | None = None
+    updated_at: str = ""
+    actor_name: str | None = None
+    source_url: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CollectionJobStatus:
+        kwargs: dict[str, Any] = {}
+        if 'job' in data:
+            kwargs['job'] = data['job']
+        if 'source_id' in data:
+            kwargs['source_id'] = data['source_id']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'tool' in data:
+            kwargs['tool'] = data['tool']
+        if 'collected_at' in data:
+            kwargs['collected_at'] = data['collected_at']
+        if 'item_count' in data:
+            kwargs['item_count'] = data['item_count']
+        if 'progress' in data:
+            kwargs['progress'] = data['progress']
+        if 'failure_reason' in data:
+            kwargs['failure_reason'] = data['failure_reason']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'actor_name' in data:
+            kwargs['actor_name'] = data['actor_name']
+        if 'source_url' in data:
+            kwargs['source_url'] = data['source_url']
+        return cls(**kwargs)
+
+@dataclass
+class CollectedUnit:
+    unit: UnitVersionRef | None = None
+    source_id: str = ""
+    source_url: str = ""
+    collected_at: str = ""
+    tool: str = ""
+    surface: str = ""
+    content_hash: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CollectedUnit:
+        kwargs: dict[str, Any] = {}
+        if 'unit' in data:
+            kwargs['unit'] = data['unit']
+        if 'source_id' in data:
+            kwargs['source_id'] = data['source_id']
+        if 'source_url' in data:
+            kwargs['source_url'] = data['source_url']
+        if 'collected_at' in data:
+            kwargs['collected_at'] = data['collected_at']
+        if 'tool' in data:
+            kwargs['tool'] = data['tool']
+        if 'surface' in data:
+            kwargs['surface'] = data['surface']
+        if 'content_hash' in data:
+            kwargs['content_hash'] = data['content_hash']
+        return cls(**kwargs)
+
+@dataclass
+class BucketItem:
+    item: CollectedUnit | None = None
+    job: CollectionJobRef | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> BucketItem:
+        kwargs: dict[str, Any] = {}
+        if 'item' in data:
+            kwargs['item'] = data['item']
+        if 'job' in data:
+            kwargs['job'] = data['job']
+        return cls(**kwargs)
+
+@dataclass
+class IncomingObservation:
+    id: str | None = None
+    org_id: str | None = None
+    target_eigna_model_id: str = ""
+    source_harness: str = ""
+    routing_lane: str | None = None
+    training_pipeline: str | None = None
+    scrubbed_prompt: str = ""
+    scrubbed_response: str = ""
+    shareable: bool = False
+    sharing_reason: str = ""
+    accepted: bool | None = None
+    skipped: bool | None = None
+    synced: bool | None = None
+    redaction_count: int | None = None
+    message_id: str | None = None
+    created_at: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> IncomingObservation:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'target_eigna_model_id' in data:
+            kwargs['target_eigna_model_id'] = data['target_eigna_model_id']
+        if 'source_harness' in data:
+            kwargs['source_harness'] = data['source_harness']
+        if 'routing_lane' in data:
+            kwargs['routing_lane'] = data['routing_lane']
+        if 'training_pipeline' in data:
+            kwargs['training_pipeline'] = data['training_pipeline']
+        if 'scrubbed_prompt' in data:
+            kwargs['scrubbed_prompt'] = data['scrubbed_prompt']
+        if 'scrubbed_response' in data:
+            kwargs['scrubbed_response'] = data['scrubbed_response']
+        if 'shareable' in data:
+            kwargs['shareable'] = data['shareable']
+        if 'sharing_reason' in data:
+            kwargs['sharing_reason'] = data['sharing_reason']
+        if 'accepted' in data:
+            kwargs['accepted'] = data['accepted']
+        if 'skipped' in data:
+            kwargs['skipped'] = data['skipped']
+        if 'synced' in data:
+            kwargs['synced'] = data['synced']
+        if 'redaction_count' in data:
+            kwargs['redaction_count'] = data['redaction_count']
+        if 'message_id' in data:
+            kwargs['message_id'] = data['message_id']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        return cls(**kwargs)
+
+@dataclass
+class StoredObservation:
+    id: str = ""
+    org_id: str = ""
+    target_eigna_model_id: str = ""
+    source_harness: str = ""
+    routing_lane: str = ""
+    scrubbed_prompt: str = ""
+    scrubbed_response: str = ""
+    shareable: bool = False
+    sharing_reason: str = ""
+    accepted: bool = False
+    training_cycle_id: str | None = None
+    server_redactions: int = 0
+    created_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StoredObservation:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'target_eigna_model_id' in data:
+            kwargs['target_eigna_model_id'] = data['target_eigna_model_id']
+        if 'source_harness' in data:
+            kwargs['source_harness'] = data['source_harness']
+        if 'routing_lane' in data:
+            kwargs['routing_lane'] = data['routing_lane']
+        if 'scrubbed_prompt' in data:
+            kwargs['scrubbed_prompt'] = data['scrubbed_prompt']
+        if 'scrubbed_response' in data:
+            kwargs['scrubbed_response'] = data['scrubbed_response']
+        if 'shareable' in data:
+            kwargs['shareable'] = data['shareable']
+        if 'sharing_reason' in data:
+            kwargs['sharing_reason'] = data['sharing_reason']
+        if 'accepted' in data:
+            kwargs['accepted'] = data['accepted']
+        if 'training_cycle_id' in data:
+            kwargs['training_cycle_id'] = data['training_cycle_id']
+        if 'server_redactions' in data:
+            kwargs['server_redactions'] = data['server_redactions']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        return cls(**kwargs)
+
+@dataclass
+class IngestBucketItemRequest:
+    source_url: str | None = None
+    idempotency_key: str | None = None
+    grant: GrantSelector | None = None
+    observation: IncomingObservation | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> IngestBucketItemRequest:
+        kwargs: dict[str, Any] = {}
+        if 'source_url' in data:
+            kwargs['source_url'] = data['source_url']
+        if 'idempotency_key' in data:
+            kwargs['idempotency_key'] = data['idempotency_key']
+        if 'grant' in data:
+            kwargs['grant'] = data['grant']
+        if 'observation' in data:
+            kwargs['observation'] = data['observation']
+        return cls(**kwargs)
+
+@dataclass
+class IngestBucketItemResponse:
+    object: str = ""
+    status: str = ""
+    job: CollectionJobRef | None = None
+    source_id: str | None = None
+    observation: StoredObservation | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> IngestBucketItemResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'job' in data:
+            kwargs['job'] = data['job']
+        if 'source_id' in data:
+            kwargs['source_id'] = data['source_id']
+        if 'observation' in data:
+            kwargs['observation'] = data['observation']
+        return cls(**kwargs)
+
+@dataclass
+class ListBucketItemsRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBucketItemsRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class ListBucketItemsResponse:
+    object: str = ""
+    items: list[BucketItem] = field(default_factory=list)
+    revision: int = 0
+    jobs: list[CollectionJobStatus] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBucketItemsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'items' in data:
+            kwargs['items'] = data['items']
+        if 'revision' in data:
+            kwargs['revision'] = data['revision']
+        if 'jobs' in data:
+            kwargs['jobs'] = data['jobs']
+        return cls(**kwargs)
+
+@dataclass
+class IngestObservationRequest:
+    id: str | None = None
+    target_eigna_model_id: str = ""
+    source_harness: str = ""
+    routing_lane: str | None = None
+    training_pipeline: str | None = None
+    scrubbed_prompt: str = ""
+    scrubbed_response: str = ""
+    shareable: bool = False
+    sharing_reason: str = ""
+    accepted: bool | None = None
+    message_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> IngestObservationRequest:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'target_eigna_model_id' in data:
+            kwargs['target_eigna_model_id'] = data['target_eigna_model_id']
+        if 'source_harness' in data:
+            kwargs['source_harness'] = data['source_harness']
+        if 'routing_lane' in data:
+            kwargs['routing_lane'] = data['routing_lane']
+        if 'training_pipeline' in data:
+            kwargs['training_pipeline'] = data['training_pipeline']
+        if 'scrubbed_prompt' in data:
+            kwargs['scrubbed_prompt'] = data['scrubbed_prompt']
+        if 'scrubbed_response' in data:
+            kwargs['scrubbed_response'] = data['scrubbed_response']
+        if 'shareable' in data:
+            kwargs['shareable'] = data['shareable']
+        if 'sharing_reason' in data:
+            kwargs['sharing_reason'] = data['sharing_reason']
+        if 'accepted' in data:
+            kwargs['accepted'] = data['accepted']
+        if 'message_id' in data:
+            kwargs['message_id'] = data['message_id']
+        return cls(**kwargs)
+
+@dataclass
+class IngestObservationResponse:
+    object: str = ""
+    status: str = ""
+    observation: StoredObservation | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> IngestObservationResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'observation' in data:
+            kwargs['observation'] = data['observation']
+        return cls(**kwargs)
+
+@dataclass
+class ListObservationsRequest:
+    model_id: str | None = None
+    limit: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListObservationsRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        if 'limit' in data:
+            kwargs['limit'] = data['limit']
+        return cls(**kwargs)
+
+@dataclass
+class ListObservationsResponse:
+    object: str = ""
+    org_id: str = ""
+    data: list[StoredObservation] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListObservationsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class SealedBenchmarkReport:
+    sealed_gate_passed: bool = False
+    baseline_score: float = 0.0
+    candidate_score: float = 0.0
+    secret_refusal_rate: float = 0.0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SealedBenchmarkReport:
+        kwargs: dict[str, Any] = {}
+        if 'sealed_gate_passed' in data:
+            kwargs['sealed_gate_passed'] = data['sealed_gate_passed']
+        if 'baseline_score' in data:
+            kwargs['baseline_score'] = data['baseline_score']
+        if 'candidate_score' in data:
+            kwargs['candidate_score'] = data['candidate_score']
+        if 'secret_refusal_rate' in data:
+            kwargs['secret_refusal_rate'] = data['secret_refusal_rate']
+        return cls(**kwargs)
+
+@dataclass
+class AutoLearningCycle:
+    cycle_id: str = ""
+    org_id: str = ""
+    model_id: str = ""
+    base_version: str = ""
+    candidate_version: str = ""
+    training_mode: str = ""
+    full_weights_only: bool = False
+    evaluation_lineage_id: str = ""
+    observation_count: int = 0
+    status: AutoLearningCycleStatus = AutoLearningCycleStatus(0)
+    sealed_gate_passed: bool = False
+    baseline_score: float = 0.0
+    candidate_score: float = 0.0
+    secret_refusal_rate: float = 0.0
+    decision_reason: str = ""
+    created_at: str = ""
+    evaluated_at: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> AutoLearningCycle:
+        kwargs: dict[str, Any] = {}
+        if 'cycle_id' in data:
+            kwargs['cycle_id'] = data['cycle_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        if 'base_version' in data:
+            kwargs['base_version'] = data['base_version']
+        if 'candidate_version' in data:
+            kwargs['candidate_version'] = data['candidate_version']
+        if 'training_mode' in data:
+            kwargs['training_mode'] = data['training_mode']
+        if 'full_weights_only' in data:
+            kwargs['full_weights_only'] = data['full_weights_only']
+        if 'evaluation_lineage_id' in data:
+            kwargs['evaluation_lineage_id'] = data['evaluation_lineage_id']
+        if 'observation_count' in data:
+            kwargs['observation_count'] = data['observation_count']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'sealed_gate_passed' in data:
+            kwargs['sealed_gate_passed'] = data['sealed_gate_passed']
+        if 'baseline_score' in data:
+            kwargs['baseline_score'] = data['baseline_score']
+        if 'candidate_score' in data:
+            kwargs['candidate_score'] = data['candidate_score']
+        if 'secret_refusal_rate' in data:
+            kwargs['secret_refusal_rate'] = data['secret_refusal_rate']
+        if 'decision_reason' in data:
+            kwargs['decision_reason'] = data['decision_reason']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'evaluated_at' in data:
+            kwargs['evaluated_at'] = data['evaluated_at']
+        return cls(**kwargs)
+
+@dataclass
+class GetAutoLearningStatusRequest:
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetAutoLearningStatusRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class GetAutoLearningStatusResponse:
+    org_id: str = ""
+    model_id: str = ""
+    active_version: str = ""
+    unconsumed_accepted_observations: int = 0
+    min_observations_required: int = 0
+    ready_for_training: bool = False
+    training_mode: str = ""
+    full_weights_only: bool = False
+    latest_cycle: AutoLearningCycle | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetAutoLearningStatusResponse:
+        kwargs: dict[str, Any] = {}
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        if 'active_version' in data:
+            kwargs['active_version'] = data['active_version']
+        if 'unconsumed_accepted_observations' in data:
+            kwargs['unconsumed_accepted_observations'] = data['unconsumed_accepted_observations']
+        if 'min_observations_required' in data:
+            kwargs['min_observations_required'] = data['min_observations_required']
+        if 'ready_for_training' in data:
+            kwargs['ready_for_training'] = data['ready_for_training']
+        if 'training_mode' in data:
+            kwargs['training_mode'] = data['training_mode']
+        if 'full_weights_only' in data:
+            kwargs['full_weights_only'] = data['full_weights_only']
+        if 'latest_cycle' in data:
+            kwargs['latest_cycle'] = data['latest_cycle']
+        return cls(**kwargs)
+
+@dataclass
+class EvaluateAutoLearningRequest:
+    model_id: str = ""
+    base_version: str = ""
+    candidate_version: str | None = None
+    training_mode: str | None = None
+    full_weights_only: bool | None = None
+    evaluation_lineage_id: str = ""
+    min_observations: int | None = None
+    sealed_benchmark: SealedBenchmarkReport | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> EvaluateAutoLearningRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        if 'base_version' in data:
+            kwargs['base_version'] = data['base_version']
+        if 'candidate_version' in data:
+            kwargs['candidate_version'] = data['candidate_version']
+        if 'training_mode' in data:
+            kwargs['training_mode'] = data['training_mode']
+        if 'full_weights_only' in data:
+            kwargs['full_weights_only'] = data['full_weights_only']
+        if 'evaluation_lineage_id' in data:
+            kwargs['evaluation_lineage_id'] = data['evaluation_lineage_id']
+        if 'min_observations' in data:
+            kwargs['min_observations'] = data['min_observations']
+        if 'sealed_benchmark' in data:
+            kwargs['sealed_benchmark'] = data['sealed_benchmark']
+        return cls(**kwargs)
+
+@dataclass
+class EvaluateAutoLearningResponse:
+    promoted: bool = False
+    active_version: str = ""
+    decision_reason: str = ""
+    cycle: AutoLearningCycle | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> EvaluateAutoLearningResponse:
+        kwargs: dict[str, Any] = {}
+        if 'promoted' in data:
+            kwargs['promoted'] = data['promoted']
+        if 'active_version' in data:
+            kwargs['active_version'] = data['active_version']
+        if 'decision_reason' in data:
+            kwargs['decision_reason'] = data['decision_reason']
+        if 'cycle' in data:
+            kwargs['cycle'] = data['cycle']
+        return cls(**kwargs)
+
+@dataclass
+class ErrorDetail:
+    code: str = ""
+    message: str = ""
+    type: str = ""
+    used_seconds: int | None = None
+    free_tier_limit_seconds: int | None = None
+    usage_month: str | None = None
+    missing: list[str] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ErrorDetail:
+        kwargs: dict[str, Any] = {}
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'message' in data:
+            kwargs['message'] = data['message']
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'used_seconds' in data:
+            kwargs['used_seconds'] = data['used_seconds']
+        if 'free_tier_limit_seconds' in data:
+            kwargs['free_tier_limit_seconds'] = data['free_tier_limit_seconds']
+        if 'usage_month' in data:
+            kwargs['usage_month'] = data['usage_month']
+        if 'missing' in data:
+            kwargs['missing'] = data['missing']
+        return cls(**kwargs)
+
+@dataclass
+class ErrorResponse:
+    error: ErrorDetail | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ErrorResponse:
+        kwargs: dict[str, Any] = {}
+        if 'error' in data:
+            kwargs['error'] = data['error']
+        return cls(**kwargs)
+
+@dataclass
+class SharingLabel:
+    shareable: bool = False
+    sharing: SharingDisposition = SharingDisposition(0)
+    sharing_reason: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SharingLabel:
+        kwargs: dict[str, Any] = {}
+        if 'shareable' in data:
+            kwargs['shareable'] = data['shareable']
+        if 'sharing' in data:
+            kwargs['sharing'] = data['sharing']
+        if 'sharing_reason' in data:
+            kwargs['sharing_reason'] = data['sharing_reason']
+        return cls(**kwargs)
+
+@dataclass
+class Empty:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> Empty:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class HealthCheckRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HealthCheckRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class HealthCheckResponse:
+    status: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HealthCheckResponse:
+        kwargs: dict[str, Any] = {}
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        return cls(**kwargs)
+
+@dataclass
+class CapabilityEntry:
+    capability: str = ""
+    model: str = ""
+    kind: str = ""
+    input: str = ""
+    output: str = ""
+    suite_id: str = ""
+    metric: str = ""
+    score: float | None = None
+    baseline: float = 0.0
+    date: str = ""
+    cost_per_unit: float = 0.0
+    run_cost: float | None = None
+    model_revision: str | None = None
+    weights_sha256: str | None = None
+    suite_sha256: str | None = None
+    n: int | None = None
+    source: str | None = None
+    status: str | None = None
+    caveats: list[str] = field(default_factory=list)
+    not_tested: bool | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CapabilityEntry:
+        kwargs: dict[str, Any] = {}
+        if 'capability' in data:
+            kwargs['capability'] = data['capability']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'input' in data:
+            kwargs['input'] = data['input']
+        if 'output' in data:
+            kwargs['output'] = data['output']
+        if 'suite_id' in data:
+            kwargs['suite_id'] = data['suite_id']
+        if 'metric' in data:
+            kwargs['metric'] = data['metric']
+        if 'score' in data:
+            kwargs['score'] = data['score']
+        if 'baseline' in data:
+            kwargs['baseline'] = data['baseline']
+        if 'date' in data:
+            kwargs['date'] = data['date']
+        if 'cost_per_unit' in data:
+            kwargs['cost_per_unit'] = data['cost_per_unit']
+        if 'run_cost' in data:
+            kwargs['run_cost'] = data['run_cost']
+        if 'model_revision' in data:
+            kwargs['model_revision'] = data['model_revision']
+        if 'weights_sha256' in data:
+            kwargs['weights_sha256'] = data['weights_sha256']
+        if 'suite_sha256' in data:
+            kwargs['suite_sha256'] = data['suite_sha256']
+        if 'n' in data:
+            kwargs['n'] = data['n']
+        if 'source' in data:
+            kwargs['source'] = data['source']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'caveats' in data:
+            kwargs['caveats'] = data['caveats']
+        if 'not_tested' in data:
+            kwargs['not_tested'] = data['not_tested']
+        return cls(**kwargs)
+
+@dataclass
+class ExpertSummary:
+    id: str = ""
+    name: str = ""
+    role: str | None = None
+    models: list[str] = field(default_factory=list)
+    tools: list[str] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExpertSummary:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'role' in data:
+            kwargs['role'] = data['role']
+        if 'models' in data:
+            kwargs['models'] = data['models']
+        if 'tools' in data:
+            kwargs['tools'] = data['tools']
+        return cls(**kwargs)
+
+@dataclass
+class ModelCapabilities:
+    chat: bool = False
+    image: bool = False
+    video: bool = False
+    embedding: bool = False
+    rerank: bool = False
+    audio_transcription: bool = False
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ModelCapabilities:
+        kwargs: dict[str, Any] = {}
+        if 'chat' in data:
+            kwargs['chat'] = data['chat']
+        if 'image' in data:
+            kwargs['image'] = data['image']
+        if 'video' in data:
+            kwargs['video'] = data['video']
+        if 'embedding' in data:
+            kwargs['embedding'] = data['embedding']
+        if 'rerank' in data:
+            kwargs['rerank'] = data['rerank']
+        if 'audio_transcription' in data:
+            kwargs['audio_transcription'] = data['audio_transcription']
+        return cls(**kwargs)
+
+@dataclass
+class CapabilityModelSummary:
+    id: str = ""
+    name: str = ""
+    business: str = ""
+    variant: str = ""
+    status: str = ""
+    readiness: str = ""
+    kind: str | None = None
+    version: str | None = None
+    can_share: bool | None = None
+    capabilities: ModelCapabilities | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CapabilityModelSummary:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'business' in data:
+            kwargs['business'] = data['business']
+        if 'variant' in data:
+            kwargs['variant'] = data['variant']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'readiness' in data:
+            kwargs['readiness'] = data['readiness']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'version' in data:
+            kwargs['version'] = data['version']
+        if 'can_share' in data:
+            kwargs['can_share'] = data['can_share']
+        if 'capabilities' in data:
+            kwargs['capabilities'] = data['capabilities']
+        return cls(**kwargs)
+
+@dataclass
+class GetCapabilitiesRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCapabilitiesRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class GetCapabilitiesResponse:
+    version: str = ""
+    entries: list[CapabilityEntry] = field(default_factory=list)
+    experts: list[ExpertSummary] = field(default_factory=list)
+    models: list[CapabilityModelSummary] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCapabilitiesResponse:
+        kwargs: dict[str, Any] = {}
+        if 'version' in data:
+            kwargs['version'] = data['version']
+        if 'entries' in data:
+            kwargs['entries'] = data['entries']
+        if 'experts' in data:
+            kwargs['experts'] = data['experts']
+        if 'models' in data:
+            kwargs['models'] = data['models']
+        return cls(**kwargs)
+
+@dataclass
+class GetUsageRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetUsageRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class GetUsageResponse:
+    object: str = ""
+    requests: int = 0
+    unknown_requests: int = 0
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+    media_requests: int | None = None
+    images: int | None = None
+    video_seconds: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetUsageResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'requests' in data:
+            kwargs['requests'] = data['requests']
+        if 'unknown_requests' in data:
+            kwargs['unknown_requests'] = data['unknown_requests']
+        if 'prompt_tokens' in data:
+            kwargs['prompt_tokens'] = data['prompt_tokens']
+        if 'completion_tokens' in data:
+            kwargs['completion_tokens'] = data['completion_tokens']
+        if 'total_tokens' in data:
+            kwargs['total_tokens'] = data['total_tokens']
+        if 'media_requests' in data:
+            kwargs['media_requests'] = data['media_requests']
+        if 'images' in data:
+            kwargs['images'] = data['images']
+        if 'video_seconds' in data:
+            kwargs['video_seconds'] = data['video_seconds']
+        return cls(**kwargs)
+
+@dataclass
+class GetCostRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCostRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class GetCostResponse:
+    object: str = ""
+    currency: str = ""
+    cost_usd: float | None = None
+    charge_usd: float | None = None
+    status: str = ""
+    reason: str = ""
+    requests: int = 0
+    unknown_cost_requests: int = 0
+    known_total_tokens: int = 0
+    unknown_token_requests: int = 0
+    price_basis: str = ""
+    allocation_basis: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCostResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'currency' in data:
+            kwargs['currency'] = data['currency']
+        if 'cost_usd' in data:
+            kwargs['cost_usd'] = data['cost_usd']
+        if 'charge_usd' in data:
+            kwargs['charge_usd'] = data['charge_usd']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'reason' in data:
+            kwargs['reason'] = data['reason']
+        if 'requests' in data:
+            kwargs['requests'] = data['requests']
+        if 'unknown_cost_requests' in data:
+            kwargs['unknown_cost_requests'] = data['unknown_cost_requests']
+        if 'known_total_tokens' in data:
+            kwargs['known_total_tokens'] = data['known_total_tokens']
+        if 'unknown_token_requests' in data:
+            kwargs['unknown_token_requests'] = data['unknown_token_requests']
+        if 'price_basis' in data:
+            kwargs['price_basis'] = data['price_basis']
+        if 'allocation_basis' in data:
+            kwargs['allocation_basis'] = data['allocation_basis']
+        return cls(**kwargs)
+
+@dataclass
+class ComputeMachine:
+    machine_id: str = ""
+    org_id: str = ""
+    compute_tenancy: ComputeTenancy = ComputeTenancy(0)
+    max_orgs_per_machine: int = 0
+    handover_state: HandoverState = HandoverState(0)
+    gpu_product: str = ""
+    funding_source: str = ""
+    handed_over_at: str | None = None
+    created_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ComputeMachine:
+        kwargs: dict[str, Any] = {}
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'compute_tenancy' in data:
+            kwargs['compute_tenancy'] = data['compute_tenancy']
+        if 'max_orgs_per_machine' in data:
+            kwargs['max_orgs_per_machine'] = data['max_orgs_per_machine']
+        if 'handover_state' in data:
+            kwargs['handover_state'] = data['handover_state']
+        if 'gpu_product' in data:
+            kwargs['gpu_product'] = data['gpu_product']
+        if 'funding_source' in data:
+            kwargs['funding_source'] = data['funding_source']
+        if 'handed_over_at' in data:
+            kwargs['handed_over_at'] = data['handed_over_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        return cls(**kwargs)
+
+@dataclass
+class ListMachinesRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListMachinesRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class ListMachinesResponse:
+    object: str = ""
+    org_id: str = ""
+    data: list[ComputeMachine] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListMachinesResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class RegisterMachineRequest:
+    machine_id: str = ""
+    compute_tenancy: ComputeTenancy = ComputeTenancy(0)
+    max_orgs_per_machine: int | None = None
+    serverless_opt_in: bool | None = None
+    handover_state: HandoverState = HandoverState(0)
+    gpu_product: str = ""
+    funding_source: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RegisterMachineRequest:
+        kwargs: dict[str, Any] = {}
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'compute_tenancy' in data:
+            kwargs['compute_tenancy'] = data['compute_tenancy']
+        if 'max_orgs_per_machine' in data:
+            kwargs['max_orgs_per_machine'] = data['max_orgs_per_machine']
+        if 'serverless_opt_in' in data:
+            kwargs['serverless_opt_in'] = data['serverless_opt_in']
+        if 'handover_state' in data:
+            kwargs['handover_state'] = data['handover_state']
+        if 'gpu_product' in data:
+            kwargs['gpu_product'] = data['gpu_product']
+        if 'funding_source' in data:
+            kwargs['funding_source'] = data['funding_source']
+        return cls(**kwargs)
+
+@dataclass
+class RegisterMachineResponse:
+    object: str = ""
+    machine: ComputeMachine | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RegisterMachineResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'machine' in data:
+            kwargs['machine'] = data['machine']
+        return cls(**kwargs)
+
+@dataclass
+class HandoverMachineRequest:
+    machine_id: str = ""
+    target_state: HandoverState = HandoverState(0)
+    funding_source: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HandoverMachineRequest:
+        kwargs: dict[str, Any] = {}
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'target_state' in data:
+            kwargs['target_state'] = data['target_state']
+        if 'funding_source' in data:
+            kwargs['funding_source'] = data['funding_source']
+        return cls(**kwargs)
+
+@dataclass
+class HandoverMachineResponse:
+    object: str = ""
+    machine: ComputeMachine | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HandoverMachineResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'machine' in data:
+            kwargs['machine'] = data['machine']
+        return cls(**kwargs)
+
+@dataclass
+class DeviceRecord:
+    device_id: str = ""
+    org_id: str = ""
+    user_id: str = ""
+    hostname: str = ""
+    display_name: str = ""
+    os: str = ""
+    arch: str = ""
+    device_kind: DeviceKind = DeviceKind(0)
+    iroh_node_id: str | None = None
+    tailscale_ip: str | None = None
+    lan_ip: str | None = None
+    pq_pubkey_fingerprint: str = ""
+    hosted_bot_ids: list[str] = field(default_factory=list)
+    online: bool = False
+    available_transports: list[DeviceTransport] = field(default_factory=list)
+    preferred_transport: DeviceTransport = DeviceTransport(0)
+    last_seen_at: str = ""
+    created_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeviceRecord:
+        kwargs: dict[str, Any] = {}
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'user_id' in data:
+            kwargs['user_id'] = data['user_id']
+        if 'hostname' in data:
+            kwargs['hostname'] = data['hostname']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'os' in data:
+            kwargs['os'] = data['os']
+        if 'arch' in data:
+            kwargs['arch'] = data['arch']
+        if 'device_kind' in data:
+            kwargs['device_kind'] = data['device_kind']
+        if 'iroh_node_id' in data:
+            kwargs['iroh_node_id'] = data['iroh_node_id']
+        if 'tailscale_ip' in data:
+            kwargs['tailscale_ip'] = data['tailscale_ip']
+        if 'lan_ip' in data:
+            kwargs['lan_ip'] = data['lan_ip']
+        if 'pq_pubkey_fingerprint' in data:
+            kwargs['pq_pubkey_fingerprint'] = data['pq_pubkey_fingerprint']
+        if 'hosted_bot_ids' in data:
+            kwargs['hosted_bot_ids'] = data['hosted_bot_ids']
+        if 'online' in data:
+            kwargs['online'] = data['online']
+        if 'available_transports' in data:
+            kwargs['available_transports'] = data['available_transports']
+        if 'preferred_transport' in data:
+            kwargs['preferred_transport'] = data['preferred_transport']
+        if 'last_seen_at' in data:
+            kwargs['last_seen_at'] = data['last_seen_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        return cls(**kwargs)
+
+@dataclass
+class DeviceRelayEnvelope:
+    envelope_id: str = ""
+    org_id: str = ""
+    from_device_id: str = ""
+    to_device_id: str = ""
+    bot_id: str = ""
+    pq_ciphertext_b64: str = ""
+    pq_nonce_b64: str = ""
+    pq_signature_b64: str = ""
+    delivered: bool = False
+    created_at: str = ""
+    expires_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeviceRelayEnvelope:
+        kwargs: dict[str, Any] = {}
+        if 'envelope_id' in data:
+            kwargs['envelope_id'] = data['envelope_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'from_device_id' in data:
+            kwargs['from_device_id'] = data['from_device_id']
+        if 'to_device_id' in data:
+            kwargs['to_device_id'] = data['to_device_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'pq_ciphertext_b64' in data:
+            kwargs['pq_ciphertext_b64'] = data['pq_ciphertext_b64']
+        if 'pq_nonce_b64' in data:
+            kwargs['pq_nonce_b64'] = data['pq_nonce_b64']
+        if 'pq_signature_b64' in data:
+            kwargs['pq_signature_b64'] = data['pq_signature_b64']
+        if 'delivered' in data:
+            kwargs['delivered'] = data['delivered']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'expires_at' in data:
+            kwargs['expires_at'] = data['expires_at']
+        return cls(**kwargs)
+
+@dataclass
+class HeartbeatDeviceRequest:
+    device_id: str = ""
+    user_id: str | None = None
+    hostname: str = ""
+    display_name: str | None = None
+    os: str = ""
+    arch: str = ""
+    device_kind: DeviceKind = DeviceKind(0)
+    iroh_node_id: str | None = None
+    tailscale_ip: str | None = None
+    lan_ip: str | None = None
+    pq_pubkey_fingerprint: str = ""
+    hosted_bot_ids: list[str] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HeartbeatDeviceRequest:
+        kwargs: dict[str, Any] = {}
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        if 'user_id' in data:
+            kwargs['user_id'] = data['user_id']
+        if 'hostname' in data:
+            kwargs['hostname'] = data['hostname']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'os' in data:
+            kwargs['os'] = data['os']
+        if 'arch' in data:
+            kwargs['arch'] = data['arch']
+        if 'device_kind' in data:
+            kwargs['device_kind'] = data['device_kind']
+        if 'iroh_node_id' in data:
+            kwargs['iroh_node_id'] = data['iroh_node_id']
+        if 'tailscale_ip' in data:
+            kwargs['tailscale_ip'] = data['tailscale_ip']
+        if 'lan_ip' in data:
+            kwargs['lan_ip'] = data['lan_ip']
+        if 'pq_pubkey_fingerprint' in data:
+            kwargs['pq_pubkey_fingerprint'] = data['pq_pubkey_fingerprint']
+        if 'hosted_bot_ids' in data:
+            kwargs['hosted_bot_ids'] = data['hosted_bot_ids']
+        return cls(**kwargs)
+
+@dataclass
+class HeartbeatDeviceResponse:
+    device_id: str = ""
+    org_id: str = ""
+    user_id: str = ""
+    hostname: str = ""
+    display_name: str = ""
+    os: str = ""
+    arch: str = ""
+    device_kind: DeviceKind = DeviceKind(0)
+    iroh_node_id: str | None = None
+    tailscale_ip: str | None = None
+    lan_ip: str | None = None
+    pq_pubkey_fingerprint: str = ""
+    hosted_bot_ids: list[str] = field(default_factory=list)
+    online: bool = False
+    available_transports: list[DeviceTransport] = field(default_factory=list)
+    preferred_transport: DeviceTransport = DeviceTransport(0)
+    last_seen_at: str = ""
+    created_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HeartbeatDeviceResponse:
+        kwargs: dict[str, Any] = {}
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'user_id' in data:
+            kwargs['user_id'] = data['user_id']
+        if 'hostname' in data:
+            kwargs['hostname'] = data['hostname']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'os' in data:
+            kwargs['os'] = data['os']
+        if 'arch' in data:
+            kwargs['arch'] = data['arch']
+        if 'device_kind' in data:
+            kwargs['device_kind'] = data['device_kind']
+        if 'iroh_node_id' in data:
+            kwargs['iroh_node_id'] = data['iroh_node_id']
+        if 'tailscale_ip' in data:
+            kwargs['tailscale_ip'] = data['tailscale_ip']
+        if 'lan_ip' in data:
+            kwargs['lan_ip'] = data['lan_ip']
+        if 'pq_pubkey_fingerprint' in data:
+            kwargs['pq_pubkey_fingerprint'] = data['pq_pubkey_fingerprint']
+        if 'hosted_bot_ids' in data:
+            kwargs['hosted_bot_ids'] = data['hosted_bot_ids']
+        if 'online' in data:
+            kwargs['online'] = data['online']
+        if 'available_transports' in data:
+            kwargs['available_transports'] = data['available_transports']
+        if 'preferred_transport' in data:
+            kwargs['preferred_transport'] = data['preferred_transport']
+        if 'last_seen_at' in data:
+            kwargs['last_seen_at'] = data['last_seen_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        return cls(**kwargs)
+
+@dataclass
+class ListDevicesRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListDevicesRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class ListDevicesResponse:
+    object: str = ""
+    org_id: str = ""
+    data: list[DeviceRecord] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListDevicesResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteDeviceRequest:
+    device_id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteDeviceRequest:
+        kwargs: dict[str, Any] = {}
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteDeviceResponse:
+    deleted: bool = False
+    device_id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteDeviceResponse:
+        kwargs: dict[str, Any] = {}
+        if 'deleted' in data:
+            kwargs['deleted'] = data['deleted']
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        return cls(**kwargs)
+
+@dataclass
+class EnqueueDeviceRelayRequest:
+    device_id: str = ""
+    envelope_id: str | None = None
+    from_device_id: str = ""
+    bot_id: str = ""
+    pq_ciphertext_b64: str = ""
+    pq_nonce_b64: str = ""
+    pq_signature_b64: str = ""
+    ttl_seconds: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> EnqueueDeviceRelayRequest:
+        kwargs: dict[str, Any] = {}
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        if 'envelope_id' in data:
+            kwargs['envelope_id'] = data['envelope_id']
+        if 'from_device_id' in data:
+            kwargs['from_device_id'] = data['from_device_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'pq_ciphertext_b64' in data:
+            kwargs['pq_ciphertext_b64'] = data['pq_ciphertext_b64']
+        if 'pq_nonce_b64' in data:
+            kwargs['pq_nonce_b64'] = data['pq_nonce_b64']
+        if 'pq_signature_b64' in data:
+            kwargs['pq_signature_b64'] = data['pq_signature_b64']
+        if 'ttl_seconds' in data:
+            kwargs['ttl_seconds'] = data['ttl_seconds']
+        return cls(**kwargs)
+
+@dataclass
+class EnqueueDeviceRelayResponse:
+    envelope_id: str = ""
+    org_id: str = ""
+    from_device_id: str = ""
+    to_device_id: str = ""
+    bot_id: str = ""
+    delivered: bool = False
+    created_at: str = ""
+    expires_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> EnqueueDeviceRelayResponse:
+        kwargs: dict[str, Any] = {}
+        if 'envelope_id' in data:
+            kwargs['envelope_id'] = data['envelope_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'from_device_id' in data:
+            kwargs['from_device_id'] = data['from_device_id']
+        if 'to_device_id' in data:
+            kwargs['to_device_id'] = data['to_device_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'delivered' in data:
+            kwargs['delivered'] = data['delivered']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'expires_at' in data:
+            kwargs['expires_at'] = data['expires_at']
+        return cls(**kwargs)
+
+@dataclass
+class PollDeviceRelayRequest:
+    device_id: str = ""
+    limit: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PollDeviceRelayRequest:
+        kwargs: dict[str, Any] = {}
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        if 'limit' in data:
+            kwargs['limit'] = data['limit']
+        return cls(**kwargs)
+
+@dataclass
+class PollDeviceRelayResponse:
+    object: str = ""
+    org_id: str = ""
+    device_id: str = ""
+    data: list[DeviceRelayEnvelope] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PollDeviceRelayResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class ChatToolCallFunction:
+    name: str = ""
+    arguments: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ChatToolCallFunction:
+        kwargs: dict[str, Any] = {}
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'arguments' in data:
+            kwargs['arguments'] = data['arguments']
+        return cls(**kwargs)
+
+@dataclass
+class ChatToolCall:
+    id: str = ""
+    type: str = ""
+    function: ChatToolCallFunction | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ChatToolCall:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'function' in data:
+            kwargs['function'] = data['function']
+        return cls(**kwargs)
+
+@dataclass
+class ChatMessage:
+    role: str = ""
+    content: str = ""
+    tool_call_id: str | None = None
+    tool_calls: list[ChatToolCall] = field(default_factory=list)
+    reasoning_content: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ChatMessage:
+        kwargs: dict[str, Any] = {}
+        if 'role' in data:
+            kwargs['role'] = data['role']
+        if 'content' in data:
+            kwargs['content'] = data['content']
+        if 'tool_call_id' in data:
+            kwargs['tool_call_id'] = data['tool_call_id']
+        if 'tool_calls' in data:
+            kwargs['tool_calls'] = data['tool_calls']
+        if 'reasoning_content' in data:
+            kwargs['reasoning_content'] = data['reasoning_content']
+        return cls(**kwargs)
+
+@dataclass
+class StreamOptions:
+    include_usage: bool = False
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StreamOptions:
+        kwargs: dict[str, Any] = {}
+        if 'include_usage' in data:
+            kwargs['include_usage'] = data['include_usage']
+        return cls(**kwargs)
+
+@dataclass
+class ResponseFormat:
+    type: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ResponseFormat:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        return cls(**kwargs)
+
+@dataclass
+class ChatFunctionDefinition:
+    name: str = ""
+    description: str | None = None
+    parameters_json: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ChatFunctionDefinition:
+        kwargs: dict[str, Any] = {}
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'description' in data:
+            kwargs['description'] = data['description']
+        if 'parameters_json' in data:
+            kwargs['parameters_json'] = data['parameters_json']
+        return cls(**kwargs)
+
+@dataclass
+class ChatTool:
+    type: str = ""
+    function: ChatFunctionDefinition | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ChatTool:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'function' in data:
+            kwargs['function'] = data['function']
+        return cls(**kwargs)
+
+@dataclass
+class TokenUsage:
+    prompt_tokens: int = 0
+    completion_tokens: int = 0
+    total_tokens: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> TokenUsage:
+        kwargs: dict[str, Any] = {}
+        if 'prompt_tokens' in data:
+            kwargs['prompt_tokens'] = data['prompt_tokens']
+        if 'completion_tokens' in data:
+            kwargs['completion_tokens'] = data['completion_tokens']
+        if 'total_tokens' in data:
+            kwargs['total_tokens'] = data['total_tokens']
+        return cls(**kwargs)
+
+@dataclass
+class ChatCompletionChoice:
+    index: int = 0
+    message: ChatMessage | None = None
+    finish_reason: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ChatCompletionChoice:
+        kwargs: dict[str, Any] = {}
+        if 'index' in data:
+            kwargs['index'] = data['index']
+        if 'message' in data:
+            kwargs['message'] = data['message']
+        if 'finish_reason' in data:
+            kwargs['finish_reason'] = data['finish_reason']
+        return cls(**kwargs)
+
+@dataclass
+class CreateChatCompletionRequest:
+    model: str = ""
+    messages: list[ChatMessage] = field(default_factory=list)
+    stream: bool | None = None
+    stream_options: StreamOptions | None = None
+    temperature: float | None = None
+    top_p: float | None = None
+    max_tokens: int | None = None
+    min_tokens: int | None = None
+    max_completion_tokens: int | None = None
+    stop: list[str] = field(default_factory=list)
+    seed: int | None = None
+    n: int | None = None
+    presence_penalty: float | None = None
+    frequency_penalty: float | None = None
+    reasoning_effort: str | None = None
+    response_format: ResponseFormat | None = None
+    tools: list[ChatTool] = field(default_factory=list)
+    tool_choice: str | None = None
+    parallel_tool_calls: bool | None = None
+    logprobs: bool | None = None
+    top_logprobs: int | None = None
+    rag_enabled: bool | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateChatCompletionRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'messages' in data:
+            kwargs['messages'] = data['messages']
+        if 'stream' in data:
+            kwargs['stream'] = data['stream']
+        if 'stream_options' in data:
+            kwargs['stream_options'] = data['stream_options']
+        if 'temperature' in data:
+            kwargs['temperature'] = data['temperature']
+        if 'top_p' in data:
+            kwargs['top_p'] = data['top_p']
+        if 'max_tokens' in data:
+            kwargs['max_tokens'] = data['max_tokens']
+        if 'min_tokens' in data:
+            kwargs['min_tokens'] = data['min_tokens']
+        if 'max_completion_tokens' in data:
+            kwargs['max_completion_tokens'] = data['max_completion_tokens']
+        if 'stop' in data:
+            kwargs['stop'] = data['stop']
+        if 'seed' in data:
+            kwargs['seed'] = data['seed']
+        if 'n' in data:
+            kwargs['n'] = data['n']
+        if 'presence_penalty' in data:
+            kwargs['presence_penalty'] = data['presence_penalty']
+        if 'frequency_penalty' in data:
+            kwargs['frequency_penalty'] = data['frequency_penalty']
+        if 'reasoning_effort' in data:
+            kwargs['reasoning_effort'] = data['reasoning_effort']
+        if 'response_format' in data:
+            kwargs['response_format'] = data['response_format']
+        if 'tools' in data:
+            kwargs['tools'] = data['tools']
+        if 'tool_choice' in data:
+            kwargs['tool_choice'] = data['tool_choice']
+        if 'parallel_tool_calls' in data:
+            kwargs['parallel_tool_calls'] = data['parallel_tool_calls']
+        if 'logprobs' in data:
+            kwargs['logprobs'] = data['logprobs']
+        if 'top_logprobs' in data:
+            kwargs['top_logprobs'] = data['top_logprobs']
+        if 'rag_enabled' in data:
+            kwargs['rag_enabled'] = data['rag_enabled']
+        return cls(**kwargs)
+
+@dataclass
+class CreateChatCompletionResponse:
+    id: str = ""
+    object: str = ""
+    created: int = 0
+    model: str = ""
+    choices: list[ChatCompletionChoice] = field(default_factory=list)
+    usage: TokenUsage | None = None
+    completion_id: str | None = None
+    model_version: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateChatCompletionResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'created' in data:
+            kwargs['created'] = data['created']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'choices' in data:
+            kwargs['choices'] = data['choices']
+        if 'usage' in data:
+            kwargs['usage'] = data['usage']
+        if 'completion_id' in data:
+            kwargs['completion_id'] = data['completion_id']
+        if 'model_version' in data:
+            kwargs['model_version'] = data['model_version']
+        return cls(**kwargs)
+
+@dataclass
+class ResponseContentPart:
+    type: str = ""
+    text: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ResponseContentPart:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        return cls(**kwargs)
+
+@dataclass
+class ResponseOutputItem:
+    id: str = ""
+    type: str = ""
+    status: str = ""
+    role: str = ""
+    content: list[ResponseContentPart] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ResponseOutputItem:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'role' in data:
+            kwargs['role'] = data['role']
+        if 'content' in data:
+            kwargs['content'] = data['content']
+        return cls(**kwargs)
+
+@dataclass
+class ResponseUsage:
+    input_tokens: int = 0
+    output_tokens: int = 0
+    total_tokens: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ResponseUsage:
+        kwargs: dict[str, Any] = {}
+        if 'input_tokens' in data:
+            kwargs['input_tokens'] = data['input_tokens']
+        if 'output_tokens' in data:
+            kwargs['output_tokens'] = data['output_tokens']
+        if 'total_tokens' in data:
+            kwargs['total_tokens'] = data['total_tokens']
+        return cls(**kwargs)
+
+@dataclass
+class CreateResponseRequest:
+    model: str = ""
+    input: str = ""
+    stream: bool | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateResponseRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'input' in data:
+            kwargs['input'] = data['input']
+        if 'stream' in data:
+            kwargs['stream'] = data['stream']
+        return cls(**kwargs)
+
+@dataclass
+class CreateResponseResponse:
+    id: str = ""
+    object: str = ""
+    created_at: int = 0
+    status: str = ""
+    model: str = ""
+    output: list[ResponseOutputItem] = field(default_factory=list)
+    usage: ResponseUsage | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateResponseResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'output' in data:
+            kwargs['output'] = data['output']
+        if 'usage' in data:
+            kwargs['usage'] = data['usage']
+        return cls(**kwargs)
+
+@dataclass
+class ModelSummary:
+    id: str = ""
+    object: str = ""
+    created: int = 0
+    owned_by: str = ""
+    readiness: str | None = None
+    missing: list[str] = field(default_factory=list)
+    name: str | None = None
+    business: str | None = None
+    variant: str | None = None
+    kind: str | None = None
+    version: str | None = None
+    can_share: bool | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ModelSummary:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'created' in data:
+            kwargs['created'] = data['created']
+        if 'owned_by' in data:
+            kwargs['owned_by'] = data['owned_by']
+        if 'readiness' in data:
+            kwargs['readiness'] = data['readiness']
+        if 'missing' in data:
+            kwargs['missing'] = data['missing']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'business' in data:
+            kwargs['business'] = data['business']
+        if 'variant' in data:
+            kwargs['variant'] = data['variant']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'version' in data:
+            kwargs['version'] = data['version']
+        if 'can_share' in data:
+            kwargs['can_share'] = data['can_share']
+        return cls(**kwargs)
+
+@dataclass
+class ListModelsRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListModelsRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class ListModelsResponse:
+    object: str = ""
+    data: list[ModelSummary] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListModelsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class EmbeddingItem:
+    object: str = ""
+    index: int = 0
+    embedding: list[float] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> EmbeddingItem:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'index' in data:
+            kwargs['index'] = data['index']
+        if 'embedding' in data:
+            kwargs['embedding'] = data['embedding']
+        return cls(**kwargs)
+
+@dataclass
+class EmbeddingUsage:
+    prompt_tokens: int = 0
+    total_tokens: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> EmbeddingUsage:
+        kwargs: dict[str, Any] = {}
+        if 'prompt_tokens' in data:
+            kwargs['prompt_tokens'] = data['prompt_tokens']
+        if 'total_tokens' in data:
+            kwargs['total_tokens'] = data['total_tokens']
+        return cls(**kwargs)
+
+@dataclass
+class CreateEmbeddingRequest:
+    model: str = ""
+    input: list[str] = field(default_factory=list)
+    encoding_format: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateEmbeddingRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'input' in data:
+            kwargs['input'] = data['input']
+        if 'encoding_format' in data:
+            kwargs['encoding_format'] = data['encoding_format']
+        return cls(**kwargs)
+
+@dataclass
+class CreateEmbeddingResponse:
+    object: str = ""
+    data: list[EmbeddingItem] = field(default_factory=list)
+    model: str = ""
+    usage: EmbeddingUsage | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateEmbeddingResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'usage' in data:
+            kwargs['usage'] = data['usage']
+        return cls(**kwargs)
+
+@dataclass
+class RerankResult:
+    index: int = 0
+    relevance_score: float = 0.0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RerankResult:
+        kwargs: dict[str, Any] = {}
+        if 'index' in data:
+            kwargs['index'] = data['index']
+        if 'relevance_score' in data:
+            kwargs['relevance_score'] = data['relevance_score']
+        return cls(**kwargs)
+
+@dataclass
+class RerankRequest:
+    model: str = ""
+    query: str = ""
+    documents: list[str] = field(default_factory=list)
+    top_n: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RerankRequest:
+        kwargs: dict[str, Any] = {}
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'query' in data:
+            kwargs['query'] = data['query']
+        if 'documents' in data:
+            kwargs['documents'] = data['documents']
+        if 'top_n' in data:
+            kwargs['top_n'] = data['top_n']
+        return cls(**kwargs)
+
+@dataclass
+class RerankResponse:
+    model: str = ""
+    results: list[RerankResult] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RerankResponse:
+        kwargs: dict[str, Any] = {}
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'results' in data:
+            kwargs['results'] = data['results']
+        return cls(**kwargs)
+
+@dataclass
+class SubmitFeedbackRequest:
+    completion_id: str = ""
+    model_version: str = ""
+    rating: FeedbackRating = FeedbackRating(0)
+    training_consent: bool = False
+    reason: str | None = None
+    corrected_answer: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SubmitFeedbackRequest:
+        kwargs: dict[str, Any] = {}
+        if 'completion_id' in data:
+            kwargs['completion_id'] = data['completion_id']
+        if 'model_version' in data:
+            kwargs['model_version'] = data['model_version']
+        if 'rating' in data:
+            kwargs['rating'] = data['rating']
+        if 'training_consent' in data:
+            kwargs['training_consent'] = data['training_consent']
+        if 'reason' in data:
+            kwargs['reason'] = data['reason']
+        if 'corrected_answer' in data:
+            kwargs['corrected_answer'] = data['corrected_answer']
+        return cls(**kwargs)
+
+@dataclass
+class SubmitFeedbackResponse:
+    completion_id: str = ""
+    rating: FeedbackRating = FeedbackRating(0)
+    training_consent: bool = False
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SubmitFeedbackResponse:
+        kwargs: dict[str, Any] = {}
+        if 'completion_id' in data:
+            kwargs['completion_id'] = data['completion_id']
+        if 'rating' in data:
+            kwargs['rating'] = data['rating']
+        if 'training_consent' in data:
+            kwargs['training_consent'] = data['training_consent']
+        return cls(**kwargs)
+
+@dataclass
+class McpJsonRpcError:
+    code: int = 0
+    message: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> McpJsonRpcError:
+        kwargs: dict[str, Any] = {}
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'message' in data:
+            kwargs['message'] = data['message']
+        return cls(**kwargs)
+
+@dataclass
+class CallMcpRequest:
+    jsonrpc: str = ""
+    id: str | None = None
+    method: str = ""
+    params_json: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CallMcpRequest:
+        kwargs: dict[str, Any] = {}
+        if 'jsonrpc' in data:
+            kwargs['jsonrpc'] = data['jsonrpc']
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'method' in data:
+            kwargs['method'] = data['method']
+        if 'params_json' in data:
+            kwargs['params_json'] = data['params_json']
+        return cls(**kwargs)
+
+@dataclass
+class CallMcpResponse:
+    jsonrpc: str = ""
+    id: str | None = None
+    result_json: str | None = None
+    error: McpJsonRpcError | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CallMcpResponse:
+        kwargs: dict[str, Any] = {}
+        if 'jsonrpc' in data:
+            kwargs['jsonrpc'] = data['jsonrpc']
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'result_json' in data:
+            kwargs['result_json'] = data['result_json']
+        if 'error' in data:
+            kwargs['error'] = data['error']
+        return cls(**kwargs)
+
+@dataclass
+class PluginPartCount:
+    kind: str = ""
+    count: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PluginPartCount:
+        kwargs: dict[str, Any] = {}
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'count' in data:
+            kwargs['count'] = data['count']
+        return cls(**kwargs)
+
+@dataclass
+class PluginUsageQuota:
+    state: str = ""
+    used: int | None = None
+    limit: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PluginUsageQuota:
+        kwargs: dict[str, Any] = {}
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'used' in data:
+            kwargs['used'] = data['used']
+        if 'limit' in data:
+            kwargs['limit'] = data['limit']
+        return cls(**kwargs)
+
+@dataclass
+class PluginSummary:
+    id: str = ""
+    org_id: str = ""
+    owner_id: str | None = None
+    name: str = ""
+    kind: str = ""
+    visibility: str = ""
+    state: str = ""
+    approval_state: str = ""
+    picture_ref: str | None = None
+    part_counts: list[PluginPartCount] = field(default_factory=list)
+    created_at: str = ""
+    updated_at: str = ""
+    source_listing_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PluginSummary:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'owner_id' in data:
+            kwargs['owner_id'] = data['owner_id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'visibility' in data:
+            kwargs['visibility'] = data['visibility']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'approval_state' in data:
+            kwargs['approval_state'] = data['approval_state']
+        if 'picture_ref' in data:
+            kwargs['picture_ref'] = data['picture_ref']
+        if 'part_counts' in data:
+            kwargs['part_counts'] = data['part_counts']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'source_listing_id' in data:
+            kwargs['source_listing_id'] = data['source_listing_id']
+        return cls(**kwargs)
+
+@dataclass
+class ListPluginsRequest:
+    tab: PluginTab = PluginTab(0)
+    limit: int | None = None
+    cursor: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListPluginsRequest:
+        kwargs: dict[str, Any] = {}
+        if 'tab' in data:
+            kwargs['tab'] = data['tab']
+        if 'limit' in data:
+            kwargs['limit'] = data['limit']
+        if 'cursor' in data:
+            kwargs['cursor'] = data['cursor']
+        return cls(**kwargs)
+
+@dataclass
+class ListPluginsResponse:
+    items: list[PluginSummary] = field(default_factory=list)
+    next_cursor: str | None = None
+    company_corpo_usage: PluginUsageQuota | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListPluginsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'items' in data:
+            kwargs['items'] = data['items']
+        if 'next_cursor' in data:
+            kwargs['next_cursor'] = data['next_cursor']
+        if 'company_corpo_usage' in data:
+            kwargs['company_corpo_usage'] = data['company_corpo_usage']
+        return cls(**kwargs)
+
+@dataclass
+class GetPluginRequest:
+    plugin_id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetPluginRequest:
+        kwargs: dict[str, Any] = {}
+        if 'plugin_id' in data:
+            kwargs['plugin_id'] = data['plugin_id']
+        return cls(**kwargs)
+
+@dataclass
+class GetPluginResponse:
+    id: str = ""
+    org_id: str = ""
+    owner_id: str | None = None
+    name: str = ""
+    kind: str = ""
+    visibility: str = ""
+    state: str = ""
+    approval_state: str = ""
+    picture_ref: str | None = None
+    part_counts: list[PluginPartCount] = field(default_factory=list)
+    created_at: str = ""
+    updated_at: str = ""
+    tree_json: str = ""
+    source_listing_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetPluginResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'owner_id' in data:
+            kwargs['owner_id'] = data['owner_id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'visibility' in data:
+            kwargs['visibility'] = data['visibility']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'approval_state' in data:
+            kwargs['approval_state'] = data['approval_state']
+        if 'picture_ref' in data:
+            kwargs['picture_ref'] = data['picture_ref']
+        if 'part_counts' in data:
+            kwargs['part_counts'] = data['part_counts']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'tree_json' in data:
+            kwargs['tree_json'] = data['tree_json']
+        if 'source_listing_id' in data:
+            kwargs['source_listing_id'] = data['source_listing_id']
+        return cls(**kwargs)
+
+@dataclass
+class UploadDocumentRequest:
+    text: str = ""
+    source: str = ""
+    consent_ref: str = ""
+    lineage_ref: str = ""
+    sharing: SharingDisposition = SharingDisposition(0)
+    sharing_reason: str = ""
+    source_url: str | None = None
+    collected_at: str | None = None
+    tool: str | None = None
+    surface: str | None = None
+    content_hash: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> UploadDocumentRequest:
+        kwargs: dict[str, Any] = {}
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        if 'source' in data:
+            kwargs['source'] = data['source']
+        if 'consent_ref' in data:
+            kwargs['consent_ref'] = data['consent_ref']
+        if 'lineage_ref' in data:
+            kwargs['lineage_ref'] = data['lineage_ref']
+        if 'sharing' in data:
+            kwargs['sharing'] = data['sharing']
+        if 'sharing_reason' in data:
+            kwargs['sharing_reason'] = data['sharing_reason']
+        if 'source_url' in data:
+            kwargs['source_url'] = data['source_url']
+        if 'collected_at' in data:
+            kwargs['collected_at'] = data['collected_at']
+        if 'tool' in data:
+            kwargs['tool'] = data['tool']
+        if 'surface' in data:
+            kwargs['surface'] = data['surface']
+        if 'content_hash' in data:
+            kwargs['content_hash'] = data['content_hash']
+        return cls(**kwargs)
+
+@dataclass
+class UploadDocumentResponse:
+    id: str = ""
+    org: str = ""
+    state: str = ""
+    consent_ref: str = ""
+    lineage_ref: str = ""
+    source_url: str | None = None
+    collected_at: str | None = None
+    tool: str | None = None
+    surface: str | None = None
+    content_hash: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> UploadDocumentResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'org' in data:
+            kwargs['org'] = data['org']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'consent_ref' in data:
+            kwargs['consent_ref'] = data['consent_ref']
+        if 'lineage_ref' in data:
+            kwargs['lineage_ref'] = data['lineage_ref']
+        if 'source_url' in data:
+            kwargs['source_url'] = data['source_url']
+        if 'collected_at' in data:
+            kwargs['collected_at'] = data['collected_at']
+        if 'tool' in data:
+            kwargs['tool'] = data['tool']
+        if 'surface' in data:
+            kwargs['surface'] = data['surface']
+        if 'content_hash' in data:
+            kwargs['content_hash'] = data['content_hash']
+        return cls(**kwargs)
+
+@dataclass
+class GetDocumentRequest:
+    id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetDocumentRequest:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        return cls(**kwargs)
+
+@dataclass
+class GetDocumentResponse:
+    text: str = ""
+    source: str = ""
+    consent_ref: str = ""
+    lineage_ref: str = ""
+    source_url: str | None = None
+    collected_at: str | None = None
+    tool: str | None = None
+    surface: str | None = None
+    content_hash: str | None = None
+    sharing: SharingDisposition = SharingDisposition(0)
+    sharing_reason: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetDocumentResponse:
+        kwargs: dict[str, Any] = {}
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        if 'source' in data:
+            kwargs['source'] = data['source']
+        if 'consent_ref' in data:
+            kwargs['consent_ref'] = data['consent_ref']
+        if 'lineage_ref' in data:
+            kwargs['lineage_ref'] = data['lineage_ref']
+        if 'source_url' in data:
+            kwargs['source_url'] = data['source_url']
+        if 'collected_at' in data:
+            kwargs['collected_at'] = data['collected_at']
+        if 'tool' in data:
+            kwargs['tool'] = data['tool']
+        if 'surface' in data:
+            kwargs['surface'] = data['surface']
+        if 'content_hash' in data:
+            kwargs['content_hash'] = data['content_hash']
+        if 'sharing' in data:
+            kwargs['sharing'] = data['sharing']
+        if 'sharing_reason' in data:
+            kwargs['sharing_reason'] = data['sharing_reason']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteDocumentRequest:
+    id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteDocumentRequest:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteDocumentResponse:
+    id: str = ""
+    state: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteDocumentResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        return cls(**kwargs)
+
+@dataclass
+class IndexDocumentRequest:
+    id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> IndexDocumentRequest:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        return cls(**kwargs)
+
+@dataclass
+class IndexDocumentResponse:
+    id: str = ""
+    state: str = ""
+    version: int = 0
+    memory_id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> IndexDocumentResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'version' in data:
+            kwargs['version'] = data['version']
+        if 'memory_id' in data:
+            kwargs['memory_id'] = data['memory_id']
+        return cls(**kwargs)
+
+@dataclass
+class UnitVersionRef:
+    unit_id: str = ""
+    version: int = 0
+    content_sha256: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> UnitVersionRef:
+        kwargs: dict[str, Any] = {}
+        if 'unit_id' in data:
+            kwargs['unit_id'] = data['unit_id']
+        if 'version' in data:
+            kwargs['version'] = data['version']
+        if 'content_sha256' in data:
+            kwargs['content_sha256'] = data['content_sha256']
+        return cls(**kwargs)
+
+@dataclass
+class GroundingCitation:
+    unit: UnitVersionRef | None = None
+    source_id: str = ""
+    source_url: str = ""
+    collected_at: str = ""
+    tool: str = ""
+    surface: str = ""
+    content_hash: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GroundingCitation:
+        kwargs: dict[str, Any] = {}
+        if 'unit' in data:
+            kwargs['unit'] = data['unit']
+        if 'source_id' in data:
+            kwargs['source_id'] = data['source_id']
+        if 'source_url' in data:
+            kwargs['source_url'] = data['source_url']
+        if 'collected_at' in data:
+            kwargs['collected_at'] = data['collected_at']
+        if 'tool' in data:
+            kwargs['tool'] = data['tool']
+        if 'surface' in data:
+            kwargs['surface'] = data['surface']
+        if 'content_hash' in data:
+            kwargs['content_hash'] = data['content_hash']
+        return cls(**kwargs)
+
+@dataclass
+class GroundingPassage:
+    citation: GroundingCitation | None = None
+    text: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GroundingPassage:
+        kwargs: dict[str, Any] = {}
+        if 'citation' in data:
+            kwargs['citation'] = data['citation']
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        return cls(**kwargs)
+
+@dataclass
+class QuerySnapshot:
+    snapshot_id: str = ""
+    grant_revision: int = 0
+    resource_revision: int = 0
+    units: list[UnitVersionRef] = field(default_factory=list)
+    created_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> QuerySnapshot:
+        kwargs: dict[str, Any] = {}
+        if 'snapshot_id' in data:
+            kwargs['snapshot_id'] = data['snapshot_id']
+        if 'grant_revision' in data:
+            kwargs['grant_revision'] = data['grant_revision']
+        if 'resource_revision' in data:
+            kwargs['resource_revision'] = data['resource_revision']
+        if 'units' in data:
+            kwargs['units'] = data['units']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        return cls(**kwargs)
+
+@dataclass
+class QueryRagRequest:
+    question: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> QueryRagRequest:
+        kwargs: dict[str, Any] = {}
+        if 'question' in data:
+            kwargs['question'] = data['question']
+        return cls(**kwargs)
+
+@dataclass
+class QueryRagResponse:
+    answer_kind: str = ""
+    answer: str = ""
+    passages: list[GroundingPassage] = field(default_factory=list)
+    citations: list[GroundingCitation] = field(default_factory=list)
+    snapshot: QuerySnapshot | None = None
+    insufficient_evidence: bool = False
+    limitations: list[str] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> QueryRagResponse:
+        kwargs: dict[str, Any] = {}
+        if 'answer_kind' in data:
+            kwargs['answer_kind'] = data['answer_kind']
+        if 'answer' in data:
+            kwargs['answer'] = data['answer']
+        if 'passages' in data:
+            kwargs['passages'] = data['passages']
+        if 'citations' in data:
+            kwargs['citations'] = data['citations']
+        if 'snapshot' in data:
+            kwargs['snapshot'] = data['snapshot']
+        if 'insufficient_evidence' in data:
+            kwargs['insufficient_evidence'] = data['insufficient_evidence']
+        if 'limitations' in data:
+            kwargs['limitations'] = data['limitations']
+        return cls(**kwargs)
+
+@dataclass
+class TokenEvent:
+    type: str = ""
+    request_id: str = ""
+    model: str = ""
+    delta: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> TokenEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'request_id' in data:
+            kwargs['request_id'] = data['request_id']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'delta' in data:
+            kwargs['delta'] = data['delta']
+        return cls(**kwargs)
+
+@dataclass
+class InferenceProgressEvent:
+    type: str = ""
+    request_id: str = ""
+    completed_tokens: int = 0
+    status: InferenceProgressStatus = InferenceProgressStatus(0)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> InferenceProgressEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'request_id' in data:
+            kwargs['request_id'] = data['request_id']
+        if 'completed_tokens' in data:
+            kwargs['completed_tokens'] = data['completed_tokens']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        return cls(**kwargs)
+
+@dataclass
+class QueueEvent:
+    type: str = ""
+    pending: int = 0
+    running: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> QueueEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'pending' in data:
+            kwargs['pending'] = data['pending']
+        if 'running' in data:
+            kwargs['running'] = data['running']
+        return cls(**kwargs)
+
+@dataclass
+class ModelLoadEvent:
+    type: str = ""
+    model: str = ""
+    status: ModelLoadStatus = ModelLoadStatus(0)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ModelLoadEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        return cls(**kwargs)
+
+@dataclass
+class TrainingRunEvent:
+    type: str = ""
+    run_id: str = ""
+    status: TrainingRunStatus = TrainingRunStatus(0)
+    progress: float = 0.0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> TrainingRunEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'run_id' in data:
+            kwargs['run_id'] = data['run_id']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'progress' in data:
+            kwargs['progress'] = data['progress']
+        return cls(**kwargs)
+
+@dataclass
+class GpuMachineStartEvent:
+    type: str = ""
+    status: GpuMachineStartStatus = GpuMachineStartStatus(0)
+    actor_id: str = ""
+    occurred_epoch: int = 0
+    machine_id: str | None = None
+    action_id: int | None = None
+    reason: str = ""
+    cost_estimate_microusd: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GpuMachineStartEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'actor_id' in data:
+            kwargs['actor_id'] = data['actor_id']
+        if 'occurred_epoch' in data:
+            kwargs['occurred_epoch'] = data['occurred_epoch']
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'action_id' in data:
+            kwargs['action_id'] = data['action_id']
+        if 'reason' in data:
+            kwargs['reason'] = data['reason']
+        if 'cost_estimate_microusd' in data:
+            kwargs['cost_estimate_microusd'] = data['cost_estimate_microusd']
+        return cls(**kwargs)
+
+@dataclass
+class GpuMachineStopEvent:
+    type: str = ""
+    status: GpuMachineStopStatus = GpuMachineStopStatus(0)
+    actor_id: str = ""
+    occurred_epoch: int = 0
+    machine_id: str | None = None
+    action_id: int | None = None
+    reason: str = ""
+    cost_estimate_microusd: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GpuMachineStopEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'actor_id' in data:
+            kwargs['actor_id'] = data['actor_id']
+        if 'occurred_epoch' in data:
+            kwargs['occurred_epoch'] = data['occurred_epoch']
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'action_id' in data:
+            kwargs['action_id'] = data['action_id']
+        if 'reason' in data:
+            kwargs['reason'] = data['reason']
+        if 'cost_estimate_microusd' in data:
+            kwargs['cost_estimate_microusd'] = data['cost_estimate_microusd']
+        return cls(**kwargs)
+
+@dataclass
+class GpuMachineSwitchEvent:
+    type: str = ""
+    status: GpuMachineSwitchStatus = GpuMachineSwitchStatus(0)
+    actor_id: str = ""
+    occurred_epoch: int = 0
+    machine_id: str | None = None
+    action_id: int | None = None
+    reason: str = ""
+    cost_estimate_microusd: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GpuMachineSwitchEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'actor_id' in data:
+            kwargs['actor_id'] = data['actor_id']
+        if 'occurred_epoch' in data:
+            kwargs['occurred_epoch'] = data['occurred_epoch']
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'action_id' in data:
+            kwargs['action_id'] = data['action_id']
+        if 'reason' in data:
+            kwargs['reason'] = data['reason']
+        if 'cost_estimate_microusd' in data:
+            kwargs['cost_estimate_microusd'] = data['cost_estimate_microusd']
+        return cls(**kwargs)
+
+@dataclass
+class GpuMachineRefusedEvent:
+    type: str = ""
+    status: GpuMachineRefusedStatus = GpuMachineRefusedStatus(0)
+    actor_id: str = ""
+    occurred_epoch: int = 0
+    machine_id: str | None = None
+    action_id: int | None = None
+    reason: str = ""
+    cost_estimate_microusd: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GpuMachineRefusedEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'actor_id' in data:
+            kwargs['actor_id'] = data['actor_id']
+        if 'occurred_epoch' in data:
+            kwargs['occurred_epoch'] = data['occurred_epoch']
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'action_id' in data:
+            kwargs['action_id'] = data['action_id']
+        if 'reason' in data:
+            kwargs['reason'] = data['reason']
+        if 'cost_estimate_microusd' in data:
+            kwargs['cost_estimate_microusd'] = data['cost_estimate_microusd']
+        return cls(**kwargs)
+
+@dataclass
+class DeviceRelayReadyEvent:
+    type: str = ""
+    device_id: str = ""
+    envelope_id: str = ""
+    from_device_id: str = ""
+    bot_id: str = ""
+    pending_count: int = 0
+    occurred_epoch: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeviceRelayReadyEvent:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'device_id' in data:
+            kwargs['device_id'] = data['device_id']
+        if 'envelope_id' in data:
+            kwargs['envelope_id'] = data['envelope_id']
+        if 'from_device_id' in data:
+            kwargs['from_device_id'] = data['from_device_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'pending_count' in data:
+            kwargs['pending_count'] = data['pending_count']
+        if 'occurred_epoch' in data:
+            kwargs['occurred_epoch'] = data['occurred_epoch']
+        return cls(**kwargs)
+
+@dataclass
+class EventEnvelope:
+    org_id: str = ""
+    sequence: int = 0
+    token: TokenEvent | None = None
+    inference_progress: InferenceProgressEvent | None = None
+    queue: QueueEvent | None = None
+    model_load: ModelLoadEvent | None = None
+    training_run: TrainingRunEvent | None = None
+    gpu_machine_start: GpuMachineStartEvent | None = None
+    gpu_machine_stop: GpuMachineStopEvent | None = None
+    gpu_machine_switch: GpuMachineSwitchEvent | None = None
+    gpu_machine_refused: GpuMachineRefusedEvent | None = None
+    device_relay_ready: DeviceRelayReadyEvent | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> EventEnvelope:
+        kwargs: dict[str, Any] = {}
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'sequence' in data:
+            kwargs['sequence'] = data['sequence']
+        if 'token' in data:
+            kwargs['token'] = data['token']
+        if 'inference_progress' in data:
+            kwargs['inference_progress'] = data['inference_progress']
+        if 'queue' in data:
+            kwargs['queue'] = data['queue']
+        if 'model_load' in data:
+            kwargs['model_load'] = data['model_load']
+        if 'training_run' in data:
+            kwargs['training_run'] = data['training_run']
+        if 'gpu_machine_start' in data:
+            kwargs['gpu_machine_start'] = data['gpu_machine_start']
+        if 'gpu_machine_stop' in data:
+            kwargs['gpu_machine_stop'] = data['gpu_machine_stop']
+        if 'gpu_machine_switch' in data:
+            kwargs['gpu_machine_switch'] = data['gpu_machine_switch']
+        if 'gpu_machine_refused' in data:
+            kwargs['gpu_machine_refused'] = data['gpu_machine_refused']
+        if 'device_relay_ready' in data:
+            kwargs['device_relay_ready'] = data['device_relay_ready']
+        return cls(**kwargs)
+
+@dataclass
+class RealtimeSubscribeRequest:
+    type: str = ""
+    channels: list[str] = field(default_factory=list)
+    last_sequence: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RealtimeSubscribeRequest:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'channels' in data:
+            kwargs['channels'] = data['channels']
+        if 'last_sequence' in data:
+            kwargs['last_sequence'] = data['last_sequence']
+        return cls(**kwargs)
+
+@dataclass
+class RealtimeSubscribeAck:
+    type: str = ""
+    org_id: str = ""
+    channels: list[str] = field(default_factory=list)
+    current_sequence: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RealtimeSubscribeAck:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'channels' in data:
+            kwargs['channels'] = data['channels']
+        if 'current_sequence' in data:
+            kwargs['current_sequence'] = data['current_sequence']
+        return cls(**kwargs)
+
+@dataclass
+class RealtimeHeartbeat:
+    type: str = ""
+    server_epoch: int = 0
+    interval_seconds: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RealtimeHeartbeat:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'server_epoch' in data:
+            kwargs['server_epoch'] = data['server_epoch']
+        if 'interval_seconds' in data:
+            kwargs['interval_seconds'] = data['interval_seconds']
+        return cls(**kwargs)
+
+@dataclass
+class RealtimeError:
+    type: str = ""
+    code: str = ""
+    message: str = ""
+    fatal: bool = False
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RealtimeError:
+        kwargs: dict[str, Any] = {}
+        if 'type' in data:
+            kwargs['type'] = data['type']
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'message' in data:
+            kwargs['message'] = data['message']
+        if 'fatal' in data:
+            kwargs['fatal'] = data['fatal']
+        return cls(**kwargs)
+
+@dataclass
+class VaultPublicIdentity:
+    suite: str = ""
+    x25519_pk: str = ""
+    mlkem1024_pk: str = ""
+    ed25519_pk: str = ""
+    mldsa87_pk: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> VaultPublicIdentity:
+        kwargs: dict[str, Any] = {}
+        if 'suite' in data:
+            kwargs['suite'] = data['suite']
+        if 'x25519_pk' in data:
+            kwargs['x25519_pk'] = data['x25519_pk']
+        if 'mlkem1024_pk' in data:
+            kwargs['mlkem1024_pk'] = data['mlkem1024_pk']
+        if 'ed25519_pk' in data:
+            kwargs['ed25519_pk'] = data['ed25519_pk']
+        if 'mldsa87_pk' in data:
+            kwargs['mldsa87_pk'] = data['mldsa87_pk']
+        return cls(**kwargs)
+
+@dataclass
+class VaultEnvelope:
+    schema: str = ""
+    suite: str = ""
+    kem: str = ""
+    aead: str = ""
+    sig: str = ""
+    uri: str = ""
+    aad: str = ""
+    ephemeral_x25519_pk: str = ""
+    mlkem_ct: str = ""
+    nonce: str = ""
+    ciphertext: str = ""
+    ed25519_sig: str = ""
+    mldsa_sig: str = ""
+    sender_fingerprint: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> VaultEnvelope:
+        kwargs: dict[str, Any] = {}
+        if 'schema' in data:
+            kwargs['schema'] = data['schema']
+        if 'suite' in data:
+            kwargs['suite'] = data['suite']
+        if 'kem' in data:
+            kwargs['kem'] = data['kem']
+        if 'aead' in data:
+            kwargs['aead'] = data['aead']
+        if 'sig' in data:
+            kwargs['sig'] = data['sig']
+        if 'uri' in data:
+            kwargs['uri'] = data['uri']
+        if 'aad' in data:
+            kwargs['aad'] = data['aad']
+        if 'ephemeral_x25519_pk' in data:
+            kwargs['ephemeral_x25519_pk'] = data['ephemeral_x25519_pk']
+        if 'mlkem_ct' in data:
+            kwargs['mlkem_ct'] = data['mlkem_ct']
+        if 'nonce' in data:
+            kwargs['nonce'] = data['nonce']
+        if 'ciphertext' in data:
+            kwargs['ciphertext'] = data['ciphertext']
+        if 'ed25519_sig' in data:
+            kwargs['ed25519_sig'] = data['ed25519_sig']
+        if 'mldsa_sig' in data:
+            kwargs['mldsa_sig'] = data['mldsa_sig']
+        if 'sender_fingerprint' in data:
+            kwargs['sender_fingerprint'] = data['sender_fingerprint']
+        return cls(**kwargs)
+
+@dataclass
+class VaultRecordSummary:
+    record_id: str = ""
+    kind: str = ""
+    uri: str = ""
+    owner_fingerprint: str = ""
+    ciphertext_sha256: str = ""
+    created_at: str = ""
+    updated_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> VaultRecordSummary:
+        kwargs: dict[str, Any] = {}
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'uri' in data:
+            kwargs['uri'] = data['uri']
+        if 'owner_fingerprint' in data:
+            kwargs['owner_fingerprint'] = data['owner_fingerprint']
+        if 'ciphertext_sha256' in data:
+            kwargs['ciphertext_sha256'] = data['ciphertext_sha256']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class VaultRecord:
+    record_id: str = ""
+    kind: str = ""
+    uri: str = ""
+    owner_fingerprint: str = ""
+    ciphertext_sha256: str = ""
+    envelope: VaultEnvelope | None = None
+    created_at: str = ""
+    updated_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> VaultRecord:
+        kwargs: dict[str, Any] = {}
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'uri' in data:
+            kwargs['uri'] = data['uri']
+        if 'owner_fingerprint' in data:
+            kwargs['owner_fingerprint'] = data['owner_fingerprint']
+        if 'ciphertext_sha256' in data:
+            kwargs['ciphertext_sha256'] = data['ciphertext_sha256']
+        if 'envelope' in data:
+            kwargs['envelope'] = data['envelope']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class GetVaultPublicKeyRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetVaultPublicKeyRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class GetVaultPublicKeyResponse:
+    suite: str = ""
+    fingerprint: str = ""
+    public_identity: VaultPublicIdentity | None = None
+    updated_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetVaultPublicKeyResponse:
+        kwargs: dict[str, Any] = {}
+        if 'suite' in data:
+            kwargs['suite'] = data['suite']
+        if 'fingerprint' in data:
+            kwargs['fingerprint'] = data['fingerprint']
+        if 'public_identity' in data:
+            kwargs['public_identity'] = data['public_identity']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class PutVaultPublicKeyRequest:
+    public_identity: VaultPublicIdentity | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PutVaultPublicKeyRequest:
+        kwargs: dict[str, Any] = {}
+        if 'public_identity' in data:
+            kwargs['public_identity'] = data['public_identity']
+        return cls(**kwargs)
+
+@dataclass
+class PutVaultPublicKeyResponse:
+    suite: str = ""
+    fingerprint: str = ""
+    public_identity: VaultPublicIdentity | None = None
+    updated_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PutVaultPublicKeyResponse:
+        kwargs: dict[str, Any] = {}
+        if 'suite' in data:
+            kwargs['suite'] = data['suite']
+        if 'fingerprint' in data:
+            kwargs['fingerprint'] = data['fingerprint']
+        if 'public_identity' in data:
+            kwargs['public_identity'] = data['public_identity']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class ListVaultRecordsRequest:
+    kind: str | None = None
+    limit: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListVaultRecordsRequest:
+        kwargs: dict[str, Any] = {}
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'limit' in data:
+            kwargs['limit'] = data['limit']
+        return cls(**kwargs)
+
+@dataclass
+class ListVaultRecordsResponse:
+    object: str = ""
+    data: list[VaultRecordSummary] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListVaultRecordsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class GetVaultRecordRequest:
+    record_id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetVaultRecordRequest:
+        kwargs: dict[str, Any] = {}
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        return cls(**kwargs)
+
+@dataclass
+class GetVaultRecordResponse:
+    record_id: str = ""
+    kind: str = ""
+    uri: str = ""
+    owner_fingerprint: str = ""
+    ciphertext_sha256: str = ""
+    envelope: VaultEnvelope | None = None
+    created_at: str = ""
+    updated_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetVaultRecordResponse:
+        kwargs: dict[str, Any] = {}
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'uri' in data:
+            kwargs['uri'] = data['uri']
+        if 'owner_fingerprint' in data:
+            kwargs['owner_fingerprint'] = data['owner_fingerprint']
+        if 'ciphertext_sha256' in data:
+            kwargs['ciphertext_sha256'] = data['ciphertext_sha256']
+        if 'envelope' in data:
+            kwargs['envelope'] = data['envelope']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class PutVaultRecordRequest:
+    record_id: str = ""
+    kind: str = ""
+    envelope: VaultEnvelope | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PutVaultRecordRequest:
+        kwargs: dict[str, Any] = {}
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'envelope' in data:
+            kwargs['envelope'] = data['envelope']
+        return cls(**kwargs)
+
+@dataclass
+class PutVaultRecordResponse:
+    record_id: str = ""
+    kind: str = ""
+    uri: str = ""
+    owner_fingerprint: str = ""
+    ciphertext_sha256: str = ""
+    created_at: str = ""
+    updated_at: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PutVaultRecordResponse:
+        kwargs: dict[str, Any] = {}
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        if 'kind' in data:
+            kwargs['kind'] = data['kind']
+        if 'uri' in data:
+            kwargs['uri'] = data['uri']
+        if 'owner_fingerprint' in data:
+            kwargs['owner_fingerprint'] = data['owner_fingerprint']
+        if 'ciphertext_sha256' in data:
+            kwargs['ciphertext_sha256'] = data['ciphertext_sha256']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteVaultRecordRequest:
+    record_id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteVaultRecordRequest:
+        kwargs: dict[str, Any] = {}
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteVaultRecordResponse:
+    deleted: bool = False
+    record_id: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteVaultRecordResponse:
+        kwargs: dict[str, Any] = {}
+        if 'deleted' in data:
+            kwargs['deleted'] = data['deleted']
+        if 'record_id' in data:
+            kwargs['record_id'] = data['record_id']
+        return cls(**kwargs)
+
+PROTO_FILES: tuple[str, ...] = (
+    "eigna/v1/annotations.proto",
+    "eigna/v1/audio_media.proto",
+    "eigna/v1/collector.proto",
+    "eigna/v1/common.proto",
+    "eigna/v1/compute.proto",
+    "eigna/v1/devices.proto",
+    "eigna/v1/inference.proto",
+    "eigna/v1/mcp.proto",
+    "eigna/v1/rag.proto",
+    "eigna/v1/realtime.proto",
+    "eigna/v1/vault.proto",
+)
+
+PROTO_ENUM_NAMES: tuple[str, ...] = (
+    'BillingTier',
+    'AutoLearningCycleStatus',
+    'SharingDisposition',
+    'ComputeTenancy',
+    'HandoverState',
+    'DeviceKind',
+    'DeviceTransport',
+    'FeedbackRating',
+    'PluginTab',
+    'InferenceProgressStatus',
+    'ModelLoadStatus',
+    'TrainingRunStatus',
+    'GpuMachineStartStatus',
+    'GpuMachineStopStatus',
+    'GpuMachineSwitchStatus',
+    'GpuMachineRefusedStatus',
+)
+
+PROTO_MESSAGE_NAMES: tuple[str, ...] = (
+    'HttpRule',
+    'WsChannelRule',
+    'CreateTranscriptionRequest',
+    'CreateTranscriptionResponse',
+    'GeneratedImage',
+    'CreateImageGenerationRequest',
+    'CreateImageGenerationResponse',
+    'CreateVideoGenerationRequest',
+    'CreateVideoGenerationResponse',
+    'GrantSelector',
+    'CollectionJobRef',
+    'CollectionJobStatus',
+    'CollectedUnit',
+    'BucketItem',
+    'IncomingObservation',
+    'StoredObservation',
+    'IngestBucketItemRequest',
+    'IngestBucketItemResponse',
+    'ListBucketItemsRequest',
+    'ListBucketItemsResponse',
+    'IngestObservationRequest',
+    'IngestObservationResponse',
+    'ListObservationsRequest',
+    'ListObservationsResponse',
+    'SealedBenchmarkReport',
+    'AutoLearningCycle',
+    'GetAutoLearningStatusRequest',
+    'GetAutoLearningStatusResponse',
+    'EvaluateAutoLearningRequest',
+    'EvaluateAutoLearningResponse',
+    'ErrorDetail',
+    'ErrorResponse',
+    'SharingLabel',
+    'Empty',
+    'HealthCheckRequest',
+    'HealthCheckResponse',
+    'CapabilityEntry',
+    'ExpertSummary',
+    'ModelCapabilities',
+    'CapabilityModelSummary',
+    'GetCapabilitiesRequest',
+    'GetCapabilitiesResponse',
+    'GetUsageRequest',
+    'GetUsageResponse',
+    'GetCostRequest',
+    'GetCostResponse',
+    'ComputeMachine',
+    'ListMachinesRequest',
+    'ListMachinesResponse',
+    'RegisterMachineRequest',
+    'RegisterMachineResponse',
+    'HandoverMachineRequest',
+    'HandoverMachineResponse',
+    'DeviceRecord',
+    'DeviceRelayEnvelope',
+    'HeartbeatDeviceRequest',
+    'HeartbeatDeviceResponse',
+    'ListDevicesRequest',
+    'ListDevicesResponse',
+    'DeleteDeviceRequest',
+    'DeleteDeviceResponse',
+    'EnqueueDeviceRelayRequest',
+    'EnqueueDeviceRelayResponse',
+    'PollDeviceRelayRequest',
+    'PollDeviceRelayResponse',
+    'ChatToolCallFunction',
+    'ChatToolCall',
+    'ChatMessage',
+    'StreamOptions',
+    'ResponseFormat',
+    'ChatFunctionDefinition',
+    'ChatTool',
+    'TokenUsage',
+    'ChatCompletionChoice',
+    'CreateChatCompletionRequest',
+    'CreateChatCompletionResponse',
+    'ResponseContentPart',
+    'ResponseOutputItem',
+    'ResponseUsage',
+    'CreateResponseRequest',
+    'CreateResponseResponse',
+    'ModelSummary',
+    'ListModelsRequest',
+    'ListModelsResponse',
+    'EmbeddingItem',
+    'EmbeddingUsage',
+    'CreateEmbeddingRequest',
+    'CreateEmbeddingResponse',
+    'RerankResult',
+    'RerankRequest',
+    'RerankResponse',
+    'SubmitFeedbackRequest',
+    'SubmitFeedbackResponse',
+    'McpJsonRpcError',
+    'CallMcpRequest',
+    'CallMcpResponse',
+    'PluginPartCount',
+    'PluginUsageQuota',
+    'PluginSummary',
+    'ListPluginsRequest',
+    'ListPluginsResponse',
+    'GetPluginRequest',
+    'GetPluginResponse',
+    'UploadDocumentRequest',
+    'UploadDocumentResponse',
+    'GetDocumentRequest',
+    'GetDocumentResponse',
+    'DeleteDocumentRequest',
+    'DeleteDocumentResponse',
+    'IndexDocumentRequest',
+    'IndexDocumentResponse',
+    'UnitVersionRef',
+    'GroundingCitation',
+    'GroundingPassage',
+    'QuerySnapshot',
+    'QueryRagRequest',
+    'QueryRagResponse',
+    'TokenEvent',
+    'InferenceProgressEvent',
+    'QueueEvent',
+    'ModelLoadEvent',
+    'TrainingRunEvent',
+    'GpuMachineStartEvent',
+    'GpuMachineStopEvent',
+    'GpuMachineSwitchEvent',
+    'GpuMachineRefusedEvent',
+    'DeviceRelayReadyEvent',
+    'EventEnvelope',
+    'RealtimeSubscribeRequest',
+    'RealtimeSubscribeAck',
+    'RealtimeHeartbeat',
+    'RealtimeError',
+    'VaultPublicIdentity',
+    'VaultEnvelope',
+    'VaultRecordSummary',
+    'VaultRecord',
+    'GetVaultPublicKeyRequest',
+    'GetVaultPublicKeyResponse',
+    'PutVaultPublicKeyRequest',
+    'PutVaultPublicKeyResponse',
+    'ListVaultRecordsRequest',
+    'ListVaultRecordsResponse',
+    'GetVaultRecordRequest',
+    'GetVaultRecordResponse',
+    'PutVaultRecordRequest',
+    'PutVaultRecordResponse',
+    'DeleteVaultRecordRequest',
+    'DeleteVaultRecordResponse',
+)

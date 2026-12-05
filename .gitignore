@@ -1,0 +1,21 @@
+# Dependencies and package outputs
+node_modules/
+sdks/typescript/dist/
+sdks/typescript/.test-dist/
+*.tsbuildinfo
+
+# Rust build artifacts
+sdks/rust/target/
+
+# Python caches and environments
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+sdks/python/build/
+sdks/python/dist/
+
+# Temporary sync checkouts and OS files
+.backend-checkout/
+.DS_Store

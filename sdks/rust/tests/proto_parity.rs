@@ -1,0 +1,338 @@
+use buffa::{EnumValue, Message, MessageField, MessageView};
+use eigna_sdk::proto;
+use eigna_sdk::proto::__buffa::oneof::event_envelope;
+use eigna_sdk::proto::__buffa::view;
+use serde::{de::DeserializeOwned, Serialize};
+
+fn assert_borrowed_from_wire(s: &str, wire: &[u8], label: &str) {
+    if s.is_empty() {
+        return;
+    }
+    let start = wire.as_ptr() as usize;
+    let end = start + wire.len();
+    let ptr = s.as_ptr() as usize;
+    assert!(
+        ptr >= start && ptr + s.len() <= end,
+        "{label} was not zero-copy borrowed from the wire buffer"
+    );
+}
+
+fn roundtrip_binary_and_json<M>(msg: &M) -> Vec<u8>
+where
+    M: Message + PartialEq + std::fmt::Debug + Serialize + DeserializeOwned,
+{
+    let encoded = msg.encode_to_vec();
+    let decoded = M::decode_from_slice(&encoded).expect("binary proto3 decode");
+    assert_eq!(&decoded, msg, "binary proto3 round-trip mismatch");
+
+    let json_str = serde_json::to_string(msg).expect("proto3 JSON serialize");
+    let from_json: M = serde_json::from_str(&json_str).expect("proto3 JSON deserialize");
+    assert_eq!(&from_json, msg, "proto3 JSON round-trip mismatch");
+    encoded
+}
+
+#[test]
+fn parity_chat_completion_request() {
+    let req = proto::CreateChatCompletionRequest {
+        model: "eigna://org/org-acme/model/acme-coding".into(),
+        messages: vec![proto::ChatMessage {
+            role: "user".into(),
+            content: "Explain hybrid post-quantum key exchange.".into(),
+            ..Default::default()
+        }],
+        stream: Some(true),
+        stream_options: MessageField::some(proto::StreamOptions {
+            include_usage: true,
+            ..Default::default()
+        }),
+        temperature: Some(0.2),
+        max_tokens: Some(512),
+        reasoning_effort: Some("medium".into()),
+        rag_enabled: Some(true),
+        ..Default::default()
+    };
+
+    let wire = roundtrip_binary_and_json(&req);
+    let msg_view =
+        view::CreateChatCompletionRequestView::decode_view(&wire).expect("zero-copy decode_view");
+    assert_eq!(msg_view.model, "eigna://org/org-acme/model/acme-coding");
+    assert_borrowed_from_wire(msg_view.model, &wire, "chat.model");
+    assert_eq!(msg_view.messages.len(), 1);
+    assert_borrowed_from_wire(
+        msg_view.messages[0].content,
+        &wire,
+        "chat.messages[0].content",
+    );
+    assert_eq!(msg_view.stream, Some(true));
+    assert_eq!(msg_view.max_tokens, Some(512));
+    assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), req);
+}
+
+#[test]
+fn parity_device_heartbeat_request() {
+    let req = proto::HeartbeatDeviceRequest {
+        device_id: "dev-studio-1".into(),
+        user_id: Some("member:alice".into()),
+        hostname: "studio.local".into(),
+        display_name: Some("Workstation".into()),
+        os: "macos-15.2".into(),
+        arch: "arm64".into(),
+        device_kind: EnumValue::Known(proto::DeviceKind::DEVICE_KIND_MAC),
+        iroh_node_id: Some("iroh_node_998877665544".into()),
+        tailscale_ip: Some("100.64.0.10".into()),
+        lan_ip: Some("192.168.1.10".into()),
+        pq_pubkey_fingerprint: "f".repeat(64),
+        hosted_bot_ids: vec!["bot-coding".into(), "bot-ops".into()],
+        ..Default::default()
+    };
+
+    let wire = roundtrip_binary_and_json(&req);
+    let msg_view =
+        view::HeartbeatDeviceRequestView::decode_view(&wire).expect("zero-copy decode_view");
+    assert_eq!(msg_view.device_id, "dev-studio-1");
+    assert_borrowed_from_wire(msg_view.device_id, &wire, "heartbeat.device_id");
+    assert_borrowed_from_wire(msg_view.hostname, &wire, "heartbeat.hostname");
+    assert_eq!(
+        msg_view.device_kind,
+        EnumValue::Known(proto::DeviceKind::DEVICE_KIND_MAC)
+    );
+    assert_eq!(msg_view.hosted_bot_ids.len(), 2);
+    assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), req);
+}
+
+#[test]
+fn parity_enqueue_device_relay_request() {
+    let req = proto::EnqueueDeviceRelayRequest {
+        device_id: "dev-target".into(),
+        envelope_id: Some("env-001".into()),
+        from_device_id: "dev-sender".into(),
+        bot_id: "bot-coding".into(),
+        pq_ciphertext_b64: "bWxrZW0xMDI0LWNpcGhlcnRleHQ=".into(),
+        pq_nonce_b64: "AQIDBAUGBwgJCgsM".into(),
+        pq_signature_b64: "c2lnbmF0dXJlLWJ5dGVz".into(),
+        ttl_seconds: Some(300),
+        ..Default::default()
+    };
+
+    let wire = roundtrip_binary_and_json(&req);
+    let msg_view =
+        view::EnqueueDeviceRelayRequestView::decode_view(&wire).expect("zero-copy decode_view");
+    assert_eq!(msg_view.device_id, "dev-target");
+    assert_borrowed_from_wire(msg_view.device_id, &wire, "relay.device_id");
+    assert_borrowed_from_wire(msg_view.pq_ciphertext_b64, &wire, "relay.pq_ciphertext_b64");
+    assert_eq!(msg_view.ttl_seconds, Some(300));
+    assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), req);
+}
+
+#[test]
+fn parity_event_envelope_oneof_variants() {
+    let cases: Vec<proto::EventEnvelope> = vec![
+        proto::EventEnvelope {
+            org_id: "org-acme".into(),
+            sequence: 1,
+            event: Some(event_envelope::Event::from(proto::TokenEvent {
+                r#type: "token".into(),
+                request_id: "req-1".into(),
+                model: "acme-coding".into(),
+                delta: "Hello world".into(),
+                ..Default::default()
+            })),
+            ..Default::default()
+        },
+        proto::EventEnvelope {
+            org_id: "org-acme".into(),
+            sequence: 2,
+            event: Some(event_envelope::Event::from(proto::InferenceProgressEvent {
+                r#type: "inference.progress".into(),
+                request_id: "req-1".into(),
+                completed_tokens: 42,
+                status: EnumValue::Known(
+                    proto::InferenceProgressStatus::INFERENCE_PROGRESS_STATUS_RUNNING,
+                ),
+                ..Default::default()
+            })),
+            ..Default::default()
+        },
+        proto::EventEnvelope {
+            org_id: "org-acme".into(),
+            sequence: 3,
+            event: Some(event_envelope::Event::from(proto::GpuMachineStartEvent {
+                r#type: "gpu.machine.start".into(),
+                status: EnumValue::Known(
+                    proto::GpuMachineStartStatus::GPU_MACHINE_START_STATUS_READY,
+                ),
+                actor_id: "system".into(),
+                occurred_epoch: 1_764_950_400,
+                machine_id: Some("gpu-exclusive-42".into()),
+                action_id: Some(7),
+                reason: "model_demand".into(),
+                cost_estimate_microusd: None,
+                ..Default::default()
+            })),
+            ..Default::default()
+        },
+        proto::EventEnvelope {
+            org_id: "org-acme".into(),
+            sequence: 4,
+            event: Some(event_envelope::Event::from(proto::GpuMachineRefusedEvent {
+                r#type: "gpu.machine.refused".into(),
+                status: EnumValue::Known(
+                    proto::GpuMachineRefusedStatus::GPU_MACHINE_REFUSED_STATUS_REFUSED,
+                ),
+                actor_id: "system".into(),
+                occurred_epoch: 1_764_950_401,
+                machine_id: None,
+                action_id: None,
+                reason: "gpu_daily_spend_cap".into(),
+                cost_estimate_microusd: None,
+                ..Default::default()
+            })),
+            ..Default::default()
+        },
+        proto::EventEnvelope {
+            org_id: "org-acme".into(),
+            sequence: 5,
+            event: Some(event_envelope::Event::from(proto::DeviceRelayReadyEvent {
+                r#type: "device.relay.ready".into(),
+                device_id: "dev-target".into(),
+                envelope_id: "env-001".into(),
+                from_device_id: "dev-sender".into(),
+                bot_id: "bot-coding".into(),
+                pending_count: 1,
+                occurred_epoch: 1_764_950_402,
+                ..Default::default()
+            })),
+            ..Default::default()
+        },
+    ];
+
+    for env in &cases {
+        let wire = roundtrip_binary_and_json(env);
+        let msg_view = view::EventEnvelopeView::decode_view(&wire).expect("zero-copy decode_view");
+        assert_eq!(msg_view.org_id, env.org_id);
+        assert_borrowed_from_wire(msg_view.org_id, &wire, "envelope.org_id");
+        assert_eq!(msg_view.sequence, env.sequence);
+        assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), *env);
+    }
+}
+
+#[test]
+fn parity_vault_record() {
+    let rec = proto::VaultRecord {
+        record_id: "note-1".into(),
+        kind: "chat_note".into(),
+        uri: "eigna://vault/note-1".into(),
+        owner_fingerprint: "a".repeat(64),
+        ciphertext_sha256: "b".repeat(64),
+        envelope: MessageField::some(proto::VaultEnvelope {
+            schema: "eigna-envelope-v1".into(),
+            suite: "eigna-pq-v1".into(),
+            kem: "x25519-mlkem1024".into(),
+            aead: "chacha20poly1305".into(),
+            sig: "ed25519-mldsa87".into(),
+            uri: "eigna://vault/note-1".into(),
+            aad: "YWFk".into(),
+            ephemeral_x25519_pk: "cGs=".into(),
+            mlkem_ct: "Y3Q=".into(),
+            nonce: "bm9uY2U=".into(),
+            ciphertext: "Y2lwaGVydGV4dA==".into(),
+            ed25519_sig: "c2lnMQ==".into(),
+            mldsa_sig: "c2lnMg==".into(),
+            sender_fingerprint: "a".repeat(64),
+            ..Default::default()
+        }),
+        created_at: "2026-12-05T12:00:00Z".into(),
+        updated_at: "2026-12-05T12:01:00Z".into(),
+        ..Default::default()
+    };
+
+    let wire = roundtrip_binary_and_json(&rec);
+    let msg_view = view::VaultRecordView::decode_view(&wire).expect("zero-copy decode_view");
+    assert_eq!(msg_view.record_id, "note-1");
+    assert_borrowed_from_wire(msg_view.record_id, &wire, "vault.record_id");
+    assert_borrowed_from_wire(msg_view.envelope.schema, &wire, "vault.envelope.schema");
+    assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), rec);
+}
+
+#[test]
+fn parity_compute_machine() {
+    let machine = proto::ComputeMachine {
+        machine_id: "gpu-exclusive-42".into(),
+        org_id: "org-acme".into(),
+        compute_tenancy: EnumValue::Known(
+            proto::ComputeTenancy::COMPUTE_TENANCY_DEDICATED_EXCLUSIVE,
+        ),
+        max_orgs_per_machine: 1,
+        handover_state: EnumValue::Known(proto::HandoverState::HANDOVER_STATE_CREDIT_DEMO),
+        gpu_product: "Eigna Dedicated 96G".into(),
+        funding_source: "eigna_demo_credit".into(),
+        handed_over_at: None,
+        created_at: "2026-12-05T12:00:00Z".into(),
+        ..Default::default()
+    };
+
+    let wire = roundtrip_binary_and_json(&machine);
+    let msg_view = view::ComputeMachineView::decode_view(&wire).expect("zero-copy decode_view");
+    assert_eq!(msg_view.machine_id, "gpu-exclusive-42");
+    assert_borrowed_from_wire(msg_view.machine_id, &wire, "compute.machine_id");
+    assert_eq!(msg_view.max_orgs_per_machine, 1);
+    assert_eq!(
+        msg_view.compute_tenancy,
+        EnumValue::Known(proto::ComputeTenancy::COMPUTE_TENANCY_DEDICATED_EXCLUSIVE)
+    );
+    assert_eq!(
+        msg_view.to_owned_message().expect("to_owned_message"),
+        machine
+    );
+}
+
+#[test]
+fn parity_auto_learning_evaluate_request() {
+    let req = proto::EvaluateAutoLearningRequest {
+        model_id: "acme-coding".into(),
+        base_version: "v1".into(),
+        candidate_version: Some("v2".into()),
+        min_observations: Some(5),
+        sealed_benchmark: MessageField::some(proto::SealedBenchmarkReport {
+            sealed_gate_passed: true,
+            baseline_score: 0.75,
+            candidate_score: 0.88,
+            secret_refusal_rate: 1.0,
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+
+    let wire = roundtrip_binary_and_json(&req);
+    let msg_view =
+        view::EvaluateAutoLearningRequestView::decode_view(&wire).expect("zero-copy decode_view");
+    assert_eq!(msg_view.model_id, "acme-coding");
+    assert_borrowed_from_wire(msg_view.model_id, &wire, "auto_learning.model_id");
+    assert_eq!(msg_view.base_version, "v1");
+    assert!(msg_view.sealed_benchmark.sealed_gate_passed);
+    assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), req);
+}
+
+#[test]
+fn parity_audio_transcription_response() {
+    let resp = proto::CreateTranscriptionResponse {
+        text: "Hello from Eigna hosted speech.".into(),
+        duration_seconds: 8.2,
+        model: "eigna-transcribe-v1".into(),
+        seconds_billed: 9,
+        tier: EnumValue::Known(proto::BillingTier::BILLING_TIER_FREE),
+        usage_month: "2026-12".into(),
+        remaining_free_seconds: Some(1791),
+        ..Default::default()
+    };
+
+    let wire = roundtrip_binary_and_json(&resp);
+    let msg_view =
+        view::CreateTranscriptionResponseView::decode_view(&wire).expect("zero-copy decode_view");
+    assert_eq!(msg_view.text, "Hello from Eigna hosted speech.");
+    assert_borrowed_from_wire(msg_view.text, &wire, "transcription.text");
+    assert_eq!(msg_view.model, "eigna-transcribe-v1");
+    assert_eq!(msg_view.seconds_billed, 9);
+    assert_eq!(msg_view.remaining_free_seconds, Some(1791));
+    assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), resp);
+}
