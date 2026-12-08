@@ -17,7 +17,7 @@ fn contracts_dir() -> PathBuf {
 }
 
 #[tokio::test]
-async fn covers_and_mock_invokes_all_65_openapi_operations() {
+async fn covers_and_mock_invokes_all_70_openapi_operations() {
     let raw = fs::read_to_string(contracts_dir().join("eigna-public-rest.openapi.json"))
         .expect("read eigna-public-rest.openapi.json");
     let spec: Value = serde_json::from_str(&raw).expect("parse OpenAPI spec");
@@ -43,8 +43,8 @@ async fn covers_and_mock_invokes_all_65_openapi_operations() {
 
     assert_eq!(
         spec_ops.len(),
-        65,
-        "expected 65 public REST operations in eigna-public-rest.openapi.json"
+        70,
+        "expected 70 public REST operations in eigna-public-rest.openapi.json"
     );
     assert_eq!(OPENAPI_OPERATIONS.len(), spec_ops.len());
 
@@ -76,6 +76,11 @@ async fn covers_and_mock_invokes_all_65_openapi_operations() {
         "getCloudBillingCatalog",
         "createCloudCheckout",
         "getCloudCheckoutStatus",
+        "listPluginOauthProviders",
+        "startPluginOauth",
+        "handlePluginOauthCallback",
+        "exchangePluginOauthHandoff",
+        "refreshPluginOauthToken",
     ] {
         assert!(
             sdk_op_ids.contains(required_op),
@@ -94,7 +99,7 @@ async fn covers_and_mock_invokes_all_65_openapi_operations() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
     let addr = listener.local_addr().expect("local_addr");
-    let total_expected = spec_ops.len() + 8;
+    let total_expected = spec_ops.len() + 13;
 
     let server = tokio::spawn(async move {
         let mut handled = 0usize;
@@ -254,6 +259,57 @@ async fn covers_and_mock_invokes_all_65_openapi_operations() {
         .await
         .expect("sync_cloud_vm_vault")["path"],
         "/v1/cloud-vms/bot-ops/vault"
+    );
+    assert_eq!(
+        ops.list_plugin_oauth_providers(OperationCallParams::default())
+            .await
+            .expect("list_plugin_oauth_providers")["path"],
+        "/v1/plugins/oauth/providers"
+    );
+    assert_eq!(
+        ops.start_plugin_oauth(OperationCallParams {
+            path_params: BTreeMap::from([("provider".to_string(), "gmail".to_string())]),
+            body: Some(json!({ "redirect_uri": "http://127.0.0.1:43123/oauth/callback" })),
+            ..Default::default()
+        })
+        .await
+        .expect("start_plugin_oauth")["path"],
+        "/v1/plugins/oauth/gmail/start"
+    );
+    assert_eq!(
+        ops.handle_plugin_oauth_callback(OperationCallParams {
+            path_params: BTreeMap::from([("provider".to_string(), "gmail".to_string())]),
+            query: vec![
+                ("code".to_string(), "auth-code-1".to_string()),
+                (
+                    "state".to_string(),
+                    "state-token-0123456789abcdef".to_string()
+                ),
+            ],
+            ..Default::default()
+        })
+        .await
+        .expect("handle_plugin_oauth_callback")["path"],
+        "/v1/plugins/oauth/gmail/callback"
+    );
+    assert_eq!(
+        ops.exchange_plugin_oauth_handoff(OperationCallParams {
+            body: Some(json!({ "handoff_code": "handoff-token-0123456789abcdef" })),
+            ..Default::default()
+        })
+        .await
+        .expect("exchange_plugin_oauth_handoff")["path"],
+        "/v1/plugins/oauth/exchange"
+    );
+    assert_eq!(
+        ops.refresh_plugin_oauth_token(OperationCallParams {
+            path_params: BTreeMap::from([("provider".to_string(), "gmail".to_string())]),
+            body: Some(json!({ "refresh_token": "rt_synthetic_token" })),
+            ..Default::default()
+        })
+        .await
+        .expect("refresh_plugin_oauth_token")["path"],
+        "/v1/plugins/oauth/gmail/refresh"
     );
 
     server.await.expect("server join");

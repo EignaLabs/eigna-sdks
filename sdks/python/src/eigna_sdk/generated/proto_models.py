@@ -94,6 +94,14 @@ class PluginTab(IntEnum):
     PLUGIN_TAB_COMPANY = 2
     PLUGIN_TAB_MINE = 3
 
+class PluginOauthProvider(IntEnum):
+    PLUGIN_OAUTH_PROVIDER_UNSPECIFIED = 0
+    PLUGIN_OAUTH_PROVIDER_GMAIL = 1
+    PLUGIN_OAUTH_PROVIDER_GITHUB = 2
+    PLUGIN_OAUTH_PROVIDER_SLACK = 3
+    PLUGIN_OAUTH_PROVIDER_LINEAR = 4
+    PLUGIN_OAUTH_PROVIDER_STRIPE = 5
+
 class InferenceProgressStatus(IntEnum):
     INFERENCE_PROGRESS_STATUS_UNSPECIFIED = 0
     INFERENCE_PROGRESS_STATUS_QUEUED = 1
@@ -4473,6 +4481,250 @@ class GetPluginResponse:
         return cls(**kwargs)
 
 @dataclass
+class PluginOauthProviderInfo:
+    slug: PluginOauthProvider = PluginOauthProvider(0)
+    name: str = ""
+    configured: bool = False
+    callback_url: str = ""
+    scopes: list[str] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PluginOauthProviderInfo:
+        kwargs: dict[str, Any] = {}
+        if 'slug' in data:
+            kwargs['slug'] = data['slug']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'configured' in data:
+            kwargs['configured'] = data['configured']
+        if 'callback_url' in data:
+            kwargs['callback_url'] = data['callback_url']
+        if 'scopes' in data:
+            kwargs['scopes'] = data['scopes']
+        return cls(**kwargs)
+
+@dataclass
+class ListPluginOauthProvidersRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListPluginOauthProvidersRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class ListPluginOauthProvidersResponse:
+    providers: list[PluginOauthProviderInfo] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListPluginOauthProvidersResponse:
+        kwargs: dict[str, Any] = {}
+        if 'providers' in data:
+            kwargs['providers'] = data['providers']
+        return cls(**kwargs)
+
+@dataclass
+class StartPluginOauthRequest:
+    provider: PluginOauthProvider = PluginOauthProvider(0)
+    redirect_uri: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartPluginOauthRequest:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'redirect_uri' in data:
+            kwargs['redirect_uri'] = data['redirect_uri']
+        return cls(**kwargs)
+
+@dataclass
+class StartPluginOauthResponse:
+    authorize_url: str = ""
+    state: str = ""
+    expires_in_secs: int = 0
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartPluginOauthResponse:
+        kwargs: dict[str, Any] = {}
+        if 'authorize_url' in data:
+            kwargs['authorize_url'] = data['authorize_url']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'expires_in_secs' in data:
+            kwargs['expires_in_secs'] = data['expires_in_secs']
+        return cls(**kwargs)
+
+@dataclass
+class HandlePluginOauthCallbackRequest:
+    provider: PluginOauthProvider = PluginOauthProvider(0)
+    state: str = ""
+    code: str | None = None
+    error: str | None = None
+    error_description: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HandlePluginOauthCallbackRequest:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'error' in data:
+            kwargs['error'] = data['error']
+        if 'error_description' in data:
+            kwargs['error_description'] = data['error_description']
+        return cls(**kwargs)
+
+@dataclass
+class HandlePluginOauthCallbackResponse:
+    location: str = ""
+    provider: PluginOauthProvider = PluginOauthProvider(0)
+    handoff_code: str | None = None
+    account: str | None = None
+    error: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HandlePluginOauthCallbackResponse:
+        kwargs: dict[str, Any] = {}
+        if 'location' in data:
+            kwargs['location'] = data['location']
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'handoff_code' in data:
+            kwargs['handoff_code'] = data['handoff_code']
+        if 'account' in data:
+            kwargs['account'] = data['account']
+        if 'error' in data:
+            kwargs['error'] = data['error']
+        return cls(**kwargs)
+
+@dataclass
+class ExchangePluginOauthHandoffRequest:
+    handoff_code: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExchangePluginOauthHandoffRequest:
+        kwargs: dict[str, Any] = {}
+        if 'handoff_code' in data:
+            kwargs['handoff_code'] = data['handoff_code']
+        return cls(**kwargs)
+
+@dataclass
+class ExchangePluginOauthHandoffResponse:
+    provider: PluginOauthProvider = PluginOauthProvider(0)
+    access_token: str = ""
+    refresh_token: str | None = None
+    expires_in_secs: int | None = None
+    scope: str | None = None
+    account_label: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExchangePluginOauthHandoffResponse:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'access_token' in data:
+            kwargs['access_token'] = data['access_token']
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        if 'expires_in_secs' in data:
+            kwargs['expires_in_secs'] = data['expires_in_secs']
+        if 'scope' in data:
+            kwargs['scope'] = data['scope']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
+        return cls(**kwargs)
+
+@dataclass
+class RefreshPluginOauthTokenRequest:
+    provider: PluginOauthProvider = PluginOauthProvider(0)
+    refresh_token: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RefreshPluginOauthTokenRequest:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        return cls(**kwargs)
+
+@dataclass
+class RefreshPluginOauthTokenResponse:
+    access_token: str = ""
+    refresh_token: str | None = None
+    expires_in_secs: int | None = None
+    scope: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RefreshPluginOauthTokenResponse:
+        kwargs: dict[str, Any] = {}
+        if 'access_token' in data:
+            kwargs['access_token'] = data['access_token']
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        if 'expires_in_secs' in data:
+            kwargs['expires_in_secs'] = data['expires_in_secs']
+        if 'scope' in data:
+            kwargs['scope'] = data['scope']
+        return cls(**kwargs)
+
+@dataclass
 class UploadDocumentRequest:
     text: str = ""
     source: str = ""
@@ -5812,6 +6064,7 @@ PROTO_FILES: tuple[str, ...] = (
     "eigna/v1/devices.proto",
     "eigna/v1/inference.proto",
     "eigna/v1/mcp.proto",
+    "eigna/v1/plugin_oauth.proto",
     "eigna/v1/rag.proto",
     "eigna/v1/realtime.proto",
     "eigna/v1/settings.proto",
@@ -5829,6 +6082,7 @@ PROTO_ENUM_NAMES: tuple[str, ...] = (
     'DeviceTransport',
     'FeedbackRating',
     'PluginTab',
+    'PluginOauthProvider',
     'InferenceProgressStatus',
     'ModelLoadStatus',
     'TrainingRunStatus',
@@ -5993,6 +6247,17 @@ PROTO_MESSAGE_NAMES: tuple[str, ...] = (
     'ListPluginsResponse',
     'GetPluginRequest',
     'GetPluginResponse',
+    'PluginOauthProviderInfo',
+    'ListPluginOauthProvidersRequest',
+    'ListPluginOauthProvidersResponse',
+    'StartPluginOauthRequest',
+    'StartPluginOauthResponse',
+    'HandlePluginOauthCallbackRequest',
+    'HandlePluginOauthCallbackResponse',
+    'ExchangePluginOauthHandoffRequest',
+    'ExchangePluginOauthHandoffResponse',
+    'RefreshPluginOauthTokenRequest',
+    'RefreshPluginOauthTokenResponse',
     'UploadDocumentRequest',
     'UploadDocumentResponse',
     'GetDocumentRequest',

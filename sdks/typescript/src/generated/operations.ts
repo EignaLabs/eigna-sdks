@@ -20,6 +20,7 @@ import type {
   DeleteVaultRecordResponse,
   EnqueueDeviceRelayResponse,
   EvaluateAutoLearningResponse,
+  ExchangePluginOauthHandoffResponse,
   ExecCloudVmResponse,
   GenerateBotAvatarResponse,
   GetAutoLearningStatusResponse,
@@ -49,6 +50,7 @@ import type {
   ListMachinesResponse,
   ListModelsResponse,
   ListObservationsResponse,
+  ListPluginOauthProvidersResponse,
   ListPluginsResponse,
   ListVaultRecordsResponse,
   PauseCloudVmResponse,
@@ -58,11 +60,13 @@ import type {
   PutVaultRecordResponse,
   QueryRagResponse,
   RebuildCloudVmResponse,
+  RefreshPluginOauthTokenResponse,
   RegisterMachineResponse,
   RerankResponse,
   RunBotDuplexVoiceResponse,
   RunCloudVmTerminalResponse,
   SendCloudVmInputResponse,
+  StartPluginOauthResponse,
   SubmitFeedbackResponse,
   SyncCloudVmVaultResponse,
   SynthesizeBotSpeechResponse,
@@ -142,6 +146,11 @@ export const OPENAPI_OPERATIONS = {
   createImageGeneration: { operationId: "createImageGeneration", method: "POST", path: "/v1/images/generations", pathParams: [], hasBody: true },
   listModels: { operationId: "listModels", method: "GET", path: "/v1/models", pathParams: [], hasBody: false },
   listPlugins: { operationId: "listPlugins", method: "GET", path: "/v1/plugins", pathParams: [], hasBody: false },
+  exchangePluginOauthHandoff: { operationId: "exchangePluginOauthHandoff", method: "POST", path: "/v1/plugins/oauth/exchange", pathParams: [], hasBody: true },
+  listPluginOauthProviders: { operationId: "listPluginOauthProviders", method: "GET", path: "/v1/plugins/oauth/providers", pathParams: [], hasBody: false },
+  handlePluginOauthCallback: { operationId: "handlePluginOauthCallback", method: "GET", path: "/v1/plugins/oauth/{provider}/callback", pathParams: ["provider"], hasBody: false },
+  refreshPluginOauthToken: { operationId: "refreshPluginOauthToken", method: "POST", path: "/v1/plugins/oauth/{provider}/refresh", pathParams: ["provider"], hasBody: true },
+  startPluginOauth: { operationId: "startPluginOauth", method: "POST", path: "/v1/plugins/oauth/{provider}/start", pathParams: ["provider"], hasBody: true },
   getPlugin: { operationId: "getPlugin", method: "GET", path: "/v1/plugins/{plugin_id}", pathParams: ["plugin_id"], hasBody: false },
   queryRag: { operationId: "queryRag", method: "POST", path: "/v1/rag/query", pathParams: [], hasBody: true },
   rerankDocuments: { operationId: "rerankDocuments", method: "POST", path: "/v1/rerank", pathParams: [], hasBody: true },
@@ -399,6 +408,26 @@ export class EignaOperations {
 
   listPlugins<T = ListPluginsResponse>(params: OperationCallParams = {}): Promise<T> {
     return this.call<T>("listPlugins", params);
+  }
+
+  exchangePluginOauthHandoff<T = ExchangePluginOauthHandoffResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("exchangePluginOauthHandoff", params);
+  }
+
+  listPluginOauthProviders<T = ListPluginOauthProvidersResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("listPluginOauthProviders", params);
+  }
+
+  handlePluginOauthCallback<T = unknown>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("handlePluginOauthCallback", params);
+  }
+
+  refreshPluginOauthToken<T = RefreshPluginOauthTokenResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("refreshPluginOauthToken", params);
+  }
+
+  startPluginOauth<T = StartPluginOauthResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("startPluginOauth", params);
   }
 
   getPlugin<T = GetPluginResponse>(params: OperationCallParams = {}): Promise<T> {

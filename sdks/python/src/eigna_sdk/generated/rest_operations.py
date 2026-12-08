@@ -72,6 +72,11 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "createImageGeneration": OpenApiOperationSpec(operation_id="createImageGeneration", method_name="create_image_generation", method="POST", path="/v1/images/generations", path_params=(), has_body=True),
     "listModels": OpenApiOperationSpec(operation_id="listModels", method_name="list_models", method="GET", path="/v1/models", path_params=(), has_body=False),
     "listPlugins": OpenApiOperationSpec(operation_id="listPlugins", method_name="list_plugins", method="GET", path="/v1/plugins", path_params=(), has_body=False),
+    "exchangePluginOauthHandoff": OpenApiOperationSpec(operation_id="exchangePluginOauthHandoff", method_name="exchange_plugin_oauth_handoff", method="POST", path="/v1/plugins/oauth/exchange", path_params=(), has_body=True),
+    "listPluginOauthProviders": OpenApiOperationSpec(operation_id="listPluginOauthProviders", method_name="list_plugin_oauth_providers", method="GET", path="/v1/plugins/oauth/providers", path_params=(), has_body=False),
+    "handlePluginOauthCallback": OpenApiOperationSpec(operation_id="handlePluginOauthCallback", method_name="handle_plugin_oauth_callback", method="GET", path="/v1/plugins/oauth/{provider}/callback", path_params=('provider',), has_body=False),
+    "refreshPluginOauthToken": OpenApiOperationSpec(operation_id="refreshPluginOauthToken", method_name="refresh_plugin_oauth_token", method="POST", path="/v1/plugins/oauth/{provider}/refresh", path_params=('provider',), has_body=True),
+    "startPluginOauth": OpenApiOperationSpec(operation_id="startPluginOauth", method_name="start_plugin_oauth", method="POST", path="/v1/plugins/oauth/{provider}/start", path_params=('provider',), has_body=True),
     "getPlugin": OpenApiOperationSpec(operation_id="getPlugin", method_name="get_plugin", method="GET", path="/v1/plugins/{plugin_id}", path_params=('plugin_id',), has_body=False),
     "queryRag": OpenApiOperationSpec(operation_id="queryRag", method_name="query_rag", method="POST", path="/v1/rag/query", path_params=(), has_body=True),
     "rerankDocuments": OpenApiOperationSpec(operation_id="rerankDocuments", method_name="rerank_documents", method="POST", path="/v1/rerank", path_params=(), has_body=True),
@@ -1027,6 +1032,96 @@ class SyncOperationsApi:
     ) -> Any:
         return self.call(
             "listPlugins",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def exchange_plugin_oauth_handoff(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "exchangePluginOauthHandoff",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_plugin_oauth_providers(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listPluginOauthProviders",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def handle_plugin_oauth_callback(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "handlePluginOauthCallback",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def refresh_plugin_oauth_token(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "refreshPluginOauthToken",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def start_plugin_oauth(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "startPluginOauth",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -2224,6 +2319,96 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "listPlugins",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def exchange_plugin_oauth_handoff(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "exchangePluginOauthHandoff",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_plugin_oauth_providers(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listPluginOauthProviders",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def handle_plugin_oauth_callback(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "handlePluginOauthCallback",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def refresh_plugin_oauth_token(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "refreshPluginOauthToken",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def start_plugin_oauth(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "startPluginOauth",
             path_params=path_params,
             params=params,
             json_body=json_body,

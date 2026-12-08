@@ -1952,6 +1952,53 @@ class EvaluateAutoLearningResponse:
         return cls(**kwargs)
 
 @dataclass
+class ExchangePluginOauthHandoffRequest:
+    handoff_code: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExchangePluginOauthHandoffRequest:
+        kwargs: dict[str, Any] = {}
+        if 'handoff_code' in data:
+            kwargs['handoff_code'] = data['handoff_code']
+        return cls(**kwargs)
+
+@dataclass
+class ExchangePluginOauthHandoffResponse:
+    provider: Any
+    access_token: str
+    account_label: str
+    refresh_token: str | None = None
+    expires_in_secs: int | None = None
+    scope: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExchangePluginOauthHandoffResponse:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'access_token' in data:
+            kwargs['access_token'] = data['access_token']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        if 'expires_in_secs' in data:
+            kwargs['expires_in_secs'] = data['expires_in_secs']
+        if 'scope' in data:
+            kwargs['scope'] = data['scope']
+        return cls(**kwargs)
+
+@dataclass
 class ExecCloudVmRequest:
     bot_id: str
     command: list[str] | None = None
@@ -2832,6 +2879,62 @@ class GroundingPassage:
         return cls(**kwargs)
 
 @dataclass
+class HandlePluginOauthCallbackRequest:
+    provider: Any
+    state: str
+    code: str | None = None
+    error: str | None = None
+    error_description: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HandlePluginOauthCallbackRequest:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'error' in data:
+            kwargs['error'] = data['error']
+        if 'error_description' in data:
+            kwargs['error_description'] = data['error_description']
+        return cls(**kwargs)
+
+@dataclass
+class HandlePluginOauthCallbackResponse:
+    location: str
+    provider: Any
+    handoff_code: str | None = None
+    account: str | None = None
+    error: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> HandlePluginOauthCallbackResponse:
+        kwargs: dict[str, Any] = {}
+        if 'location' in data:
+            kwargs['location'] = data['location']
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'handoff_code' in data:
+            kwargs['handoff_code'] = data['handoff_code']
+        if 'account' in data:
+            kwargs['account'] = data['account']
+        if 'error' in data:
+            kwargs['error'] = data['error']
+        return cls(**kwargs)
+
+@dataclass
 class HandoverMachineRequest:
     machine_id: str
     target_state: Any | None = None
@@ -3530,6 +3633,31 @@ class ListObservationsResponse:
         return cls(**kwargs)
 
 @dataclass
+class ListPluginOauthProvidersRequest:
+    def to_dict(self) -> dict[str, Any]:
+        return {}
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListPluginOauthProvidersRequest:
+        return cls()
+
+@dataclass
+class ListPluginOauthProvidersResponse:
+    providers: list[PluginOauthProviderInfo] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListPluginOauthProvidersResponse:
+        kwargs: dict[str, Any] = {}
+        if 'providers' in data:
+            kwargs['providers'] = data['providers']
+        return cls(**kwargs)
+
+@dataclass
 class ListPluginsRequest:
     tab: Any
     limit: int | None = None
@@ -3809,6 +3937,41 @@ class PauseCloudVmResponse:
             kwargs['created_at'] = data['created_at']
         if 'updated_at' in data:
             kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+class PluginOauthProvider(str, Enum):
+    GMAIL = 'gmail'
+    GITHUB = 'github'
+    SLACK = 'slack'
+    LINEAR = 'linear'
+    STRIPE = 'stripe'
+
+@dataclass
+class PluginOauthProviderInfo:
+    slug: Any
+    name: str
+    configured: bool
+    callback_url: str
+    scopes: list[str] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PluginOauthProviderInfo:
+        kwargs: dict[str, Any] = {}
+        if 'slug' in data:
+            kwargs['slug'] = data['slug']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'configured' in data:
+            kwargs['configured'] = data['configured']
+        if 'callback_url' in data:
+            kwargs['callback_url'] = data['callback_url']
+        if 'scopes' in data:
+            kwargs['scopes'] = data['scopes']
         return cls(**kwargs)
 
 @dataclass
@@ -4270,6 +4433,66 @@ class RebuildCloudVmResponse:
             kwargs['created_at'] = data['created_at']
         if 'updated_at' in data:
             kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class RefreshPluginOauthTokenRequest:
+    provider: Any
+    refresh_token: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RefreshPluginOauthTokenRequest:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        return cls(**kwargs)
+
+@dataclass
+class RefreshPluginOauthTokenRequestBody:
+    refresh_token: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RefreshPluginOauthTokenRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        return cls(**kwargs)
+
+@dataclass
+class RefreshPluginOauthTokenResponse:
+    access_token: str
+    refresh_token: str | None = None
+    expires_in_secs: int | None = None
+    scope: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RefreshPluginOauthTokenResponse:
+        kwargs: dict[str, Any] = {}
+        if 'access_token' in data:
+            kwargs['access_token'] = data['access_token']
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        if 'expires_in_secs' in data:
+            kwargs['expires_in_secs'] = data['expires_in_secs']
+        if 'scope' in data:
+            kwargs['scope'] = data['scope']
         return cls(**kwargs)
 
 @dataclass
@@ -4794,6 +5017,63 @@ class SharingLabel:
             kwargs['sharing'] = data['sharing']
         if 'sharing_reason' in data:
             kwargs['sharing_reason'] = data['sharing_reason']
+        return cls(**kwargs)
+
+@dataclass
+class StartPluginOauthRequest:
+    provider: Any
+    redirect_uri: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartPluginOauthRequest:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'redirect_uri' in data:
+            kwargs['redirect_uri'] = data['redirect_uri']
+        return cls(**kwargs)
+
+@dataclass
+class StartPluginOauthRequestBody:
+    redirect_uri: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartPluginOauthRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'redirect_uri' in data:
+            kwargs['redirect_uri'] = data['redirect_uri']
+        return cls(**kwargs)
+
+@dataclass
+class StartPluginOauthResponse:
+    authorize_url: str
+    state: str
+    expires_in_secs: int
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartPluginOauthResponse:
+        kwargs: dict[str, Any] = {}
+        if 'authorize_url' in data:
+            kwargs['authorize_url'] = data['authorize_url']
+        if 'state' in data:
+            kwargs['state'] = data['state']
+        if 'expires_in_secs' in data:
+            kwargs['expires_in_secs'] = data['expires_in_secs']
         return cls(**kwargs)
 
 @dataclass
@@ -5459,6 +5739,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ErrorResponse',
     'EvaluateAutoLearningRequest',
     'EvaluateAutoLearningResponse',
+    'ExchangePluginOauthHandoffRequest',
+    'ExchangePluginOauthHandoffResponse',
     'ExecCloudVmRequest',
     'ExecCloudVmRequestBody',
     'ExecCloudVmResponse',
@@ -5496,6 +5778,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'GrantSelector',
     'GroundingCitation',
     'GroundingPassage',
+    'HandlePluginOauthCallbackRequest',
+    'HandlePluginOauthCallbackResponse',
     'HandoverMachineRequest',
     'HandoverMachineRequestBody',
     'HandoverMachineResponse',
@@ -5527,6 +5811,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ListModelsResponse',
     'ListObservationsRequest',
     'ListObservationsResponse',
+    'ListPluginOauthProvidersRequest',
+    'ListPluginOauthProvidersResponse',
     'ListPluginsRequest',
     'ListPluginsResponse',
     'ListVaultRecordsRequest',
@@ -5536,6 +5822,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ModelSummary',
     'PauseCloudVmRequest',
     'PauseCloudVmResponse',
+    'PluginOauthProvider',
+    'PluginOauthProviderInfo',
     'PluginPartCount',
     'PluginSummary',
     'PluginTab',
@@ -5555,6 +5843,9 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'RebuildCloudVmRequest',
     'RebuildCloudVmRequestBody',
     'RebuildCloudVmResponse',
+    'RefreshPluginOauthTokenRequest',
+    'RefreshPluginOauthTokenRequestBody',
+    'RefreshPluginOauthTokenResponse',
     'RegisterMachineRequest',
     'RegisterMachineResponse',
     'RerankRequest',
@@ -5575,6 +5866,9 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'SendCloudVmInputResponse',
     'SharingDisposition',
     'SharingLabel',
+    'StartPluginOauthRequest',
+    'StartPluginOauthRequestBody',
+    'StartPluginOauthResponse',
     'StoredObservation',
     'StreamOptions',
     'SubmitFeedbackRequest',
@@ -5648,6 +5942,11 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "createImageGeneration": ("POST", "/v1/images/generations"),
     "listModels": ("GET", "/v1/models"),
     "listPlugins": ("GET", "/v1/plugins"),
+    "exchangePluginOauthHandoff": ("POST", "/v1/plugins/oauth/exchange"),
+    "listPluginOauthProviders": ("GET", "/v1/plugins/oauth/providers"),
+    "handlePluginOauthCallback": ("GET", "/v1/plugins/oauth/{provider}/callback"),
+    "refreshPluginOauthToken": ("POST", "/v1/plugins/oauth/{provider}/refresh"),
+    "startPluginOauth": ("POST", "/v1/plugins/oauth/{provider}/start"),
     "getPlugin": ("GET", "/v1/plugins/{plugin_id}"),
     "queryRag": ("POST", "/v1/rag/query"),
     "rerankDocuments": ("POST", "/v1/rerank"),

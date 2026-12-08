@@ -990,6 +990,28 @@ export interface EvaluateAutoLearningResponse {
   cycle: AutoLearningCycle;
 }
 
+/** Request body for POST /v1/plugins/oauth/exchange. */
+export interface ExchangePluginOauthHandoffRequest {
+  /** One-time 244-bit handoff code received at the client redirect_uri from the OAuth callback. */
+  handoff_code: string;
+}
+
+/** Response body for POST /v1/plugins/oauth/exchange. */
+export interface ExchangePluginOauthHandoffResponse {
+  /** OAuth plugin provider slug (gmail, github, slack, linear, or stripe). */
+  provider: PluginOauthProvider;
+  /** Provider OAuth access token to store inside the client Zero-Knowledge Vault. */
+  access_token: string;
+  /** Provider OAuth refresh token when issued by the provider. */
+  refresh_token?: string;
+  /** Access token lifetime in seconds when reported by the provider. */
+  expires_in_secs?: number;
+  /** Granted OAuth scope string when reported by the provider. */
+  scope?: string;
+  /** Verified external account identifier (such as email address, @handle, workspace name, or account id). */
+  account_label: string;
+}
+
 /** Path parameters and body for POST /v1/cloud-vms/{bot_id}/exec. */
 export interface ExecCloudVmRequest {
   /** Bot identifier path parameter. */
@@ -1420,6 +1442,34 @@ export interface GroundingPassage {
   text: string;
 }
 
+/** Request parameters for GET /v1/plugins/oauth/{provider}/callback. */
+export interface HandlePluginOauthCallbackRequest {
+  /** OAuth plugin provider path parameter matching the initiated session. */
+  provider: PluginOauthProvider;
+  /** Single-use OAuth state token issued by POST /v1/plugins/oauth/{provider}/start. */
+  state: string;
+  /** Authorization code returned by the OAuth provider upon user approval. */
+  code?: string;
+  /** OAuth error code returned by the provider when authorization is cancelled or denied. */
+  error?: string;
+  /** Optional provider error description accompanying an OAuth error response. */
+  error_description?: string;
+}
+
+/** Redirect handoff summary for GET /v1/plugins/oauth/{provider}/callback (302 Found). */
+export interface HandlePluginOauthCallbackResponse {
+  /** Target redirect Location URL pointing to the validated client redirect_uri. */
+  location: string;
+  /** OAuth plugin provider slug carried in the redirect query string. */
+  provider: PluginOauthProvider;
+  /** One-time handoff code appended to Location on successful authorization. */
+  handoff_code?: string;
+  /** Verified external account label appended to Location on successful authorization. */
+  account?: string;
+  /** Sanitized error code appended to Location when authorization fails. */
+  error?: string;
+}
+
 /** Request parameters and body for POST /v1/compute/machines/{machine_id}/handover. */
 export interface HandoverMachineRequest {
   /** Target machine identifier path parameter. */
@@ -1757,6 +1807,15 @@ export interface ListObservationsResponse {
   data?: StoredObservation[];
 }
 
+/** Request for GET /v1/plugins/oauth/providers. */
+export type ListPluginOauthProvidersRequest = Record<string, never>;
+
+/** Response body for GET /v1/plugins/oauth/providers. */
+export interface ListPluginOauthProvidersResponse {
+  /** Supported OAuth plugin providers and their server-side configuration state. */
+  providers?: PluginOauthProviderInfo[];
+}
+
 /** Query parameters for GET /v1/plugins. */
 export interface ListPluginsRequest {
   /** Required catalog tab: external, company, or mine. */
@@ -1901,6 +1960,24 @@ export interface PauseCloudVmResponse {
   created_at: string;
   /** RFC-3339 last update timestamp. */
   updated_at: string;
+}
+
+/** Supported 1-click browser OAuth plugin providers. */
+export const PluginOauthProviderValues = ["gmail", "github", "slack", "linear", "stripe"] as const;
+export type PluginOauthProvider = (typeof PluginOauthProviderValues)[number];
+
+/** Public metadata and configuration status for a single OAuth plugin provider. */
+export interface PluginOauthProviderInfo {
+  /** Stable lowercase provider slug (gmail, github, slack, linear, or stripe). */
+  slug: PluginOauthProvider;
+  /** Human-readable provider display name. */
+  name: string;
+  /** True when both server-side OAuth client credentials are configured on the gateway. */
+  configured: boolean;
+  /** Registered gateway OAuth callback URL for this provider. */
+  callback_url: string;
+  /** OAuth permission scopes requested during browser authorization. */
+  scopes?: string[];
 }
 
 /** Server-derived component count within a plugin tree. */
@@ -2125,6 +2202,32 @@ export interface RebuildCloudVmResponse {
   created_at: string;
   /** RFC-3339 last update timestamp. */
   updated_at: string;
+}
+
+/** Request for POST /v1/plugins/oauth/{provider}/refresh. */
+export interface RefreshPluginOauthTokenRequest {
+  /** OAuth plugin provider path parameter (gmail, github, slack, linear, or stripe). */
+  provider: PluginOauthProvider;
+  /** Previously issued provider refresh token to exchange server-side. */
+  refresh_token: string;
+}
+
+/** Request for POST /v1/plugins/oauth/{provider}/refresh. */
+export interface RefreshPluginOauthTokenRequestBody {
+  /** Previously issued provider refresh token to exchange server-side. */
+  refresh_token: string;
+}
+
+/** Response body for POST /v1/plugins/oauth/{provider}/refresh. */
+export interface RefreshPluginOauthTokenResponse {
+  /** Fresh provider OAuth access token. */
+  access_token: string;
+  /** Rotated provider refresh token when returned by the provider. */
+  refresh_token?: string;
+  /** Access token lifetime in seconds when reported by the provider. */
+  expires_in_secs?: number;
+  /** Granted OAuth scope string when reported by the provider. */
+  scope?: string;
 }
 
 /** Request body for POST /v1/compute/machines. */
@@ -2387,6 +2490,30 @@ export interface SharingLabel {
   sharing: SharingDisposition;
   /** Non-empty explanation of why the sharing label was assigned. */
   sharing_reason: string;
+}
+
+/** Request for POST /v1/plugins/oauth/{provider}/start. */
+export interface StartPluginOauthRequest {
+  /** Target OAuth plugin provider path parameter (gmail, github, slack, linear, or stripe). */
+  provider: PluginOauthProvider;
+  /** Validated local loopback URI (port >= 1024) or exact eigna-bots://oauth/callback mobile deep link. */
+  redirect_uri: string;
+}
+
+/** Request for POST /v1/plugins/oauth/{provider}/start. */
+export interface StartPluginOauthRequestBody {
+  /** Validated local loopback URI (port >= 1024) or exact eigna-bots://oauth/callback mobile deep link. */
+  redirect_uri: string;
+}
+
+/** Response body for POST /v1/plugins/oauth/{provider}/start. */
+export interface StartPluginOauthResponse {
+  /** Provider authorization URL to open in the system browser. */
+  authorize_url: string;
+  /** High-entropy single-use OAuth state token bound to the initiating organization and user. */
+  state: string;
+  /** Lifetime in seconds before the pending OAuth state expires (600 seconds). */
+  expires_in_secs: number;
 }
 
 /** Persisted server-scrubbed cross-harness observation record. */
@@ -2761,6 +2888,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ErrorResponse",
   "EvaluateAutoLearningRequest",
   "EvaluateAutoLearningResponse",
+  "ExchangePluginOauthHandoffRequest",
+  "ExchangePluginOauthHandoffResponse",
   "ExecCloudVmRequest",
   "ExecCloudVmRequestBody",
   "ExecCloudVmResponse",
@@ -2798,6 +2927,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "GrantSelector",
   "GroundingCitation",
   "GroundingPassage",
+  "HandlePluginOauthCallbackRequest",
+  "HandlePluginOauthCallbackResponse",
   "HandoverMachineRequest",
   "HandoverMachineRequestBody",
   "HandoverMachineResponse",
@@ -2829,6 +2960,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ListModelsResponse",
   "ListObservationsRequest",
   "ListObservationsResponse",
+  "ListPluginOauthProvidersRequest",
+  "ListPluginOauthProvidersResponse",
   "ListPluginsRequest",
   "ListPluginsResponse",
   "ListVaultRecordsRequest",
@@ -2838,6 +2971,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ModelSummary",
   "PauseCloudVmRequest",
   "PauseCloudVmResponse",
+  "PluginOauthProvider",
+  "PluginOauthProviderInfo",
   "PluginPartCount",
   "PluginSummary",
   "PluginTab",
@@ -2857,6 +2992,9 @@ export const OPENAPI_SCHEMA_NAMES = [
   "RebuildCloudVmRequest",
   "RebuildCloudVmRequestBody",
   "RebuildCloudVmResponse",
+  "RefreshPluginOauthTokenRequest",
+  "RefreshPluginOauthTokenRequestBody",
+  "RefreshPluginOauthTokenResponse",
   "RegisterMachineRequest",
   "RegisterMachineResponse",
   "RerankRequest",
@@ -2877,6 +3015,9 @@ export const OPENAPI_SCHEMA_NAMES = [
   "SendCloudVmInputResponse",
   "SharingDisposition",
   "SharingLabel",
+  "StartPluginOauthRequest",
+  "StartPluginOauthRequestBody",
+  "StartPluginOauthResponse",
   "StoredObservation",
   "StreamOptions",
   "SubmitFeedbackRequest",

@@ -52,9 +52,9 @@ function channelToCamel(channel: string): string {
 }
 
 describe("100% OpenAPI and AsyncAPI contract coverage (TypeScript SDK)", () => {
-  test("covers all 205 schemas and mock-invokes all 65 REST operations", async () => {
+  test("covers all 219 schemas and mock-invokes all 70 REST operations", async () => {
     const specSchemas = Object.keys(OPENAPI_SPEC.components.schemas).sort();
-    assert.equal(specSchemas.length, 205);
+    assert.equal(specSchemas.length, 219);
     assert.deepEqual([...OPENAPI_SCHEMA_NAMES], specSchemas);
 
     const specOps: Array<{
@@ -78,7 +78,7 @@ describe("100% OpenAPI and AsyncAPI contract coverage (TypeScript SDK)", () => {
       }
     }
 
-    assert.equal(specOps.length, 65);
+    assert.equal(specOps.length, 70);
 
     const sdkOpIds = new Set(Object.keys(OPENAPI_OPERATIONS));
     for (const requiredOp of [
@@ -105,6 +105,11 @@ describe("100% OpenAPI and AsyncAPI contract coverage (TypeScript SDK)", () => {
       "getCloudBillingCatalog",
       "createCloudCheckout",
       "getCloudCheckoutStatus",
+      "listPluginOauthProviders",
+      "startPluginOauth",
+      "handlePluginOauthCallback",
+      "exchangePluginOauthHandoff",
+      "refreshPluginOauthToken",
     ]) {
       assert.equal(sdkOpIds.has(requiredOp), true, `missing operation ${requiredOp}`);
     }

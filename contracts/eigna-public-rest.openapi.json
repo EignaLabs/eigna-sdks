@@ -54,6 +54,9 @@
       "name": "Platform"
     },
     {
+      "name": "Plugin OAuth"
+    },
+    {
       "name": "RAG & Documents"
     },
     {
@@ -4231,6 +4234,489 @@
         ]
       }
     },
+    "/v1/plugins/oauth/exchange": {
+      "post": {
+        "operationId": "exchangePluginOauthHandoff",
+        "summary": "Exchange plugin OAuth handoff code",
+        "description": "Atomically verifies tenant and user ownership of a one-time handoff code and returns the provider access token, optional refresh token, expiry, scope, and verified account label without burning codes belonging to another account.",
+        "tags": [
+          "Plugin OAuth"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExchangePluginOauthHandoffResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExchangePluginOauthHandoffRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plugins/oauth/providers": {
+      "get": {
+        "operationId": "listPluginOauthProviders",
+        "summary": "List OAuth plugin providers",
+        "description": "Returns supported 1-click browser OAuth plugin providers, requested scopes, registered callback URLs, and server-side configuration availability.",
+        "tags": [
+          "Plugin OAuth"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListPluginOauthProvidersResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plugins/oauth/{provider}/callback": {
+      "get": {
+        "operationId": "handlePluginOauthCallback",
+        "summary": "Handle plugin OAuth callback",
+        "description": "Consumes the single-use OAuth state, exchanges the authorization code server-side using Eigna's OAuth client credentials, verifies the account profile, stores a 60-second one-time handoff code, and redirects (302 Found) to the validated client redirect_uri.",
+        "tags": [
+          "Plugin OAuth"
+        ],
+        "security": [],
+        "responses": {
+          "302": {
+            "description": "Browser redirect to client redirect_uri carrying one-time handoff_code or error query parameters.",
+            "headers": {
+              "Location": {
+                "description": "Validated client redirect_uri carrying handoff_code, provider, and account (or error and provider) query parameters.",
+                "required": true,
+                "schema": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              }
+            },
+            "content": {
+              "text/html": {
+                "schema": {
+                  "type": "string",
+                  "description": "Fallback HTML redirect page with a link to return to Eigna Bots."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PluginOauthProvider"
+            },
+            "description": "OAuth plugin provider path parameter matching the initiated session."
+          },
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Single-use OAuth state token issued by POST /v1/plugins/oauth/{provider}/start."
+          },
+          {
+            "name": "code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Authorization code returned by the OAuth provider upon user approval."
+          },
+          {
+            "name": "error",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "OAuth error code returned by the provider when authorization is cancelled or denied."
+          },
+          {
+            "name": "error_description",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional provider error description accompanying an OAuth error response."
+          }
+        ]
+      }
+    },
+    "/v1/plugins/oauth/{provider}/refresh": {
+      "post": {
+        "operationId": "refreshPluginOauthToken",
+        "summary": "Refresh plugin OAuth token",
+        "description": "Exchanges a provider refresh token server-side using Eigna's OAuth credentials and returns a fresh access token bundle.",
+        "tags": [
+          "Plugin OAuth"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RefreshPluginOauthTokenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Upstream OAuth provider token endpoint is temporarily unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PluginOauthProvider"
+            },
+            "description": "OAuth plugin provider path parameter (gmail, github, slack, linear, or stripe)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RefreshPluginOauthTokenRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plugins/oauth/{provider}/start": {
+      "post": {
+        "operationId": "startPluginOauth",
+        "summary": "Start plugin OAuth flow",
+        "description": "Validates redirect_uri against the loopback and mobile deep-link allowlist, stores a 600-second state bound to the authenticated organization and user, and returns the provider authorization URL.",
+        "tags": [
+          "Plugin OAuth"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartPluginOauthResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/PluginOauthProvider"
+            },
+            "description": "Target OAuth plugin provider path parameter (gmail, github, slack, linear, or stripe)."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartPluginOauthRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/plugins/{plugin_id}": {
       "get": {
         "operationId": "getPlugin",
@@ -7998,6 +8484,62 @@
         ],
         "description": "Response body for POST /v1/auto-learning/evaluate."
       },
+      "ExchangePluginOauthHandoffRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "handoff_code": {
+            "type": "string",
+            "description": "One-time 244-bit handoff code received at the client redirect_uri from the OAuth callback."
+          }
+        },
+        "required": [
+          "handoff_code"
+        ],
+        "description": "Request body for POST /v1/plugins/oauth/exchange."
+      },
+      "ExchangePluginOauthHandoffResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PluginOauthProvider"
+              }
+            ],
+            "description": "OAuth plugin provider slug (gmail, github, slack, linear, or stripe)."
+          },
+          "access_token": {
+            "type": "string",
+            "description": "Provider OAuth access token to store inside the client Zero-Knowledge Vault."
+          },
+          "refresh_token": {
+            "type": "string",
+            "description": "Provider OAuth refresh token when issued by the provider."
+          },
+          "expires_in_secs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Access token lifetime in seconds when reported by the provider."
+          },
+          "scope": {
+            "type": "string",
+            "description": "Granted OAuth scope string when reported by the provider."
+          },
+          "account_label": {
+            "type": "string",
+            "description": "Verified external account identifier (such as email address, @handle, workspace name, or account id)."
+          }
+        },
+        "required": [
+          "provider",
+          "access_token",
+          "account_label"
+        ],
+        "description": "Response body for POST /v1/plugins/oauth/exchange."
+      },
       "ExecCloudVmRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -9094,6 +9636,76 @@
         ],
         "description": "Exact retrieved unit text paired with its server provenance citation."
       },
+      "HandlePluginOauthCallbackRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PluginOauthProvider"
+              }
+            ],
+            "description": "OAuth plugin provider path parameter matching the initiated session."
+          },
+          "state": {
+            "type": "string",
+            "description": "Single-use OAuth state token issued by POST /v1/plugins/oauth/{provider}/start."
+          },
+          "code": {
+            "type": "string",
+            "description": "Authorization code returned by the OAuth provider upon user approval."
+          },
+          "error": {
+            "type": "string",
+            "description": "OAuth error code returned by the provider when authorization is cancelled or denied."
+          },
+          "error_description": {
+            "type": "string",
+            "description": "Optional provider error description accompanying an OAuth error response."
+          }
+        },
+        "required": [
+          "provider",
+          "state"
+        ],
+        "description": "Request parameters for GET /v1/plugins/oauth/{provider}/callback."
+      },
+      "HandlePluginOauthCallbackResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Target redirect Location URL pointing to the validated client redirect_uri."
+          },
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PluginOauthProvider"
+              }
+            ],
+            "description": "OAuth plugin provider slug carried in the redirect query string."
+          },
+          "handoff_code": {
+            "type": "string",
+            "description": "One-time handoff code appended to Location on successful authorization."
+          },
+          "account": {
+            "type": "string",
+            "description": "Verified external account label appended to Location on successful authorization."
+          },
+          "error": {
+            "type": "string",
+            "description": "Sanitized error code appended to Location when authorization fails."
+          }
+        },
+        "required": [
+          "location",
+          "provider"
+        ],
+        "description": "Redirect handoff summary for GET /v1/plugins/oauth/{provider}/callback (302 Found)."
+      },
       "HandoverMachineRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -9939,6 +10551,26 @@
         ],
         "description": "Response body for GET /v1/collector/observations."
       },
+      "ListPluginOauthProvidersRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Request for GET /v1/plugins/oauth/providers."
+      },
+      "ListPluginOauthProvidersResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "providers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PluginOauthProviderInfo"
+            },
+            "description": "Supported OAuth plugin providers and their server-side configuration state."
+          }
+        },
+        "description": "Response body for GET /v1/plugins/oauth/providers."
+      },
       "ListPluginsRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -10308,6 +10940,57 @@
           "updated_at"
         ],
         "description": "Response body for POST /v1/cloud-vms/{bot_id}/pause."
+      },
+      "PluginOauthProvider": {
+        "type": "string",
+        "enum": [
+          "gmail",
+          "github",
+          "slack",
+          "linear",
+          "stripe"
+        ],
+        "description": "Supported 1-click browser OAuth plugin providers."
+      },
+      "PluginOauthProviderInfo": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PluginOauthProvider"
+              }
+            ],
+            "description": "Stable lowercase provider slug (gmail, github, slack, linear, or stripe)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable provider display name."
+          },
+          "configured": {
+            "type": "boolean",
+            "description": "True when both server-side OAuth client credentials are configured on the gateway."
+          },
+          "callback_url": {
+            "type": "string",
+            "description": "Registered gateway OAuth callback URL for this provider."
+          },
+          "scopes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "OAuth permission scopes requested during browser authorization."
+          }
+        },
+        "required": [
+          "slug",
+          "name",
+          "configured",
+          "callback_url"
+        ],
+        "description": "Public metadata and configuration status for a single OAuth plugin provider."
       },
       "PluginPartCount": {
         "type": "object",
@@ -10890,6 +11573,71 @@
           "updated_at"
         ],
         "description": "Response body for POST /v1/cloud-vms/{bot_id}/rebuild."
+      },
+      "RefreshPluginOauthTokenRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PluginOauthProvider"
+              }
+            ],
+            "description": "OAuth plugin provider path parameter (gmail, github, slack, linear, or stripe)."
+          },
+          "refresh_token": {
+            "type": "string",
+            "description": "Previously issued provider refresh token to exchange server-side."
+          }
+        },
+        "required": [
+          "provider",
+          "refresh_token"
+        ],
+        "description": "Request for POST /v1/plugins/oauth/{provider}/refresh."
+      },
+      "RefreshPluginOauthTokenRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "refresh_token": {
+            "type": "string",
+            "description": "Previously issued provider refresh token to exchange server-side."
+          }
+        },
+        "required": [
+          "refresh_token"
+        ],
+        "description": "Request for POST /v1/plugins/oauth/{provider}/refresh."
+      },
+      "RefreshPluginOauthTokenResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "access_token": {
+            "type": "string",
+            "description": "Fresh provider OAuth access token."
+          },
+          "refresh_token": {
+            "type": "string",
+            "description": "Rotated provider refresh token when returned by the provider."
+          },
+          "expires_in_secs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Access token lifetime in seconds when reported by the provider."
+          },
+          "scope": {
+            "type": "string",
+            "description": "Granted OAuth scope string when reported by the provider."
+          }
+        },
+        "required": [
+          "access_token"
+        ],
+        "description": "Response body for POST /v1/plugins/oauth/{provider}/refresh."
       },
       "RegisterMachineRequest": {
         "type": "object",
@@ -11554,6 +12302,69 @@
           "sharing_reason"
         ],
         "description": "Mandatory sharing classification carried by collected items and observations."
+      },
+      "StartPluginOauthRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PluginOauthProvider"
+              }
+            ],
+            "description": "Target OAuth plugin provider path parameter (gmail, github, slack, linear, or stripe)."
+          },
+          "redirect_uri": {
+            "type": "string",
+            "description": "Validated local loopback URI (port >= 1024) or exact eigna-bots://oauth/callback mobile deep link."
+          }
+        },
+        "required": [
+          "provider",
+          "redirect_uri"
+        ],
+        "description": "Request for POST /v1/plugins/oauth/{provider}/start."
+      },
+      "StartPluginOauthRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "redirect_uri": {
+            "type": "string",
+            "description": "Validated local loopback URI (port >= 1024) or exact eigna-bots://oauth/callback mobile deep link."
+          }
+        },
+        "required": [
+          "redirect_uri"
+        ],
+        "description": "Request for POST /v1/plugins/oauth/{provider}/start."
+      },
+      "StartPluginOauthResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "authorize_url": {
+            "type": "string",
+            "description": "Provider authorization URL to open in the system browser."
+          },
+          "state": {
+            "type": "string",
+            "description": "High-entropy single-use OAuth state token bound to the initiating organization and user."
+          },
+          "expires_in_secs": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Lifetime in seconds before the pending OAuth state expires (600 seconds)."
+          }
+        },
+        "required": [
+          "authorize_url",
+          "state",
+          "expires_in_secs"
+        ],
+        "description": "Response body for POST /v1/plugins/oauth/{provider}/start."
       },
       "StoredObservation": {
         "type": "object",

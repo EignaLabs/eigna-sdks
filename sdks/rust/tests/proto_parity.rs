@@ -428,3 +428,89 @@ fn parity_bot_voice_cloud_vm_theme_and_billing() {
         checkout
     );
 }
+
+#[test]
+fn parity_plugin_oauth_broker() {
+    let providers = proto::ListPluginOauthProvidersResponse {
+        providers: vec![proto::PluginOauthProviderInfo {
+            slug: EnumValue::Known(proto::PluginOauthProvider::PLUGIN_OAUTH_PROVIDER_GMAIL),
+            name: "Gmail".into(),
+            configured: true,
+            callback_url: "https://api.eigna.ai/v1/plugins/oauth/gmail/callback".into(),
+            scopes: vec!["https://www.googleapis.com/auth/gmail.readonly".into()],
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let providers_wire = roundtrip_binary_and_json(&providers);
+    let providers_view = view::ListPluginOauthProvidersResponseView::decode_view(&providers_wire)
+        .expect("providers view");
+    assert_borrowed_from_wire(
+        providers_view.providers[0].callback_url,
+        &providers_wire,
+        "providers[0].callback_url",
+    );
+    assert_eq!(
+        providers_view.to_owned_message().expect("to_owned_message"),
+        providers
+    );
+
+    let start_req = proto::StartPluginOauthRequest {
+        provider: EnumValue::Known(proto::PluginOauthProvider::PLUGIN_OAUTH_PROVIDER_GITHUB),
+        redirect_uri: "http://127.0.0.1:43123/oauth/callback".into(),
+        ..Default::default()
+    };
+    let start_wire = roundtrip_binary_and_json(&start_req);
+    let start_view =
+        view::StartPluginOauthRequestView::decode_view(&start_wire).expect("start view");
+    assert_borrowed_from_wire(start_view.redirect_uri, &start_wire, "start.redirect_uri");
+    assert_eq!(
+        start_view.to_owned_message().expect("to_owned_message"),
+        start_req
+    );
+
+    let exchange_resp = proto::ExchangePluginOauthHandoffResponse {
+        provider: EnumValue::Known(proto::PluginOauthProvider::PLUGIN_OAUTH_PROVIDER_LINEAR),
+        access_token: "lin_oauth_tok_synthetic".into(),
+        refresh_token: Some("lin_refresh_tok_synthetic".into()),
+        expires_in_secs: Some(3600),
+        scope: Some("read write".into()),
+        account_label: "ops@acme.example".into(),
+        ..Default::default()
+    };
+    let exchange_wire = roundtrip_binary_and_json(&exchange_resp);
+    let exchange_view = view::ExchangePluginOauthHandoffResponseView::decode_view(&exchange_wire)
+        .expect("exchange view");
+    assert_borrowed_from_wire(
+        exchange_view.access_token,
+        &exchange_wire,
+        "exchange.access_token",
+    );
+    assert_borrowed_from_wire(
+        exchange_view.account_label,
+        &exchange_wire,
+        "exchange.account_label",
+    );
+    assert_eq!(
+        exchange_view.to_owned_message().expect("to_owned_message"),
+        exchange_resp
+    );
+
+    let refresh_req = proto::RefreshPluginOauthTokenRequest {
+        provider: EnumValue::Known(proto::PluginOauthProvider::PLUGIN_OAUTH_PROVIDER_STRIPE),
+        refresh_token: "rt_synthetic_token".into(),
+        ..Default::default()
+    };
+    let refresh_wire = roundtrip_binary_and_json(&refresh_req);
+    let refresh_view =
+        view::RefreshPluginOauthTokenRequestView::decode_view(&refresh_wire).expect("refresh view");
+    assert_borrowed_from_wire(
+        refresh_view.refresh_token,
+        &refresh_wire,
+        "refresh.refresh_token",
+    );
+    assert_eq!(
+        refresh_view.to_owned_message().expect("to_owned_message"),
+        refresh_req
+    );
+}
