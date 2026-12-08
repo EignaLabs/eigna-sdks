@@ -632,6 +632,166 @@
         ]
       }
     },
+    "/v1/billing/cloud/portal": {
+      "post": {
+        "operationId": "createCloudBillingPortalSession",
+        "summary": "Create Cloud billing portal session",
+        "description": "Creates a hosted Stripe Customer Portal session so paying subscribers can manage payment methods, download PDF invoices, or update and cancel subscriptions.",
+        "tags": [
+          "Billing"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateCloudBillingPortalSessionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCloudBillingPortalSessionRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/cloud/status": {
+      "get": {
+        "operationId": "getCloudBillingStatus",
+        "summary": "Get Cloud billing status",
+        "description": "Returns the authenticated organization's active Cloud plan tier, trial countdown metadata, operational limits, and whether a self-serve Stripe billing profile is linked.",
+        "tags": [
+          "Billing"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCloudBillingStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/bots/avatar": {
       "post": {
         "operationId": "generateBotAvatar",
@@ -6878,6 +7038,77 @@
         ],
         "description": "Power lifecycle state of an isolated per-bot Cloud microVM."
       },
+      "CloudVmQuota": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "type": "string",
+            "description": "Effective Cloud subscription tier slug such as pro, enterprise_s, or unlimited."
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable display name for the active plan tier."
+          },
+          "current_vms": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of isolated Cloud microVMs currently provisioned for the organization."
+          },
+          "max_cloud_vms": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Maximum simultaneous Cloud microVMs permitted on the active plan."
+          },
+          "monthly_vm_hours_cap": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Monthly active Cloud microVM compute hour cap."
+          },
+          "used_vm_seconds": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Monthly active Cloud microVM seconds consumed in the current UTC billing period."
+          },
+          "is_trial": {
+            "type": "boolean",
+            "description": "True when the active grant is a finite-duration zero-card trial or partner evaluation."
+          },
+          "grant_source": {
+            "type": "string",
+            "description": "Origin of the active plan grant such as stripe, trial, partner, manual, or unlimited."
+          },
+          "trial_ends_at": {
+            "type": "string",
+            "description": "RFC-3339 UTC timestamp when the active trial ends, present when is_trial is true."
+          },
+          "trial_days_remaining": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Whole days remaining in the active trial (ceiling, at least 1 while active, 0 if expired)."
+          },
+          "has_stripe_billing": {
+            "type": "boolean",
+            "description": "True when the workspace has a linked Stripe billing profile for self-serve portal management."
+          }
+        },
+        "required": [
+          "plan",
+          "display_name",
+          "current_vms",
+          "max_cloud_vms",
+          "monthly_vm_hours_cap",
+          "used_vm_seconds",
+          "is_trial",
+          "has_stripe_billing"
+        ],
+        "description": "Effective Cloud subscription quota and trial metadata returned by GET /v1/cloud-vms."
+      },
       "CollectedUnit": {
         "type": "object",
         "additionalProperties": false,
@@ -7260,6 +7491,31 @@
           "model"
         ],
         "description": "Response body for non-streaming POST /v1/chat/completions."
+      },
+      "CreateCloudBillingPortalSessionRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "return_url": {
+            "type": "string",
+            "description": "Optional allowlisted return URL on app.eigna.ai, bots.eigna.ai, eigna.ai, or local loopback; defaults to https://app.eigna.ai/billing/cloud."
+          }
+        },
+        "description": "Request body for POST /v1/billing/cloud/portal."
+      },
+      "CreateCloudBillingPortalSessionResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "portal_url": {
+            "type": "string",
+            "description": "Hosted Stripe Customer Billing Portal URL for managing payment methods, invoices, and subscription lifecycle."
+          }
+        },
+        "required": [
+          "portal_url"
+        ],
+        "description": "Response body for POST /v1/billing/cloud/portal."
       },
       "CreateCloudCheckoutRequest": {
         "type": "object",
@@ -8904,6 +9160,74 @@
         ],
         "description": "Response body for GET /v1/billing/cloud/catalog."
       },
+      "GetCloudBillingStatusRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Request for GET /v1/billing/cloud/status."
+      },
+      "GetCloudBillingStatusResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "org_id": {
+            "type": "string",
+            "description": "Authenticated organization identifier."
+          },
+          "plan": {
+            "type": "string",
+            "description": "Effective Cloud subscription tier slug such as free, pro, enterprise_s, enterprise_m, enterprise_l, enterprise_xl, or unlimited."
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable display name for the active plan tier."
+          },
+          "is_unlimited": {
+            "type": "boolean",
+            "description": "True when the workspace holds an active unlimited plan grant."
+          },
+          "is_trial": {
+            "type": "boolean",
+            "description": "True when the active grant is a finite-duration zero-card trial or partner evaluation."
+          },
+          "grant_source": {
+            "type": "string",
+            "description": "Origin of the active plan grant such as stripe, trial, partner, manual, balance, or unlimited."
+          },
+          "trial_ends_at": {
+            "type": "string",
+            "description": "RFC-3339 UTC timestamp when the active trial ends, present when is_trial is true."
+          },
+          "trial_days_remaining": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Whole days remaining in the active trial (ceiling, at least 1 while active, 0 if expired)."
+          },
+          "has_stripe_billing": {
+            "type": "boolean",
+            "description": "True when the workspace has a linked Stripe billing profile eligible for the self-serve Customer Portal."
+          },
+          "limits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudPlanLimits"
+              }
+            ],
+            "description": "Effective operational limits for the active Cloud plan tier."
+          }
+        },
+        "required": [
+          "org_id",
+          "plan",
+          "display_name",
+          "is_unlimited",
+          "is_trial",
+          "has_stripe_billing",
+          "limits"
+        ],
+        "description": "Response body for GET /v1/billing/cloud/status describing the active Cloud entitlement and trial status."
+      },
       "GetCloudCheckoutStatusRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -10411,6 +10735,14 @@
               "$ref": "#/components/schemas/CloudVm"
             },
             "description": "Isolated Cloud microVMs owned by the authenticated organization."
+          },
+          "quota": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVmQuota"
+              }
+            ],
+            "description": "Active plan quota, monthly usage, and trial metadata for the authenticated organization."
           }
         },
         "required": [

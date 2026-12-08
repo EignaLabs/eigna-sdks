@@ -355,6 +355,32 @@ export interface CloudVm {
 export const CloudVmPowerStateValues = ["provisioning", "awake", "sleeping", "stopped", "error"] as const;
 export type CloudVmPowerState = (typeof CloudVmPowerStateValues)[number];
 
+/** Effective Cloud subscription quota and trial metadata returned by GET /v1/cloud-vms. */
+export interface CloudVmQuota {
+  /** Effective Cloud subscription tier slug such as pro, enterprise_s, or unlimited. */
+  plan: string;
+  /** Human-readable display name for the active plan tier. */
+  display_name: string;
+  /** Number of isolated Cloud microVMs currently provisioned for the organization. */
+  current_vms: number;
+  /** Maximum simultaneous Cloud microVMs permitted on the active plan. */
+  max_cloud_vms: number;
+  /** Monthly active Cloud microVM compute hour cap. */
+  monthly_vm_hours_cap: number;
+  /** Monthly active Cloud microVM seconds consumed in the current UTC billing period. */
+  used_vm_seconds: number;
+  /** True when the active grant is a finite-duration zero-card trial or partner evaluation. */
+  is_trial: boolean;
+  /** Origin of the active plan grant such as stripe, trial, partner, manual, or unlimited. */
+  grant_source?: string;
+  /** RFC-3339 UTC timestamp when the active trial ends, present when is_trial is true. */
+  trial_ends_at?: string;
+  /** Whole days remaining in the active trial (ceiling, at least 1 while active, 0 if expired). */
+  trial_days_remaining?: number;
+  /** True when the workspace has a linked Stripe billing profile for self-serve portal management. */
+  has_stripe_billing: boolean;
+}
+
 /** Collected unit metadata stored inside the organization bucket. */
 export interface CollectedUnit {
   /** Versioned unit provenance pointer. */
@@ -499,6 +525,18 @@ export interface CreateChatCompletionResponse {
   completion_id?: string;
   /** Server-assigned model version tag for feedback submission when capture is enabled. */
   model_version?: string;
+}
+
+/** Request body for POST /v1/billing/cloud/portal. */
+export interface CreateCloudBillingPortalSessionRequest {
+  /** Optional allowlisted return URL on app.eigna.ai, bots.eigna.ai, eigna.ai, or local loopback; defaults to https://app.eigna.ai/billing/cloud. */
+  return_url?: string;
+}
+
+/** Response body for POST /v1/billing/cloud/portal. */
+export interface CreateCloudBillingPortalSessionResponse {
+  /** Hosted Stripe Customer Billing Portal URL for managing payment methods, invoices, and subscription lifecycle. */
+  portal_url: string;
 }
 
 /** Request body for POST /v1/billing/cloud/checkout. */
@@ -1155,6 +1193,33 @@ export interface GetCloudBillingCatalogResponse {
   addons?: CloudBillingAddon[];
 }
 
+/** Request for GET /v1/billing/cloud/status. */
+export type GetCloudBillingStatusRequest = Record<string, never>;
+
+/** Response body for GET /v1/billing/cloud/status describing the active Cloud entitlement and trial status. */
+export interface GetCloudBillingStatusResponse {
+  /** Authenticated organization identifier. */
+  org_id: string;
+  /** Effective Cloud subscription tier slug such as free, pro, enterprise_s, enterprise_m, enterprise_l, enterprise_xl, or unlimited. */
+  plan: string;
+  /** Human-readable display name for the active plan tier. */
+  display_name: string;
+  /** True when the workspace holds an active unlimited plan grant. */
+  is_unlimited: boolean;
+  /** True when the active grant is a finite-duration zero-card trial or partner evaluation. */
+  is_trial: boolean;
+  /** Origin of the active plan grant such as stripe, trial, partner, manual, balance, or unlimited. */
+  grant_source?: string;
+  /** RFC-3339 UTC timestamp when the active trial ends, present when is_trial is true. */
+  trial_ends_at?: string;
+  /** Whole days remaining in the active trial (ceiling, at least 1 while active, 0 if expired). */
+  trial_days_remaining?: number;
+  /** True when the workspace has a linked Stripe billing profile eligible for the self-serve Customer Portal. */
+  has_stripe_billing: boolean;
+  /** Effective operational limits for the active Cloud plan tier. */
+  limits: CloudPlanLimits;
+}
+
 /** Query parameters for GET /v1/billing/cloud/checkout/status. */
 export interface GetCloudCheckoutStatusRequest {
   /** Checkout session identifier returned by POST /v1/billing/cloud/checkout. */
@@ -1750,6 +1815,8 @@ export interface ListCloudVmsResponse {
   object: string;
   /** Isolated Cloud microVMs owned by the authenticated organization. */
   data?: CloudVm[];
+  /** Active plan quota, monthly usage, and trial metadata for the authenticated organization. */
+  quota?: CloudVmQuota;
 }
 
 /** Request for GET /v1/devices. */
@@ -2844,6 +2911,7 @@ export const OPENAPI_SCHEMA_NAMES = [
   "CloudPlanLimits",
   "CloudVm",
   "CloudVmPowerState",
+  "CloudVmQuota",
   "CollectedUnit",
   "CollectionJobRef",
   "CollectionJobStatus",
@@ -2851,6 +2919,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ComputeTenancy",
   "CreateChatCompletionRequest",
   "CreateChatCompletionResponse",
+  "CreateCloudBillingPortalSessionRequest",
+  "CreateCloudBillingPortalSessionResponse",
   "CreateCloudCheckoutRequest",
   "CreateCloudCheckoutResponse",
   "CreateCloudVmRequest",
@@ -2906,6 +2976,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "GetCapabilitiesResponse",
   "GetCloudBillingCatalogRequest",
   "GetCloudBillingCatalogResponse",
+  "GetCloudBillingStatusRequest",
+  "GetCloudBillingStatusResponse",
   "GetCloudCheckoutStatusRequest",
   "GetCloudCheckoutStatusResponse",
   "GetCloudVmScreenRequest",

@@ -137,7 +137,46 @@ message GetCloudCheckoutStatusResponse {
   bool subscription_active = 9 [json_name = "subscription_active"];
 }
 
-// Cloud flat-bill subscription catalog and self-serve checkout service.
+// Request for GET /v1/billing/cloud/status.
+message GetCloudBillingStatusRequest {}
+
+// Response body for GET /v1/billing/cloud/status describing the active Cloud entitlement and trial status.
+message GetCloudBillingStatusResponse {
+  // Authenticated organization identifier.
+  string org_id = 1 [json_name = "org_id"];
+  // Effective Cloud subscription tier slug such as free, pro, enterprise_s, enterprise_m, enterprise_l, enterprise_xl, or unlimited.
+  string plan = 2 [json_name = "plan"];
+  // Human-readable display name for the active plan tier.
+  string display_name = 3 [json_name = "display_name"];
+  // True when the workspace holds an active unlimited plan grant.
+  bool is_unlimited = 4 [json_name = "is_unlimited"];
+  // True when the active grant is a finite-duration zero-card trial or partner evaluation.
+  bool is_trial = 5 [json_name = "is_trial"];
+  // Origin of the active plan grant such as stripe, trial, partner, manual, balance, or unlimited.
+  optional string grant_source = 6 [json_name = "grant_source"];
+  // RFC-3339 UTC timestamp when the active trial ends, present when is_trial is true.
+  optional string trial_ends_at = 7 [json_name = "trial_ends_at"];
+  // Whole days remaining in the active trial (ceiling, at least 1 while active, 0 if expired).
+  optional uint32 trial_days_remaining = 8 [json_name = "trial_days_remaining"];
+  // True when the workspace has a linked Stripe billing profile eligible for the self-serve Customer Portal.
+  bool has_stripe_billing = 9 [json_name = "has_stripe_billing"];
+  // Effective operational limits for the active Cloud plan tier.
+  CloudPlanLimits limits = 10 [json_name = "limits"];
+}
+
+// Request body for POST /v1/billing/cloud/portal.
+message CreateCloudBillingPortalSessionRequest {
+  // Optional allowlisted return URL on app.eigna.ai, bots.eigna.ai, eigna.ai, or local loopback; defaults to https://app.eigna.ai/billing/cloud.
+  optional string return_url = 1 [json_name = "return_url"];
+}
+
+// Response body for POST /v1/billing/cloud/portal.
+message CreateCloudBillingPortalSessionResponse {
+  // Hosted Stripe Customer Billing Portal URL for managing payment methods, invoices, and subscription lifecycle.
+  string portal_url = 1 [json_name = "portal_url"];
+}
+
+// Cloud flat-bill subscription catalog, billing status, self-serve checkout, and Customer Portal service.
 service BillingService {
   // Read the public EUR flat-bill Cloud subscription catalog and add-on pricing.
   rpc GetCloudBillingCatalog(GetCloudBillingCatalogRequest) returns (GetCloudBillingCatalogResponse) {
@@ -149,6 +188,20 @@ service BillingService {
       description: "Returns the public EUR flat-bill Cloud subscription plans, operational caps, and monthly add-on pricing."
       tag: "Billing"
       auth: "none"
+      success_status: 200
+    };
+  }
+
+  // Read the authenticated organization's effective Cloud plan, trial countdown, and Stripe billing portal eligibility.
+  rpc GetCloudBillingStatus(GetCloudBillingStatusRequest) returns (GetCloudBillingStatusResponse) {
+    option (http) = {
+      method: "GET"
+      path: "/v1/billing/cloud/status"
+      operation_id: "getCloudBillingStatus"
+      summary: "Get Cloud billing status"
+      description: "Returns the authenticated organization's active Cloud plan tier, trial countdown metadata, operational limits, and whether a self-serve Stripe billing profile is linked."
+      tag: "Billing"
+      auth: "bearer_or_pq"
       success_status: 200
     };
   }
@@ -178,6 +231,21 @@ service BillingService {
       description: "Verifies server-side checkout session completion and returns subscription activation and workspace admission status."
       tag: "Billing"
       auth: "none"
+      success_status: 200
+    };
+  }
+
+  // Create a hosted Stripe Customer Billing Portal session for a paying workspace.
+  rpc CreateCloudBillingPortalSession(CreateCloudBillingPortalSessionRequest) returns (CreateCloudBillingPortalSessionResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/billing/cloud/portal"
+      operation_id: "createCloudBillingPortalSession"
+      summary: "Create Cloud billing portal session"
+      description: "Creates a hosted Stripe Customer Portal session so paying subscribers can manage payment methods, download PDF invoices, or update and cancel subscriptions."
+      tag: "Billing"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
       success_status: 200
     };
   }

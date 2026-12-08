@@ -17,7 +17,7 @@ fn contracts_dir() -> PathBuf {
 }
 
 #[tokio::test]
-async fn covers_and_mock_invokes_all_70_openapi_operations() {
+async fn covers_and_mock_invokes_all_72_openapi_operations() {
     let raw = fs::read_to_string(contracts_dir().join("eigna-public-rest.openapi.json"))
         .expect("read eigna-public-rest.openapi.json");
     let spec: Value = serde_json::from_str(&raw).expect("parse OpenAPI spec");
@@ -43,8 +43,8 @@ async fn covers_and_mock_invokes_all_70_openapi_operations() {
 
     assert_eq!(
         spec_ops.len(),
-        70,
-        "expected 70 public REST operations in eigna-public-rest.openapi.json"
+        72,
+        "expected 72 public REST operations in eigna-public-rest.openapi.json"
     );
     assert_eq!(OPENAPI_OPERATIONS.len(), spec_ops.len());
 
@@ -74,8 +74,10 @@ async fn covers_and_mock_invokes_all_70_openapi_operations() {
         "getBrandTheme",
         "putBrandTheme",
         "getCloudBillingCatalog",
+        "getCloudBillingStatus",
         "createCloudCheckout",
         "getCloudCheckoutStatus",
+        "createCloudBillingPortalSession",
         "listPluginOauthProviders",
         "startPluginOauth",
         "handlePluginOauthCallback",
@@ -99,7 +101,7 @@ async fn covers_and_mock_invokes_all_70_openapi_operations() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
     let addr = listener.local_addr().expect("local_addr");
-    let total_expected = spec_ops.len() + 13;
+    let total_expected = spec_ops.len() + 15;
 
     let server = tokio::spawn(async move {
         let mut handled = 0usize;
@@ -310,6 +312,21 @@ async fn covers_and_mock_invokes_all_70_openapi_operations() {
         .await
         .expect("refresh_plugin_oauth_token")["path"],
         "/v1/plugins/oauth/gmail/refresh"
+    );
+    assert_eq!(
+        ops.get_cloud_billing_status(OperationCallParams::default())
+            .await
+            .expect("get_cloud_billing_status")["path"],
+        "/v1/billing/cloud/status"
+    );
+    assert_eq!(
+        ops.create_cloud_billing_portal_session(OperationCallParams {
+            body: Some(json!({ "return_url": "https://app.eigna.ai/billing/cloud" })),
+            ..Default::default()
+        })
+        .await
+        .expect("create_cloud_billing_portal_session")["path"],
+        "/v1/billing/cloud/portal"
     );
 
     server.await.expect("server join");

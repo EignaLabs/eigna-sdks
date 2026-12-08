@@ -1027,6 +1027,93 @@ class GetCloudCheckoutStatusResponse:
         return cls(**kwargs)
 
 @dataclass
+class GetCloudBillingStatusRequest:
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudBillingStatusRequest:
+        kwargs: dict[str, Any] = {}
+        return cls(**kwargs)
+
+@dataclass
+class GetCloudBillingStatusResponse:
+    org_id: str = ""
+    plan: str = ""
+    display_name: str = ""
+    is_unlimited: bool = False
+    is_trial: bool = False
+    grant_source: str | None = None
+    trial_ends_at: str | None = None
+    trial_days_remaining: int | None = None
+    has_stripe_billing: bool = False
+    limits: CloudPlanLimits | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudBillingStatusResponse:
+        kwargs: dict[str, Any] = {}
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'plan' in data:
+            kwargs['plan'] = data['plan']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'is_unlimited' in data:
+            kwargs['is_unlimited'] = data['is_unlimited']
+        if 'is_trial' in data:
+            kwargs['is_trial'] = data['is_trial']
+        if 'grant_source' in data:
+            kwargs['grant_source'] = data['grant_source']
+        if 'trial_ends_at' in data:
+            kwargs['trial_ends_at'] = data['trial_ends_at']
+        if 'trial_days_remaining' in data:
+            kwargs['trial_days_remaining'] = data['trial_days_remaining']
+        if 'has_stripe_billing' in data:
+            kwargs['has_stripe_billing'] = data['has_stripe_billing']
+        if 'limits' in data:
+            kwargs['limits'] = data['limits']
+        return cls(**kwargs)
+
+@dataclass
+class CreateCloudBillingPortalSessionRequest:
+    return_url: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateCloudBillingPortalSessionRequest:
+        kwargs: dict[str, Any] = {}
+        if 'return_url' in data:
+            kwargs['return_url'] = data['return_url']
+        return cls(**kwargs)
+
+@dataclass
+class CreateCloudBillingPortalSessionResponse:
+    portal_url: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateCloudBillingPortalSessionResponse:
+        kwargs: dict[str, Any] = {}
+        if 'portal_url' in data:
+            kwargs['portal_url'] = data['portal_url']
+        return cls(**kwargs)
+
+@dataclass
 class CloudVm:
     vm_id: str = ""
     bot_id: str = ""
@@ -1089,6 +1176,52 @@ class WorkspaceFileEntry:
         return cls(**kwargs)
 
 @dataclass
+class CloudVmQuota:
+    plan: str = ""
+    display_name: str = ""
+    current_vms: int = 0
+    max_cloud_vms: int = 0
+    monthly_vm_hours_cap: int = 0
+    used_vm_seconds: int = 0
+    is_trial: bool = False
+    grant_source: str | None = None
+    trial_ends_at: str | None = None
+    trial_days_remaining: int | None = None
+    has_stripe_billing: bool = False
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloudVmQuota:
+        kwargs: dict[str, Any] = {}
+        if 'plan' in data:
+            kwargs['plan'] = data['plan']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'current_vms' in data:
+            kwargs['current_vms'] = data['current_vms']
+        if 'max_cloud_vms' in data:
+            kwargs['max_cloud_vms'] = data['max_cloud_vms']
+        if 'monthly_vm_hours_cap' in data:
+            kwargs['monthly_vm_hours_cap'] = data['monthly_vm_hours_cap']
+        if 'used_vm_seconds' in data:
+            kwargs['used_vm_seconds'] = data['used_vm_seconds']
+        if 'is_trial' in data:
+            kwargs['is_trial'] = data['is_trial']
+        if 'grant_source' in data:
+            kwargs['grant_source'] = data['grant_source']
+        if 'trial_ends_at' in data:
+            kwargs['trial_ends_at'] = data['trial_ends_at']
+        if 'trial_days_remaining' in data:
+            kwargs['trial_days_remaining'] = data['trial_days_remaining']
+        if 'has_stripe_billing' in data:
+            kwargs['has_stripe_billing'] = data['has_stripe_billing']
+        return cls(**kwargs)
+
+@dataclass
 class ListCloudVmsRequest:
     _WIRE_MAP = {}
 
@@ -1104,6 +1237,7 @@ class ListCloudVmsRequest:
 class ListCloudVmsResponse:
     object: str = ""
     data: list[CloudVm] = field(default_factory=list)
+    quota: CloudVmQuota | None = None
 
     _WIRE_MAP = {}
 
@@ -1117,6 +1251,8 @@ class ListCloudVmsResponse:
             kwargs['object'] = data['object']
         if 'data' in data:
             kwargs['data'] = data['data']
+        if 'quota' in data:
+            kwargs['quota'] = data['quota']
         return cls(**kwargs)
 
 @dataclass
@@ -6125,8 +6261,13 @@ PROTO_MESSAGE_NAMES: tuple[str, ...] = (
     'CreateCloudCheckoutResponse',
     'GetCloudCheckoutStatusRequest',
     'GetCloudCheckoutStatusResponse',
+    'GetCloudBillingStatusRequest',
+    'GetCloudBillingStatusResponse',
+    'CreateCloudBillingPortalSessionRequest',
+    'CreateCloudBillingPortalSessionResponse',
     'CloudVm',
     'WorkspaceFileEntry',
+    'CloudVmQuota',
     'ListCloudVmsRequest',
     'ListCloudVmsResponse',
     'CreateCloudVmRequest',

@@ -32,14 +32,14 @@ def _to_snake(name: str) -> str:
 
 
 class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
-    def test_covers_all_219_schemas_and_15_proto_files(self) -> None:
+    def test_covers_all_224_schemas_and_15_proto_files(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
             )
         )
         spec_schemas = tuple(sorted(openapi["components"]["schemas"].keys()))
-        self.assertEqual(len(spec_schemas), 219)
+        self.assertEqual(len(spec_schemas), 224)
         self.assertEqual(rest_models.OPENAPI_SCHEMA_NAMES, spec_schemas)
 
         proto_files = sorted(
@@ -74,7 +74,31 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             },
         )
 
-    def test_covers_and_mock_invokes_all_70_rest_operations_sync(self) -> None:
+        portal_req = proto_models.CreateCloudBillingPortalSessionRequest(
+            return_url="https://app.eigna.ai/billing/cloud",
+        )
+        self.assertEqual(
+            portal_req.to_dict(),
+            {"return_url": "https://app.eigna.ai/billing/cloud"},
+        )
+
+        vm_quota = proto_models.CloudVmQuota(
+            plan="enterprise_s",
+            display_name="Enterprise S",
+            current_vms=1,
+            max_cloud_vms=5,
+            monthly_vm_hours_cap=1000,
+            used_vm_seconds=600,
+            is_trial=True,
+            grant_source="partner",
+            trial_ends_at="2027-01-07T17:00:00Z",
+            trial_days_remaining=30,
+            has_stripe_billing=False,
+        )
+        self.assertEqual(vm_quota.to_dict()["is_trial"], True)
+        self.assertEqual(vm_quota.to_dict()["trial_days_remaining"], 30)
+
+    def test_covers_and_mock_invokes_all_72_rest_operations_sync(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
@@ -94,8 +118,8 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                         )
                     )
 
-        self.assertEqual(len(spec_ops), 70)
-        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 70)
+        self.assertEqual(len(spec_ops), 72)
+        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 72)
         for required_op in (
             "generateBotAvatar",
             "listBotVoices",
@@ -118,8 +142,10 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             "getBrandTheme",
             "putBrandTheme",
             "getCloudBillingCatalog",
+            "getCloudBillingStatus",
             "createCloudCheckout",
             "getCloudCheckoutStatus",
+            "createCloudBillingPortalSession",
             "listPluginOauthProviders",
             "startPluginOauth",
             "handlePluginOauthCallback",
@@ -175,9 +201,9 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             if has_body:
                 self.assertEqual(json.loads(req_body.decode("utf-8")), {"sample": op_id})
 
-        self.assertEqual(len(recorded), 70)
+        self.assertEqual(len(recorded), 72)
 
-    async def test_covers_and_mock_invokes_all_70_rest_operations_async(self) -> None:
+    async def test_covers_and_mock_invokes_all_72_rest_operations_async(self) -> None:
         recorded: list[str] = []
 
         async def fake_async_transport(
@@ -200,7 +226,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertTrue(res["ok"])
 
-        self.assertEqual(len(recorded), 70)
+        self.assertEqual(len(recorded), 72)
 
     async def test_covers_and_mock_subscribes_all_15_asyncapi_channels(self) -> None:
         asyncapi = json.loads(

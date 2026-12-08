@@ -52,6 +52,32 @@ message WorkspaceFileEntry {
   uint64 size = 3 [json_name = "size"];
 }
 
+// Effective Cloud subscription quota and trial metadata returned by GET /v1/cloud-vms.
+message CloudVmQuota {
+  // Effective Cloud subscription tier slug such as pro, enterprise_s, or unlimited.
+  string plan = 1 [json_name = "plan"];
+  // Human-readable display name for the active plan tier.
+  string display_name = 2 [json_name = "display_name"];
+  // Number of isolated Cloud microVMs currently provisioned for the organization.
+  uint32 current_vms = 3 [json_name = "current_vms"];
+  // Maximum simultaneous Cloud microVMs permitted on the active plan.
+  uint32 max_cloud_vms = 4 [json_name = "max_cloud_vms"];
+  // Monthly active Cloud microVM compute hour cap.
+  uint32 monthly_vm_hours_cap = 5 [json_name = "monthly_vm_hours_cap"];
+  // Monthly active Cloud microVM seconds consumed in the current UTC billing period.
+  uint64 used_vm_seconds = 6 [json_name = "used_vm_seconds"];
+  // True when the active grant is a finite-duration zero-card trial or partner evaluation.
+  bool is_trial = 7 [json_name = "is_trial"];
+  // Origin of the active plan grant such as stripe, trial, partner, manual, or unlimited.
+  optional string grant_source = 8 [json_name = "grant_source"];
+  // RFC-3339 UTC timestamp when the active trial ends, present when is_trial is true.
+  optional string trial_ends_at = 9 [json_name = "trial_ends_at"];
+  // Whole days remaining in the active trial (ceiling, at least 1 while active, 0 if expired).
+  optional uint32 trial_days_remaining = 10 [json_name = "trial_days_remaining"];
+  // True when the workspace has a linked Stripe billing profile for self-serve portal management.
+  bool has_stripe_billing = 11 [json_name = "has_stripe_billing"];
+}
+
 // Request for GET /v1/cloud-vms.
 message ListCloudVmsRequest {}
 
@@ -61,6 +87,8 @@ message ListCloudVmsResponse {
   string object = 1 [json_name = "object"];
   // Isolated Cloud microVMs owned by the authenticated organization.
   repeated CloudVm data = 2 [json_name = "data"];
+  // Active plan quota, monthly usage, and trial metadata for the authenticated organization.
+  optional CloudVmQuota quota = 3 [json_name = "quota"];
 }
 
 // Request body for POST /v1/cloud-vms.

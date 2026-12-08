@@ -427,6 +427,86 @@ fn parity_bot_voice_cloud_vm_theme_and_billing() {
         checkout_view.to_owned_message().expect("to_owned_message"),
         checkout
     );
+
+    let billing_status = proto::GetCloudBillingStatusResponse {
+        org_id: "wl-bobby-ventures".into(),
+        plan: "enterprise_s".into(),
+        display_name: "Enterprise S".into(),
+        is_unlimited: false,
+        is_trial: true,
+        grant_source: Some("partner".into()),
+        trial_ends_at: Some("2027-01-07T17:00:00Z".into()),
+        trial_days_remaining: Some(30),
+        has_stripe_billing: false,
+        limits: MessageField::some(proto::CloudPlanLimits {
+            max_cloud_vms: 5,
+            monthly_vm_hours_cap: 1000,
+            sustained_concurrency: 5,
+            burst_concurrency: 5,
+            rpm_cap: 150,
+            monthly_training_gpu_hours_cap: 15,
+            price_eur_cents: Some(35_000),
+            excl_vat: true,
+            allow_included_dedicated_48gb: false,
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let status_wire = roundtrip_binary_and_json(&billing_status);
+    let status_view = view::GetCloudBillingStatusResponseView::decode_view(&status_wire)
+        .expect("billing status view");
+    assert_borrowed_from_wire(status_view.org_id, &status_wire, "billing_status.org_id");
+    assert!(status_view.is_trial);
+    assert_eq!(status_view.trial_days_remaining, Some(30));
+    assert_eq!(
+        status_view.to_owned_message().expect("to_owned_message"),
+        billing_status
+    );
+
+    let portal_req = proto::CreateCloudBillingPortalSessionRequest {
+        return_url: Some("https://app.eigna.ai/billing/cloud".into()),
+        ..Default::default()
+    };
+    let portal_wire = roundtrip_binary_and_json(&portal_req);
+    let portal_view = view::CreateCloudBillingPortalSessionRequestView::decode_view(&portal_wire)
+        .expect("portal req view");
+    assert_eq!(
+        portal_view.return_url,
+        Some("https://app.eigna.ai/billing/cloud")
+    );
+    assert_eq!(
+        portal_view.to_owned_message().expect("to_owned_message"),
+        portal_req
+    );
+
+    let vm_list = proto::ListCloudVmsResponse {
+        object: "list".into(),
+        data: Vec::new(),
+        quota: MessageField::some(proto::CloudVmQuota {
+            plan: "enterprise_s".into(),
+            display_name: "Enterprise S".into(),
+            current_vms: 1,
+            max_cloud_vms: 5,
+            monthly_vm_hours_cap: 1000,
+            used_vm_seconds: 600,
+            is_trial: true,
+            grant_source: Some("partner".into()),
+            trial_ends_at: Some("2027-01-07T17:00:00Z".into()),
+            trial_days_remaining: Some(30),
+            has_stripe_billing: false,
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let vm_list_wire = roundtrip_binary_and_json(&vm_list);
+    let vm_list_view =
+        view::ListCloudVmsResponseView::decode_view(&vm_list_wire).expect("vm list view");
+    assert!(vm_list_view.quota.is_trial);
+    assert_eq!(vm_list_view.quota.trial_days_remaining, Some(30));
+    assert_eq!(
+        vm_list_view.to_owned_message().expect("to_owned_message"),
+        vm_list
+    );
 }
 
 #[test]

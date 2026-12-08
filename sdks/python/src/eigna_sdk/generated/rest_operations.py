@@ -30,6 +30,8 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "getCloudBillingCatalog": OpenApiOperationSpec(operation_id="getCloudBillingCatalog", method_name="get_cloud_billing_catalog", method="GET", path="/v1/billing/cloud/catalog", path_params=(), has_body=False),
     "createCloudCheckout": OpenApiOperationSpec(operation_id="createCloudCheckout", method_name="create_cloud_checkout", method="POST", path="/v1/billing/cloud/checkout", path_params=(), has_body=True),
     "getCloudCheckoutStatus": OpenApiOperationSpec(operation_id="getCloudCheckoutStatus", method_name="get_cloud_checkout_status", method="GET", path="/v1/billing/cloud/checkout/status", path_params=(), has_body=False),
+    "createCloudBillingPortalSession": OpenApiOperationSpec(operation_id="createCloudBillingPortalSession", method_name="create_cloud_billing_portal_session", method="POST", path="/v1/billing/cloud/portal", path_params=(), has_body=True),
+    "getCloudBillingStatus": OpenApiOperationSpec(operation_id="getCloudBillingStatus", method_name="get_cloud_billing_status", method="GET", path="/v1/billing/cloud/status", path_params=(), has_body=False),
     "generateBotAvatar": OpenApiOperationSpec(operation_id="generateBotAvatar", method_name="generate_bot_avatar", method="POST", path="/v1/bots/avatar", path_params=(), has_body=True),
     "runBotDuplexVoice": OpenApiOperationSpec(operation_id="runBotDuplexVoice", method_name="run_bot_duplex_voice", method="POST", path="/v1/bots/voice/duplex", path_params=(), has_body=True),
     "synthesizeBotSpeech": OpenApiOperationSpec(operation_id="synthesizeBotSpeech", method_name="synthesize_bot_speech", method="POST", path="/v1/bots/voice/speech", path_params=(), has_body=True),
@@ -276,6 +278,42 @@ class SyncOperationsApi:
     ) -> Any:
         return self.call(
             "getCloudCheckoutStatus",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def create_cloud_billing_portal_session(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "createCloudBillingPortalSession",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def get_cloud_billing_status(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "getCloudBillingStatus",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -1563,6 +1601,42 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "getCloudCheckoutStatus",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def create_cloud_billing_portal_session(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "createCloudBillingPortalSession",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def get_cloud_billing_status(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "getCloudBillingStatus",
             path_params=path_params,
             params=params,
             json_body=json_body,

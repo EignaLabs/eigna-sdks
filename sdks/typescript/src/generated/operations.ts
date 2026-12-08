@@ -7,6 +7,7 @@ import type {
   ClearCloudVmFilesResponse,
   CloneBotVoiceResponse,
   CreateChatCompletionResponse,
+  CreateCloudBillingPortalSessionResponse,
   CreateCloudCheckoutResponse,
   CreateCloudVmResponse,
   CreateEmbeddingResponse,
@@ -27,6 +28,7 @@ import type {
   GetBrandThemeResponse,
   GetCapabilitiesResponse,
   GetCloudBillingCatalogResponse,
+  GetCloudBillingStatusResponse,
   GetCloudCheckoutStatusResponse,
   GetCloudVmScreenResponse,
   GetCostResponse,
@@ -104,6 +106,8 @@ export const OPENAPI_OPERATIONS = {
   getCloudBillingCatalog: { operationId: "getCloudBillingCatalog", method: "GET", path: "/v1/billing/cloud/catalog", pathParams: [], hasBody: false },
   createCloudCheckout: { operationId: "createCloudCheckout", method: "POST", path: "/v1/billing/cloud/checkout", pathParams: [], hasBody: true },
   getCloudCheckoutStatus: { operationId: "getCloudCheckoutStatus", method: "GET", path: "/v1/billing/cloud/checkout/status", pathParams: [], hasBody: false },
+  createCloudBillingPortalSession: { operationId: "createCloudBillingPortalSession", method: "POST", path: "/v1/billing/cloud/portal", pathParams: [], hasBody: true },
+  getCloudBillingStatus: { operationId: "getCloudBillingStatus", method: "GET", path: "/v1/billing/cloud/status", pathParams: [], hasBody: false },
   generateBotAvatar: { operationId: "generateBotAvatar", method: "POST", path: "/v1/bots/avatar", pathParams: [], hasBody: true },
   runBotDuplexVoice: { operationId: "runBotDuplexVoice", method: "POST", path: "/v1/bots/voice/duplex", pathParams: [], hasBody: true },
   synthesizeBotSpeech: { operationId: "synthesizeBotSpeech", method: "POST", path: "/v1/bots/voice/speech", pathParams: [], hasBody: true },
@@ -240,6 +244,14 @@ export class EignaOperations {
 
   getCloudCheckoutStatus<T = GetCloudCheckoutStatusResponse>(params: OperationCallParams = {}): Promise<T> {
     return this.call<T>("getCloudCheckoutStatus", params);
+  }
+
+  createCloudBillingPortalSession<T = CreateCloudBillingPortalSessionResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("createCloudBillingPortalSession", params);
+  }
+
+  getCloudBillingStatus<T = GetCloudBillingStatusResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("getCloudBillingStatus", params);
   }
 
   generateBotAvatar<T = GenerateBotAvatarResponse>(params: OperationCallParams = {}): Promise<T> {
