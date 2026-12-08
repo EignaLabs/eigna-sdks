@@ -17,7 +17,7 @@ fn contracts_dir() -> PathBuf {
 }
 
 #[tokio::test]
-async fn covers_and_mock_invokes_all_41_openapi_operations() {
+async fn covers_and_mock_invokes_all_65_openapi_operations() {
     let raw = fs::read_to_string(contracts_dir().join("eigna-public-rest.openapi.json"))
         .expect("read eigna-public-rest.openapi.json");
     let spec: Value = serde_json::from_str(&raw).expect("parse OpenAPI spec");
@@ -43,8 +43,8 @@ async fn covers_and_mock_invokes_all_41_openapi_operations() {
 
     assert_eq!(
         spec_ops.len(),
-        41,
-        "expected 41 public REST operations in eigna-public-rest.openapi.json"
+        65,
+        "expected 65 public REST operations in eigna-public-rest.openapi.json"
     );
     assert_eq!(OPENAPI_OPERATIONS.len(), spec_ops.len());
 
@@ -52,6 +52,36 @@ async fn covers_and_mock_invokes_all_41_openapi_operations() {
         .iter()
         .map(|op| op.operation_id)
         .collect();
+    for required_op in [
+        "generateBotAvatar",
+        "listBotVoices",
+        "cloneBotVoice",
+        "synthesizeBotSpeech",
+        "runBotDuplexVoice",
+        "listCloudVms",
+        "createCloudVm",
+        "wakeCloudVm",
+        "pauseCloudVm",
+        "execCloudVm",
+        "getCloudVmScreen",
+        "sendCloudVmInput",
+        "runCloudVmTerminal",
+        "listCloudVmFiles",
+        "clearCloudVmFiles",
+        "syncCloudVmVault",
+        "rebuildCloudVm",
+        "deleteCloudVm",
+        "getBrandTheme",
+        "putBrandTheme",
+        "getCloudBillingCatalog",
+        "createCloudCheckout",
+        "getCloudCheckoutStatus",
+    ] {
+        assert!(
+            sdk_op_ids.contains(required_op),
+            "expected operation {required_op} in Rust SDK"
+        );
+    }
     let missing: Vec<&str> = spec_ops
         .iter()
         .map(|(id, _, _, _)| id.as_str())
@@ -64,7 +94,7 @@ async fn covers_and_mock_invokes_all_41_openapi_operations() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
     let addr = listener.local_addr().expect("local_addr");
-    let total_expected = spec_ops.len() + 1;
+    let total_expected = spec_ops.len() + 8;
 
     let server = tokio::spawn(async move {
         let mut handled = 0usize;
@@ -162,6 +192,69 @@ async fn covers_and_mock_invokes_all_41_openapi_operations() {
         .await
         .expect("health_check");
     assert_eq!(health["ok"], Value::Bool(true));
+
+    let ops = client.operations();
+    assert_eq!(
+        ops.generate_bot_avatar(OperationCallParams {
+            body: Some(json!({ "prompt": "obsidian shield" })),
+            ..Default::default()
+        })
+        .await
+        .expect("generate_bot_avatar")["path"],
+        "/v1/bots/avatar"
+    );
+    assert_eq!(
+        ops.list_bot_voices(OperationCallParams::default())
+            .await
+            .expect("list_bot_voices")["path"],
+        "/v1/bots/voices"
+    );
+    assert_eq!(
+        ops.clone_bot_voice(OperationCallParams {
+            body: Some(json!({ "name": "Studio", "audio_b64": "AAAA" })),
+            ..Default::default()
+        })
+        .await
+        .expect("clone_bot_voice")["path"],
+        "/v1/bots/voices/clone"
+    );
+    assert_eq!(
+        ops.synthesize_bot_speech(OperationCallParams {
+            body: Some(json!({ "text": "Ready." })),
+            ..Default::default()
+        })
+        .await
+        .expect("synthesize_bot_speech")["path"],
+        "/v1/bots/voice/speech"
+    );
+    assert_eq!(
+        ops.run_bot_duplex_voice(OperationCallParams {
+            body: Some(json!({ "messages": [{ "role": "user", "content": "Hi" }] })),
+            ..Default::default()
+        })
+        .await
+        .expect("run_bot_duplex_voice")["path"],
+        "/v1/bots/voice/duplex"
+    );
+    assert_eq!(
+        ops.clear_cloud_vm_files(OperationCallParams {
+            path_params: BTreeMap::from([("bot_id".to_string(), "bot-ops".to_string())]),
+            ..Default::default()
+        })
+        .await
+        .expect("clear_cloud_vm_files")["path"],
+        "/v1/cloud-vms/bot-ops/files"
+    );
+    assert_eq!(
+        ops.sync_cloud_vm_vault(OperationCallParams {
+            path_params: BTreeMap::from([("bot_id".to_string(), "bot-ops".to_string())]),
+            body: Some(json!({ "secrets": { "API_KEY": "synthetic" } })),
+            ..Default::default()
+        })
+        .await
+        .expect("sync_cloud_vm_vault")["path"],
+        "/v1/cloud-vms/bot-ops/vault"
+    );
 
     server.await.expect("server join");
 }

@@ -1,0 +1,577 @@
+syntax = "proto3";
+
+package eigna.v1;
+
+import "eigna/v1/annotations.proto";
+
+// Power lifecycle state of an isolated per-bot Cloud microVM.
+enum CloudVmPowerState {
+  // Unspecified power state.
+  CLOUD_VM_POWER_STATE_UNSPECIFIED = 0;
+  // MicroVM is currently being provisioned.
+  CLOUD_VM_POWER_STATE_PROVISIONING = 1;
+  // MicroVM is awake and accepting interactive or command requests.
+  CLOUD_VM_POWER_STATE_AWAKE = 2;
+  // MicroVM is suspended in low-cost sleep mode and wakes automatically on demand.
+  CLOUD_VM_POWER_STATE_SLEEPING = 3;
+  // MicroVM is stopped.
+  CLOUD_VM_POWER_STATE_STOPPED = 4;
+  // MicroVM encountered a runtime error and can be rebuilt.
+  CLOUD_VM_POWER_STATE_ERROR = 5;
+}
+
+// Sanitized public view of an isolated per-bot Cloud microVM.
+message CloudVm {
+  // Opaque Eigna microVM identifier.
+  string vm_id = 1 [json_name = "vm_id"];
+  // Bot identifier bound to this isolated microVM (1 microVM per bot).
+  string bot_id = 2 [json_name = "bot_id"];
+  // Public geography code such as ch or eu.
+  string region = 3 [json_name = "region"];
+  // Runtime isolation class (isolated_microvm).
+  string runtime = 4 [json_name = "runtime"];
+  // Current power lifecycle state.
+  CloudVmPowerState power_state = 5 [json_name = "power_state"];
+  // Idle timeout in seconds before the microVM automatically pauses.
+  int32 idle_auto_pause_secs = 6 [json_name = "idle_auto_pause_secs"];
+  // RFC-3339 timestamp of the last recorded microVM activity.
+  string last_activity_at = 7 [json_name = "last_activity_at"];
+  // RFC-3339 creation timestamp.
+  string created_at = 8 [json_name = "created_at"];
+  // RFC-3339 last update timestamp.
+  string updated_at = 9 [json_name = "updated_at"];
+}
+
+// Directory or file entry inside a Cloud microVM workspace.
+message WorkspaceFileEntry {
+  // File or directory entry name.
+  string name = 1 [json_name = "name"];
+  // True when the entry is a directory.
+  bool is_dir = 2 [json_name = "is_dir"];
+  // Entry size in bytes.
+  uint64 size = 3 [json_name = "size"];
+}
+
+// Request for GET /v1/cloud-vms.
+message ListCloudVmsRequest {}
+
+// Response body for GET /v1/cloud-vms.
+message ListCloudVmsResponse {
+  // Object discriminator: list.
+  string object = 1 [json_name = "object"];
+  // Isolated Cloud microVMs owned by the authenticated organization.
+  repeated CloudVm data = 2 [json_name = "data"];
+}
+
+// Request body for POST /v1/cloud-vms.
+message CreateCloudVmRequest {
+  // Bot identifier to bind to the dedicated Cloud microVM.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Optional human-readable bot name (up to 120 characters).
+  optional string bot_name = 2 [json_name = "bot_name"];
+  // Optional idle auto-pause duration in seconds (30 to 86400; clamped by plan policy).
+  optional int32 idle_auto_pause_secs = 3 [json_name = "idle_auto_pause_secs"];
+  // Optional model vertical kind used for policy validation.
+  optional string model_kind = 4 [json_name = "model_kind"];
+  // Optional model identifier used for policy validation.
+  optional string model_id = 5 [json_name = "model_id"];
+}
+
+// Response body for POST /v1/cloud-vms (201 Created or 200 OK if already provisioned).
+message CreateCloudVmResponse {
+  // Opaque Eigna microVM identifier.
+  string vm_id = 1 [json_name = "vm_id"];
+  // Bot identifier bound to this microVM.
+  string bot_id = 2 [json_name = "bot_id"];
+  // Public geography code such as ch or eu.
+  string region = 3 [json_name = "region"];
+  // Runtime isolation class (isolated_microvm).
+  string runtime = 4 [json_name = "runtime"];
+  // Current power lifecycle state.
+  CloudVmPowerState power_state = 5 [json_name = "power_state"];
+  // Idle timeout in seconds before automatic pause.
+  int32 idle_auto_pause_secs = 6 [json_name = "idle_auto_pause_secs"];
+  // RFC-3339 timestamp of the last recorded microVM activity.
+  string last_activity_at = 7 [json_name = "last_activity_at"];
+  // RFC-3339 creation timestamp.
+  string created_at = 8 [json_name = "created_at"];
+  // RFC-3339 last update timestamp.
+  string updated_at = 9 [json_name = "updated_at"];
+}
+
+// Path parameters for POST /v1/cloud-vms/{bot_id}/wake.
+message WakeCloudVmRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/wake.
+message WakeCloudVmResponse {
+  // Opaque Eigna microVM identifier.
+  string vm_id = 1 [json_name = "vm_id"];
+  // Bot identifier bound to this microVM.
+  string bot_id = 2 [json_name = "bot_id"];
+  // Public geography code such as ch or eu.
+  string region = 3 [json_name = "region"];
+  // Runtime isolation class (isolated_microvm).
+  string runtime = 4 [json_name = "runtime"];
+  // Updated power lifecycle state after wake.
+  CloudVmPowerState power_state = 5 [json_name = "power_state"];
+  // Idle timeout in seconds before automatic pause.
+  int32 idle_auto_pause_secs = 6 [json_name = "idle_auto_pause_secs"];
+  // RFC-3339 timestamp of the last recorded microVM activity.
+  string last_activity_at = 7 [json_name = "last_activity_at"];
+  // RFC-3339 creation timestamp.
+  string created_at = 8 [json_name = "created_at"];
+  // RFC-3339 last update timestamp.
+  string updated_at = 9 [json_name = "updated_at"];
+}
+
+// Path parameters for POST /v1/cloud-vms/{bot_id}/pause.
+message PauseCloudVmRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/pause.
+message PauseCloudVmResponse {
+  // Opaque Eigna microVM identifier.
+  string vm_id = 1 [json_name = "vm_id"];
+  // Bot identifier bound to this microVM.
+  string bot_id = 2 [json_name = "bot_id"];
+  // Public geography code such as ch or eu.
+  string region = 3 [json_name = "region"];
+  // Runtime isolation class (isolated_microvm).
+  string runtime = 4 [json_name = "runtime"];
+  // Updated power lifecycle state after pause.
+  CloudVmPowerState power_state = 5 [json_name = "power_state"];
+  // Idle timeout in seconds before automatic pause.
+  int32 idle_auto_pause_secs = 6 [json_name = "idle_auto_pause_secs"];
+  // RFC-3339 timestamp of the last recorded microVM activity.
+  string last_activity_at = 7 [json_name = "last_activity_at"];
+  // RFC-3339 creation timestamp.
+  string created_at = 8 [json_name = "created_at"];
+  // RFC-3339 last update timestamp.
+  string updated_at = 9 [json_name = "updated_at"];
+}
+
+// Path parameters and body for POST /v1/cloud-vms/{bot_id}/exec.
+message ExecCloudVmRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Command argv tokens to execute inside the isolated microVM (1 to 64 arguments).
+  repeated string command = 2 [json_name = "command"];
+  // Optional execution timeout in seconds (1 to 30; defaults to 15).
+  optional uint32 timeout_secs = 3 [json_name = "timeout_secs"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/exec.
+message ExecCloudVmResponse {
+  // Process exit code.
+  int32 exit_code = 1 [json_name = "exit_code"];
+  // Sanitized standard output (bounded UTF-8).
+  string stdout = 2 [json_name = "stdout"];
+  // Sanitized standard error (bounded UTF-8).
+  string stderr = 3 [json_name = "stderr"];
+  // Execution duration in milliseconds.
+  uint64 duration_ms = 4 [json_name = "duration_ms"];
+}
+
+// Path parameters for GET /v1/cloud-vms/{bot_id}/screen.
+message GetCloudVmScreenRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+}
+
+// Response body for GET /v1/cloud-vms/{bot_id}/screen.
+message GetCloudVmScreenResponse {
+  // Base64-encoded PNG desktop screenshot bytes.
+  string image_b64 = 1 [json_name = "image_b64"];
+  // Viewport width in pixels.
+  uint32 width = 2 [json_name = "width"];
+  // Viewport height in pixels.
+  uint32 height = 3 [json_name = "height"];
+  // Active browser URL when a browser window is open.
+  string url = 4 [json_name = "url"];
+  // Active window or page title.
+  string title = 5 [json_name = "title"];
+  // True when an interactive browser session is running.
+  bool has_browser = 6 [json_name = "has_browser"];
+  // True when an interactive terminal session is running.
+  bool has_terminal = 7 [json_name = "has_terminal"];
+  // Current workspace directory inside the microVM.
+  string cwd = 8 [json_name = "cwd"];
+  // Updated public view of the Cloud microVM.
+  CloudVm vm = 9 [json_name = "vm"];
+}
+
+// Path parameters and body for POST /v1/cloud-vms/{bot_id}/input.
+message SendCloudVmInputRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Input action: navigate, click, double_click, type, key, scroll, open_browser, or open_terminal.
+  string action = 2 [json_name = "action"];
+  // Target HTTP or HTTPS URL for navigate actions.
+  optional string url = 3 [json_name = "url"];
+  // Pointer X coordinate for click, double_click, or scroll actions.
+  optional int32 x = 4 [json_name = "x"];
+  // Pointer Y coordinate for click, double_click, or scroll actions.
+  optional int32 y = 5 [json_name = "y"];
+  // Mouse button index (1 to 3) for click actions.
+  optional uint32 button = 6 [json_name = "button"];
+  // Text string to type for type actions.
+  optional string text = 7 [json_name = "text"];
+  // Allowlisted symbolic key name for key actions.
+  optional string key = 8 [json_name = "key"];
+  // Vertical scroll delta (-100 to 100, non-zero) for scroll actions.
+  optional int32 delta_y = 9 [json_name = "delta_y"];
+  // Optional model vertical kind used for policy validation.
+  optional string model_kind = 10 [json_name = "model_kind"];
+  // Optional model identifier used for policy validation.
+  optional string model_id = 11 [json_name = "model_id"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/input.
+message SendCloudVmInputResponse {
+  // Base64-encoded PNG desktop screenshot captured after applying input.
+  string image_b64 = 1 [json_name = "image_b64"];
+  // Viewport width in pixels.
+  uint32 width = 2 [json_name = "width"];
+  // Viewport height in pixels.
+  uint32 height = 3 [json_name = "height"];
+  // Active browser URL when a browser window is open.
+  string url = 4 [json_name = "url"];
+  // Active window or page title.
+  string title = 5 [json_name = "title"];
+  // True when an interactive browser session is running.
+  bool has_browser = 6 [json_name = "has_browser"];
+  // True when an interactive terminal session is running.
+  bool has_terminal = 7 [json_name = "has_terminal"];
+  // Current workspace directory inside the microVM.
+  string cwd = 8 [json_name = "cwd"];
+  // Updated public view of the Cloud microVM.
+  CloudVm vm = 9 [json_name = "vm"];
+}
+
+// Path parameters and body for POST /v1/cloud-vms/{bot_id}/terminal.
+message RunCloudVmTerminalRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Shell command string to execute inside the interactive workspace terminal.
+  string command = 2 [json_name = "command"];
+  // Optional execution timeout in seconds (1 to 30).
+  optional uint32 timeout_secs = 3 [json_name = "timeout_secs"];
+  // Optional model vertical kind used for policy validation.
+  optional string model_kind = 4 [json_name = "model_kind"];
+  // Optional model identifier used for policy validation.
+  optional string model_id = 5 [json_name = "model_id"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/terminal.
+message RunCloudVmTerminalResponse {
+  // Sanitized terminal standard output.
+  string stdout = 1 [json_name = "stdout"];
+  // Sanitized terminal standard error.
+  string stderr = 2 [json_name = "stderr"];
+  // Command exit code.
+  int32 exit_code = 3 [json_name = "exit_code"];
+  // Current working directory after command completion.
+  string cwd = 4 [json_name = "cwd"];
+  // Execution duration in milliseconds.
+  uint64 duration_ms = 5 [json_name = "duration_ms"];
+  // Updated public view of the Cloud microVM.
+  CloudVm vm = 6 [json_name = "vm"];
+}
+
+// Path and query parameters for GET /v1/cloud-vms/{bot_id}/files.
+message ListCloudVmFilesRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Optional relative workspace subdirectory path without traversal segments.
+  optional string path = 2 [json_name = "path"];
+}
+
+// Response body for GET /v1/cloud-vms/{bot_id}/files.
+message ListCloudVmFilesResponse {
+  // Listed workspace directory path.
+  string path = 1 [json_name = "path"];
+  // Files and subdirectories inside the requested workspace path.
+  repeated WorkspaceFileEntry entries = 2 [json_name = "entries"];
+  // Updated public view of the Cloud microVM.
+  CloudVm vm = 3 [json_name = "vm"];
+}
+
+// Path parameters for DELETE /v1/cloud-vms/{bot_id}/files.
+message ClearCloudVmFilesRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+}
+
+// Response body for DELETE /v1/cloud-vms/{bot_id}/files.
+message ClearCloudVmFilesResponse {
+  // True when the workspace directory wipe succeeded.
+  bool ok = 1 [json_name = "ok"];
+  // Bot identifier whose Cloud microVM workspace was cleared.
+  string bot_id = 2 [json_name = "bot_id"];
+  // True confirming workspace files were removed.
+  bool cleared = 3 [json_name = "cleared"];
+}
+
+// Path parameters and body for PUT /v1/cloud-vms/{bot_id}/vault.
+message SyncCloudVmVaultRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Map of uppercase POSIX environment variable names to secret values synced into the microVM.
+  map<string, string> secrets = 2 [json_name = "secrets"];
+}
+
+// Response body for PUT /v1/cloud-vms/{bot_id}/vault.
+message SyncCloudVmVaultResponse {
+  // True when vault secrets were synced into the Cloud microVM.
+  bool ok = 1 [json_name = "ok"];
+  // Bot identifier whose Cloud microVM vault was updated.
+  string bot_id = 2 [json_name = "bot_id"];
+  // Number of secret entries written into the microVM environment.
+  uint32 count = 3 [json_name = "count"];
+}
+
+// Path parameters and optional body for POST /v1/cloud-vms/{bot_id}/rebuild.
+message RebuildCloudVmRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Optional updated human-readable bot name.
+  optional string bot_name = 2 [json_name = "bot_name"];
+  // Optional model vertical kind used for policy validation.
+  optional string model_kind = 3 [json_name = "model_kind"];
+  // Optional model identifier used for policy validation.
+  optional string model_id = 4 [json_name = "model_id"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/rebuild.
+message RebuildCloudVmResponse {
+  // Opaque Eigna microVM identifier.
+  string vm_id = 1 [json_name = "vm_id"];
+  // Bot identifier bound to this microVM.
+  string bot_id = 2 [json_name = "bot_id"];
+  // Public geography code such as ch or eu.
+  string region = 3 [json_name = "region"];
+  // Runtime isolation class (isolated_microvm).
+  string runtime = 4 [json_name = "runtime"];
+  // Current power lifecycle state of the rebuilt microVM.
+  CloudVmPowerState power_state = 5 [json_name = "power_state"];
+  // Idle timeout in seconds before automatic pause.
+  int32 idle_auto_pause_secs = 6 [json_name = "idle_auto_pause_secs"];
+  // RFC-3339 timestamp of the last recorded microVM activity.
+  string last_activity_at = 7 [json_name = "last_activity_at"];
+  // RFC-3339 creation timestamp.
+  string created_at = 8 [json_name = "created_at"];
+  // RFC-3339 last update timestamp.
+  string updated_at = 9 [json_name = "updated_at"];
+}
+
+// Path parameters for DELETE /v1/cloud-vms/{bot_id}.
+message DeleteCloudVmRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+}
+
+// Response body for DELETE /v1/cloud-vms/{bot_id}.
+message DeleteCloudVmResponse {
+  // True when the Cloud microVM was permanently destroyed.
+  bool deleted = 1 [json_name = "deleted"];
+  // Bot identifier whose microVM was deleted.
+  string bot_id = 2 [json_name = "bot_id"];
+  // Opaque identifier of the deleted microVM.
+  string vm_id = 3 [json_name = "vm_id"];
+}
+
+// Per-bot isolated Cloud microVM lifecycle, desktop screen, terminal, files, and vault service.
+service CloudVmsService {
+  // List all isolated Cloud microVMs owned by the authenticated organization.
+  rpc ListCloudVms(ListCloudVmsRequest) returns (ListCloudVmsResponse) {
+    option (http) = {
+      method: "GET"
+      path: "/v1/cloud-vms"
+      operation_id: "listCloudVms"
+      summary: "List Cloud microVMs"
+      description: "Lists isolated per-bot Cloud microVMs belonging strictly to the authenticated organization."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // Provision an isolated Cloud microVM for a specific bot.
+  rpc CreateCloudVm(CreateCloudVmRequest) returns (CreateCloudVmResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms"
+      operation_id: "createCloudVm"
+      summary: "Create Cloud microVM"
+      description: "Provisions one dedicated isolated Cloud microVM for a bot (idempotent if already provisioned) subject to plan quotas."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
+      success_status: 201
+    };
+  }
+
+  // Wake a sleeping Cloud microVM.
+  rpc WakeCloudVm(WakeCloudVmRequest) returns (WakeCloudVmResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/wake"
+      operation_id: "wakeCloudVm"
+      summary: "Wake Cloud microVM"
+      description: "Wakes a sleeping per-bot Cloud microVM so it is ready for interactive desktop and command execution."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // Pause an awake Cloud microVM into sleeping state.
+  rpc PauseCloudVm(PauseCloudVmRequest) returns (PauseCloudVmResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/pause"
+      operation_id: "pauseCloudVm"
+      summary: "Pause Cloud microVM"
+      description: "Suspends an awake per-bot Cloud microVM to conserve monthly compute hours while preserving state."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // Execute a bounded argv command inside a Cloud microVM.
+  rpc ExecCloudVm(ExecCloudVmRequest) returns (ExecCloudVmResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/exec"
+      operation_id: "execCloudVm"
+      summary: "Execute command in Cloud microVM"
+      description: "Executes an argv command inside a bot's isolated Cloud microVM with synced vault environment variables."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
+      success_status: 200
+    };
+  }
+
+  // Capture a live desktop screenshot and session state from a Cloud microVM.
+  rpc GetCloudVmScreen(GetCloudVmScreenRequest) returns (GetCloudVmScreenResponse) {
+    option (http) = {
+      method: "GET"
+      path: "/v1/cloud-vms/{bot_id}/screen"
+      operation_id: "getCloudVmScreen"
+      summary: "Capture Cloud microVM screen"
+      description: "Captures a base64 PNG desktop screenshot along with browser, terminal, and workspace status from a Cloud microVM."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // Send interactive pointer, keyboard, scroll, or browser navigation input to a Cloud microVM.
+  rpc SendCloudVmInput(SendCloudVmInputRequest) returns (SendCloudVmInputResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/input"
+      operation_id: "sendCloudVmInput"
+      summary: "Send Cloud microVM input"
+      description: "Dispatches pointer, keyboard, scroll, or navigation input to a Cloud microVM and returns the updated screen capture."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
+      success_status: 200
+    };
+  }
+
+  // Execute an interactive shell command in a Cloud microVM terminal.
+  rpc RunCloudVmTerminal(RunCloudVmTerminalRequest) returns (RunCloudVmTerminalResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/terminal"
+      operation_id: "runCloudVmTerminal"
+      summary: "Run Cloud microVM terminal command"
+      description: "Runs a shell command inside a Cloud microVM workspace terminal with synced vault environment variables."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
+      success_status: 200
+    };
+  }
+
+  // List files and folders inside a Cloud microVM workspace directory.
+  rpc ListCloudVmFiles(ListCloudVmFilesRequest) returns (ListCloudVmFilesResponse) {
+    option (http) = {
+      method: "GET"
+      path: "/v1/cloud-vms/{bot_id}/files"
+      operation_id: "listCloudVmFiles"
+      summary: "List Cloud microVM workspace files"
+      description: "Lists files and directories within the isolated workspace of a bot's Cloud microVM."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // Wipe all files inside a Cloud microVM workspace directory.
+  rpc ClearCloudVmFiles(ClearCloudVmFilesRequest) returns (ClearCloudVmFilesResponse) {
+    option (http) = {
+      method: "DELETE"
+      path: "/v1/cloud-vms/{bot_id}/files"
+      operation_id: "clearCloudVmFiles"
+      summary: "Clear Cloud microVM workspace files"
+      description: "Permanently clears all files from the workspace directory inside a bot's isolated Cloud microVM."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // Synchronize environment secrets into a Cloud microVM vault file.
+  rpc SyncCloudVmVault(SyncCloudVmVaultRequest) returns (SyncCloudVmVaultResponse) {
+    option (http) = {
+      method: "PUT"
+      path: "/v1/cloud-vms/{bot_id}/vault"
+      operation_id: "syncCloudVmVault"
+      summary: "Sync Cloud microVM vault secrets"
+      description: "Replaces the isolated environment secret map mounted inside a bot's Cloud microVM without logging values."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
+      success_status: 200
+    };
+  }
+
+  // Rebuild a Cloud microVM onto a fresh image instance.
+  rpc RebuildCloudVm(RebuildCloudVmRequest) returns (RebuildCloudVmResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/rebuild"
+      operation_id: "rebuildCloudVm"
+      summary: "Rebuild Cloud microVM"
+      description: "Replaces a bot's Cloud microVM with a freshly provisioned isolated microVM instance."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
+      success_status: 200
+    };
+  }
+
+  // Permanently destroy a bot's Cloud microVM.
+  rpc DeleteCloudVm(DeleteCloudVmRequest) returns (DeleteCloudVmResponse) {
+    option (http) = {
+      method: "DELETE"
+      path: "/v1/cloud-vms/{bot_id}"
+      operation_id: "deleteCloudVm"
+      summary: "Delete Cloud microVM"
+      description: "Destroys a bot's isolated Cloud microVM and removes its allocation record."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+}

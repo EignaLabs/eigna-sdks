@@ -105,6 +105,56 @@ class BillingTier(str, Enum):
     PAID_SUBSCRIPTION = 'paid_subscription'
 
 @dataclass
+class BotVoiceSummary:
+    id: str
+    name: str
+    origin: str
+    language: str
+    description: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> BotVoiceSummary:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'origin' in data:
+            kwargs['origin'] = data['origin']
+        if 'language' in data:
+            kwargs['language'] = data['language']
+        if 'description' in data:
+            kwargs['description'] = data['description']
+        return cls(**kwargs)
+
+@dataclass
+class BrandThemePalette:
+    primary: str
+    accent: str
+    bg: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> BrandThemePalette:
+        kwargs: dict[str, Any] = {}
+        if 'primary' in data:
+            kwargs['primary'] = data['primary']
+        if 'accent' in data:
+            kwargs['accent'] = data['accent']
+        if 'bg' in data:
+            kwargs['bg'] = data['bg']
+        return cls(**kwargs)
+
+@dataclass
 class BucketItem:
     item: Any
     job: Any
@@ -422,6 +472,249 @@ class ChatToolCallFunction:
         return cls(**kwargs)
 
 @dataclass
+class ClearCloudVmFilesRequest:
+    bot_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ClearCloudVmFilesRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        return cls(**kwargs)
+
+@dataclass
+class ClearCloudVmFilesResponse:
+    ok: bool
+    bot_id: str
+    cleared: bool
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ClearCloudVmFilesResponse:
+        kwargs: dict[str, Any] = {}
+        if 'ok' in data:
+            kwargs['ok'] = data['ok']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'cleared' in data:
+            kwargs['cleared'] = data['cleared']
+        return cls(**kwargs)
+
+@dataclass
+class CloneBotVoiceRequest:
+    name: str
+    audio_b64: str
+    ref_text: str | None = None
+    language: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloneBotVoiceRequest:
+        kwargs: dict[str, Any] = {}
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'audio_b64' in data:
+            kwargs['audio_b64'] = data['audio_b64']
+        if 'ref_text' in data:
+            kwargs['ref_text'] = data['ref_text']
+        if 'language' in data:
+            kwargs['language'] = data['language']
+        return cls(**kwargs)
+
+@dataclass
+class CloneBotVoiceResponse:
+    id: str
+    name: str
+    origin: str
+    language: str
+    voice_engine: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloneBotVoiceResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'origin' in data:
+            kwargs['origin'] = data['origin']
+        if 'language' in data:
+            kwargs['language'] = data['language']
+        if 'voice_engine' in data:
+            kwargs['voice_engine'] = data['voice_engine']
+        return cls(**kwargs)
+
+@dataclass
+class CloudBillingAddon:
+    addon: str
+    display_name: str
+    price_eur_cents: int
+    excl_vat: bool
+    billing_interval: str
+    checkout_available: bool
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloudBillingAddon:
+        kwargs: dict[str, Any] = {}
+        if 'addon' in data:
+            kwargs['addon'] = data['addon']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'price_eur_cents' in data:
+            kwargs['price_eur_cents'] = data['price_eur_cents']
+        if 'excl_vat' in data:
+            kwargs['excl_vat'] = data['excl_vat']
+        if 'billing_interval' in data:
+            kwargs['billing_interval'] = data['billing_interval']
+        if 'checkout_available' in data:
+            kwargs['checkout_available'] = data['checkout_available']
+        return cls(**kwargs)
+
+@dataclass
+class CloudBillingPlan:
+    plan: str
+    display_name: str
+    excl_vat: bool
+    custom_pricing: bool
+    checkout_available: bool
+    limits: Any
+    price_eur_cents: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloudBillingPlan:
+        kwargs: dict[str, Any] = {}
+        if 'plan' in data:
+            kwargs['plan'] = data['plan']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'excl_vat' in data:
+            kwargs['excl_vat'] = data['excl_vat']
+        if 'custom_pricing' in data:
+            kwargs['custom_pricing'] = data['custom_pricing']
+        if 'checkout_available' in data:
+            kwargs['checkout_available'] = data['checkout_available']
+        if 'limits' in data:
+            kwargs['limits'] = data['limits']
+        if 'price_eur_cents' in data:
+            kwargs['price_eur_cents'] = data['price_eur_cents']
+        return cls(**kwargs)
+
+@dataclass
+class CloudPlanLimits:
+    max_cloud_vms: int
+    monthly_vm_hours_cap: int
+    sustained_concurrency: int
+    burst_concurrency: int
+    rpm_cap: int
+    monthly_training_gpu_hours_cap: int
+    excl_vat: bool
+    allow_included_dedicated_48gb: bool
+    price_eur_cents: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloudPlanLimits:
+        kwargs: dict[str, Any] = {}
+        if 'max_cloud_vms' in data:
+            kwargs['max_cloud_vms'] = data['max_cloud_vms']
+        if 'monthly_vm_hours_cap' in data:
+            kwargs['monthly_vm_hours_cap'] = data['monthly_vm_hours_cap']
+        if 'sustained_concurrency' in data:
+            kwargs['sustained_concurrency'] = data['sustained_concurrency']
+        if 'burst_concurrency' in data:
+            kwargs['burst_concurrency'] = data['burst_concurrency']
+        if 'rpm_cap' in data:
+            kwargs['rpm_cap'] = data['rpm_cap']
+        if 'monthly_training_gpu_hours_cap' in data:
+            kwargs['monthly_training_gpu_hours_cap'] = data['monthly_training_gpu_hours_cap']
+        if 'excl_vat' in data:
+            kwargs['excl_vat'] = data['excl_vat']
+        if 'allow_included_dedicated_48gb' in data:
+            kwargs['allow_included_dedicated_48gb'] = data['allow_included_dedicated_48gb']
+        if 'price_eur_cents' in data:
+            kwargs['price_eur_cents'] = data['price_eur_cents']
+        return cls(**kwargs)
+
+@dataclass
+class CloudVm:
+    vm_id: str
+    bot_id: str
+    region: str
+    runtime: str
+    power_state: Any
+    idle_auto_pause_secs: int
+    last_activity_at: str
+    created_at: str
+    updated_at: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloudVm:
+        kwargs: dict[str, Any] = {}
+        if 'vm_id' in data:
+            kwargs['vm_id'] = data['vm_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'region' in data:
+            kwargs['region'] = data['region']
+        if 'runtime' in data:
+            kwargs['runtime'] = data['runtime']
+        if 'power_state' in data:
+            kwargs['power_state'] = data['power_state']
+        if 'idle_auto_pause_secs' in data:
+            kwargs['idle_auto_pause_secs'] = data['idle_auto_pause_secs']
+        if 'last_activity_at' in data:
+            kwargs['last_activity_at'] = data['last_activity_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+class CloudVmPowerState(str, Enum):
+    PROVISIONING = 'provisioning'
+    AWAKE = 'awake'
+    SLEEPING = 'sleeping'
+    STOPPED = 'stopped'
+    ERROR = 'error'
+
+@dataclass
 class CollectedUnit:
     unit: Any
     source_id: str
@@ -681,6 +974,133 @@ class CreateChatCompletionResponse:
         return cls(**kwargs)
 
 @dataclass
+class CreateCloudCheckoutRequest:
+    plan: str
+    email: str | None = None
+    company_name: str | None = None
+    success_url: str | None = None
+    cancel_url: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateCloudCheckoutRequest:
+        kwargs: dict[str, Any] = {}
+        if 'plan' in data:
+            kwargs['plan'] = data['plan']
+        if 'email' in data:
+            kwargs['email'] = data['email']
+        if 'company_name' in data:
+            kwargs['company_name'] = data['company_name']
+        if 'success_url' in data:
+            kwargs['success_url'] = data['success_url']
+        if 'cancel_url' in data:
+            kwargs['cancel_url'] = data['cancel_url']
+        return cls(**kwargs)
+
+@dataclass
+class CreateCloudCheckoutResponse:
+    checkout_url: str
+    session_id: str
+    plan: str
+    amount_eur_cents: int
+    currency: str
+    excl_vat: bool
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateCloudCheckoutResponse:
+        kwargs: dict[str, Any] = {}
+        if 'checkout_url' in data:
+            kwargs['checkout_url'] = data['checkout_url']
+        if 'session_id' in data:
+            kwargs['session_id'] = data['session_id']
+        if 'plan' in data:
+            kwargs['plan'] = data['plan']
+        if 'amount_eur_cents' in data:
+            kwargs['amount_eur_cents'] = data['amount_eur_cents']
+        if 'currency' in data:
+            kwargs['currency'] = data['currency']
+        if 'excl_vat' in data:
+            kwargs['excl_vat'] = data['excl_vat']
+        return cls(**kwargs)
+
+@dataclass
+class CreateCloudVmRequest:
+    bot_id: str
+    bot_name: str | None = None
+    idle_auto_pause_secs: int | None = None
+    model_kind: str | None = None
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateCloudVmRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'idle_auto_pause_secs' in data:
+            kwargs['idle_auto_pause_secs'] = data['idle_auto_pause_secs']
+        if 'model_kind' in data:
+            kwargs['model_kind'] = data['model_kind']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class CreateCloudVmResponse:
+    vm_id: str
+    bot_id: str
+    region: str
+    runtime: str
+    power_state: Any
+    idle_auto_pause_secs: int
+    last_activity_at: str
+    created_at: str
+    updated_at: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CreateCloudVmResponse:
+        kwargs: dict[str, Any] = {}
+        if 'vm_id' in data:
+            kwargs['vm_id'] = data['vm_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'region' in data:
+            kwargs['region'] = data['region']
+        if 'runtime' in data:
+            kwargs['runtime'] = data['runtime']
+        if 'power_state' in data:
+            kwargs['power_state'] = data['power_state']
+        if 'idle_auto_pause_secs' in data:
+            kwargs['idle_auto_pause_secs'] = data['idle_auto_pause_secs']
+        if 'last_activity_at' in data:
+            kwargs['last_activity_at'] = data['last_activity_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
 class CreateEmbeddingRequest:
     model: str
     input: list[str] | None = None
@@ -729,8 +1149,8 @@ class CreateEmbeddingResponse:
 
 @dataclass
 class CreateImageGenerationRequest:
-    model: str
     prompt: str
+    model: str | None = None
     size: str | None = None
     n: int | None = None
     response_format: str | None = None
@@ -743,10 +1163,10 @@ class CreateImageGenerationRequest:
     @classmethod
     def from_dict(cls, data: dict[str, Any]) -> CreateImageGenerationRequest:
         kwargs: dict[str, Any] = {}
-        if 'model' in data:
-            kwargs['model'] = data['model']
         if 'prompt' in data:
             kwargs['prompt'] = data['prompt']
+        if 'model' in data:
+            kwargs['model'] = data['model']
         if 'size' in data:
             kwargs['size'] = data['size']
         if 'n' in data:
@@ -894,11 +1314,16 @@ class CreateTranscriptionResponse:
 
 @dataclass
 class CreateVideoGenerationRequest:
-    model: str
-    prompt: str
+    model: str | None = None
+    prompt: str | None = None
     size: str | None = None
     seconds: int | None = None
     response_format: str | None = None
+    reference_image_b64: str | None = None
+    reference_video_b64: str | None = None
+    mode: str | None = None
+    consent_confirmed: bool | None = None
+    keep_audio: bool | None = None
 
     _WIRE_MAP = {}
 
@@ -918,6 +1343,16 @@ class CreateVideoGenerationRequest:
             kwargs['seconds'] = data['seconds']
         if 'response_format' in data:
             kwargs['response_format'] = data['response_format']
+        if 'reference_image_b64' in data:
+            kwargs['reference_image_b64'] = data['reference_image_b64']
+        if 'reference_video_b64' in data:
+            kwargs['reference_video_b64'] = data['reference_video_b64']
+        if 'mode' in data:
+            kwargs['mode'] = data['mode']
+        if 'consent_confirmed' in data:
+            kwargs['consent_confirmed'] = data['consent_confirmed']
+        if 'keep_audio' in data:
+            kwargs['keep_audio'] = data['keep_audio']
         return cls(**kwargs)
 
 @dataclass
@@ -927,7 +1362,9 @@ class CreateVideoGenerationResponse:
     status: str
     seconds: int
     size: str
-    b64_json: str
+    b64_json: str | None = None
+    progress: int | None = None
+    model: str | None = None
 
     _WIRE_MAP = {}
 
@@ -949,6 +1386,48 @@ class CreateVideoGenerationResponse:
             kwargs['size'] = data['size']
         if 'b64_json' in data:
             kwargs['b64_json'] = data['b64_json']
+        if 'progress' in data:
+            kwargs['progress'] = data['progress']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteCloudVmRequest:
+    bot_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteCloudVmRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteCloudVmResponse:
+    deleted: bool
+    bot_id: str
+    vm_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteCloudVmResponse:
+        kwargs: dict[str, Any] = {}
+        if 'deleted' in data:
+            kwargs['deleted'] = data['deleted']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'vm_id' in data:
+            kwargs['vm_id'] = data['vm_id']
         return cls(**kwargs)
 
 @dataclass
@@ -1182,6 +1661,25 @@ class DeviceTransport(str, Enum):
     LAN_DIRECT = 'lan_direct'
     IROH_P2P = 'iroh_p2p'
     PQ_RELAY = 'pq_relay'
+
+@dataclass
+class DuplexVoiceMessage:
+    role: str
+    content: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DuplexVoiceMessage:
+        kwargs: dict[str, Any] = {}
+        if 'role' in data:
+            kwargs['role'] = data['role']
+        if 'content' in data:
+            kwargs['content'] = data['content']
+        return cls(**kwargs)
 
 @dataclass
 class EmbeddingItem:
@@ -1454,6 +1952,72 @@ class EvaluateAutoLearningResponse:
         return cls(**kwargs)
 
 @dataclass
+class ExecCloudVmRequest:
+    bot_id: str
+    command: list[str] | None = None
+    timeout_secs: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExecCloudVmRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'command' in data:
+            kwargs['command'] = data['command']
+        if 'timeout_secs' in data:
+            kwargs['timeout_secs'] = data['timeout_secs']
+        return cls(**kwargs)
+
+@dataclass
+class ExecCloudVmRequestBody:
+    command: list[str] | None = None
+    timeout_secs: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExecCloudVmRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'command' in data:
+            kwargs['command'] = data['command']
+        if 'timeout_secs' in data:
+            kwargs['timeout_secs'] = data['timeout_secs']
+        return cls(**kwargs)
+
+@dataclass
+class ExecCloudVmResponse:
+    exit_code: int
+    stdout: str
+    stderr: str
+    duration_ms: int
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExecCloudVmResponse:
+        kwargs: dict[str, Any] = {}
+        if 'exit_code' in data:
+            kwargs['exit_code'] = data['exit_code']
+        if 'stdout' in data:
+            kwargs['stdout'] = data['stdout']
+        if 'stderr' in data:
+            kwargs['stderr'] = data['stderr']
+        if 'duration_ms' in data:
+            kwargs['duration_ms'] = data['duration_ms']
+        return cls(**kwargs)
+
+@dataclass
 class ExpertSummary:
     id: str
     name: str
@@ -1484,6 +2048,44 @@ class ExpertSummary:
 class FeedbackRating(str, Enum):
     LIKE = 'like'
     DISLIKE = 'dislike'
+
+@dataclass
+class GenerateBotAvatarRequest:
+    prompt: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GenerateBotAvatarRequest:
+        kwargs: dict[str, Any] = {}
+        if 'prompt' in data:
+            kwargs['prompt'] = data['prompt']
+        return cls(**kwargs)
+
+@dataclass
+class GenerateBotAvatarResponse:
+    image_b64: str
+    mime_type: str
+    model: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GenerateBotAvatarResponse:
+        kwargs: dict[str, Any] = {}
+        if 'image_b64' in data:
+            kwargs['image_b64'] = data['image_b64']
+        if 'mime_type' in data:
+            kwargs['mime_type'] = data['mime_type']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        return cls(**kwargs)
 
 @dataclass
 class GeneratedImage:
@@ -1558,6 +2160,34 @@ class GetAutoLearningStatusResponse:
         return cls(**kwargs)
 
 @dataclass
+class GetBrandThemeRequest:
+    def to_dict(self) -> dict[str, Any]:
+        return {}
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetBrandThemeRequest:
+        return cls()
+
+@dataclass
+class GetBrandThemeResponse:
+    org_id: str
+    theme: Any | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetBrandThemeResponse:
+        kwargs: dict[str, Any] = {}
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'theme' in data:
+            kwargs['theme'] = data['theme']
+        return cls(**kwargs)
+
+@dataclass
 class GetCapabilitiesRequest:
     def to_dict(self) -> dict[str, Any]:
         return {}
@@ -1589,6 +2219,158 @@ class GetCapabilitiesResponse:
             kwargs['experts'] = data['experts']
         if 'models' in data:
             kwargs['models'] = data['models']
+        return cls(**kwargs)
+
+@dataclass
+class GetCloudBillingCatalogRequest:
+    def to_dict(self) -> dict[str, Any]:
+        return {}
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudBillingCatalogRequest:
+        return cls()
+
+@dataclass
+class GetCloudBillingCatalogResponse:
+    object: str
+    currency: str
+    excl_vat: bool
+    billing_interval: str
+    plans: list[CloudBillingPlan] | None = None
+    addons: list[CloudBillingAddon] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudBillingCatalogResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'currency' in data:
+            kwargs['currency'] = data['currency']
+        if 'excl_vat' in data:
+            kwargs['excl_vat'] = data['excl_vat']
+        if 'billing_interval' in data:
+            kwargs['billing_interval'] = data['billing_interval']
+        if 'plans' in data:
+            kwargs['plans'] = data['plans']
+        if 'addons' in data:
+            kwargs['addons'] = data['addons']
+        return cls(**kwargs)
+
+@dataclass
+class GetCloudCheckoutStatusRequest:
+    session_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudCheckoutStatusRequest:
+        kwargs: dict[str, Any] = {}
+        if 'session_id' in data:
+            kwargs['session_id'] = data['session_id']
+        return cls(**kwargs)
+
+@dataclass
+class GetCloudCheckoutStatusResponse:
+    status: str
+    plan: str
+    display_name: str
+    amount_eur_cents: int
+    currency: str
+    waitlist_approved: bool
+    subscription_active: bool
+    email: str | None = None
+    org_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudCheckoutStatusResponse:
+        kwargs: dict[str, Any] = {}
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'plan' in data:
+            kwargs['plan'] = data['plan']
+        if 'display_name' in data:
+            kwargs['display_name'] = data['display_name']
+        if 'amount_eur_cents' in data:
+            kwargs['amount_eur_cents'] = data['amount_eur_cents']
+        if 'currency' in data:
+            kwargs['currency'] = data['currency']
+        if 'waitlist_approved' in data:
+            kwargs['waitlist_approved'] = data['waitlist_approved']
+        if 'subscription_active' in data:
+            kwargs['subscription_active'] = data['subscription_active']
+        if 'email' in data:
+            kwargs['email'] = data['email']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        return cls(**kwargs)
+
+@dataclass
+class GetCloudVmScreenRequest:
+    bot_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudVmScreenRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        return cls(**kwargs)
+
+@dataclass
+class GetCloudVmScreenResponse:
+    image_b64: str
+    width: int
+    height: int
+    url: str
+    title: str
+    has_browser: bool
+    has_terminal: bool
+    cwd: str
+    vm: Any
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetCloudVmScreenResponse:
+        kwargs: dict[str, Any] = {}
+        if 'image_b64' in data:
+            kwargs['image_b64'] = data['image_b64']
+        if 'width' in data:
+            kwargs['width'] = data['width']
+        if 'height' in data:
+            kwargs['height'] = data['height']
+        if 'url' in data:
+            kwargs['url'] = data['url']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'has_browser' in data:
+            kwargs['has_browser'] = data['has_browser']
+        if 'has_terminal' in data:
+            kwargs['has_terminal'] = data['has_terminal']
+        if 'cwd' in data:
+            kwargs['cwd'] = data['cwd']
+        if 'vm' in data:
+            kwargs['vm'] = data['vm']
         return cls(**kwargs)
 
 @dataclass
@@ -1916,6 +2698,65 @@ class GetVaultRecordResponse:
             kwargs['created_at'] = data['created_at']
         if 'updated_at' in data:
             kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class GetVideoGenerationRequest:
+    id: str
+    model: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetVideoGenerationRequest:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        return cls(**kwargs)
+
+@dataclass
+class GetVideoGenerationResponse:
+    id: str
+    object: str
+    status: str
+    progress: int | None = None
+    seconds: int | None = None
+    size: str | None = None
+    model: str | None = None
+    b64_json: str | None = None
+    error: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> GetVideoGenerationResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'progress' in data:
+            kwargs['progress'] = data['progress']
+        if 'seconds' in data:
+            kwargs['seconds'] = data['seconds']
+        if 'size' in data:
+            kwargs['size'] = data['size']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'b64_json' in data:
+            kwargs['b64_json'] = data['b64_json']
+        if 'error' in data:
+            kwargs['error'] = data['error']
         return cls(**kwargs)
 
 @dataclass
@@ -2421,6 +3262,40 @@ class IngestObservationResponse:
         return cls(**kwargs)
 
 @dataclass
+class ListBotVoicesRequest:
+    def to_dict(self) -> dict[str, Any]:
+        return {}
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBotVoicesRequest:
+        return cls()
+
+@dataclass
+class ListBotVoicesResponse:
+    object: str
+    model: str
+    voice_engine: str
+    voices: list[BotVoiceSummary] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBotVoicesResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'voice_engine' in data:
+            kwargs['voice_engine'] = data['voice_engine']
+        if 'voices' in data:
+            kwargs['voices'] = data['voices']
+        return cls(**kwargs)
+
+@dataclass
 class ListBucketItemsRequest:
     def to_dict(self) -> dict[str, Any]:
         return {}
@@ -2452,6 +3327,75 @@ class ListBucketItemsResponse:
             kwargs['items'] = data['items']
         if 'jobs' in data:
             kwargs['jobs'] = data['jobs']
+        return cls(**kwargs)
+
+@dataclass
+class ListCloudVmFilesRequest:
+    bot_id: str
+    path: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListCloudVmFilesRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'path' in data:
+            kwargs['path'] = data['path']
+        return cls(**kwargs)
+
+@dataclass
+class ListCloudVmFilesResponse:
+    path: str
+    vm: Any
+    entries: list[WorkspaceFileEntry] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListCloudVmFilesResponse:
+        kwargs: dict[str, Any] = {}
+        if 'path' in data:
+            kwargs['path'] = data['path']
+        if 'vm' in data:
+            kwargs['vm'] = data['vm']
+        if 'entries' in data:
+            kwargs['entries'] = data['entries']
+        return cls(**kwargs)
+
+@dataclass
+class ListCloudVmsRequest:
+    def to_dict(self) -> dict[str, Any]:
+        return {}
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListCloudVmsRequest:
+        return cls()
+
+@dataclass
+class ListCloudVmsResponse:
+    object: str
+    data: list[CloudVm] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListCloudVmsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'data' in data:
+            kwargs['data'] = data['data']
         return cls(**kwargs)
 
 @dataclass
@@ -2694,6 +3638,20 @@ class ModelCapabilities:
     embedding: bool
     rerank: bool
     audio_transcription: bool
+    text_input: bool
+    text_output: bool
+    image_input: bool
+    video_input: bool
+    video_via_tools: bool
+    audio_input: bool
+    audio_duplex: bool
+    image_generation: bool
+    video_generation: bool
+    tool_calling: bool
+    video_in: bool
+    video_edit: bool
+    motion_transfer: bool
+    character_swap: bool
 
     _WIRE_MAP = {}
 
@@ -2715,6 +3673,34 @@ class ModelCapabilities:
             kwargs['rerank'] = data['rerank']
         if 'audio_transcription' in data:
             kwargs['audio_transcription'] = data['audio_transcription']
+        if 'text_input' in data:
+            kwargs['text_input'] = data['text_input']
+        if 'text_output' in data:
+            kwargs['text_output'] = data['text_output']
+        if 'image_input' in data:
+            kwargs['image_input'] = data['image_input']
+        if 'video_input' in data:
+            kwargs['video_input'] = data['video_input']
+        if 'video_via_tools' in data:
+            kwargs['video_via_tools'] = data['video_via_tools']
+        if 'audio_input' in data:
+            kwargs['audio_input'] = data['audio_input']
+        if 'audio_duplex' in data:
+            kwargs['audio_duplex'] = data['audio_duplex']
+        if 'image_generation' in data:
+            kwargs['image_generation'] = data['image_generation']
+        if 'video_generation' in data:
+            kwargs['video_generation'] = data['video_generation']
+        if 'tool_calling' in data:
+            kwargs['tool_calling'] = data['tool_calling']
+        if 'video_in' in data:
+            kwargs['video_in'] = data['video_in']
+        if 'video_edit' in data:
+            kwargs['video_edit'] = data['video_edit']
+        if 'motion_transfer' in data:
+            kwargs['motion_transfer'] = data['motion_transfer']
+        if 'character_swap' in data:
+            kwargs['character_swap'] = data['character_swap']
         return cls(**kwargs)
 
 @dataclass
@@ -2731,6 +3717,7 @@ class ModelSummary:
     kind: str | None = None
     version: str | None = None
     can_share: bool | None = None
+    capabilities: Any | None = None
 
     _WIRE_MAP = {}
 
@@ -2764,6 +3751,64 @@ class ModelSummary:
             kwargs['version'] = data['version']
         if 'can_share' in data:
             kwargs['can_share'] = data['can_share']
+        if 'capabilities' in data:
+            kwargs['capabilities'] = data['capabilities']
+        return cls(**kwargs)
+
+@dataclass
+class PauseCloudVmRequest:
+    bot_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PauseCloudVmRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        return cls(**kwargs)
+
+@dataclass
+class PauseCloudVmResponse:
+    vm_id: str
+    bot_id: str
+    region: str
+    runtime: str
+    power_state: Any
+    idle_auto_pause_secs: int
+    last_activity_at: str
+    created_at: str
+    updated_at: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PauseCloudVmResponse:
+        kwargs: dict[str, Any] = {}
+        if 'vm_id' in data:
+            kwargs['vm_id'] = data['vm_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'region' in data:
+            kwargs['region'] = data['region']
+        if 'runtime' in data:
+            kwargs['runtime'] = data['runtime']
+        if 'power_state' in data:
+            kwargs['power_state'] = data['power_state']
+        if 'idle_auto_pause_secs' in data:
+            kwargs['idle_auto_pause_secs'] = data['idle_auto_pause_secs']
+        if 'last_activity_at' in data:
+            kwargs['last_activity_at'] = data['last_activity_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
         return cls(**kwargs)
 
 @dataclass
@@ -2906,6 +3951,44 @@ class PollDeviceRelayResponse:
             kwargs['device_id'] = data['device_id']
         if 'data' in data:
             kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class PutBrandThemeRequest:
+    theme: Any | None = None
+    expected: Any | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PutBrandThemeRequest:
+        kwargs: dict[str, Any] = {}
+        if 'theme' in data:
+            kwargs['theme'] = data['theme']
+        if 'expected' in data:
+            kwargs['expected'] = data['expected']
+        return cls(**kwargs)
+
+@dataclass
+class PutBrandThemeResponse:
+    org_id: str
+    theme: Any | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PutBrandThemeResponse:
+        kwargs: dict[str, Any] = {}
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'theme' in data:
+            kwargs['theme'] = data['theme']
         return cls(**kwargs)
 
 @dataclass
@@ -3100,6 +4183,93 @@ class QuerySnapshot:
             kwargs['created_at'] = data['created_at']
         if 'units' in data:
             kwargs['units'] = data['units']
+        return cls(**kwargs)
+
+@dataclass
+class RebuildCloudVmRequest:
+    bot_id: str
+    bot_name: str | None = None
+    model_kind: str | None = None
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RebuildCloudVmRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'model_kind' in data:
+            kwargs['model_kind'] = data['model_kind']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class RebuildCloudVmRequestBody:
+    bot_name: str | None = None
+    model_kind: str | None = None
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RebuildCloudVmRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'model_kind' in data:
+            kwargs['model_kind'] = data['model_kind']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class RebuildCloudVmResponse:
+    vm_id: str
+    bot_id: str
+    region: str
+    runtime: str
+    power_state: Any
+    idle_auto_pause_secs: int
+    last_activity_at: str
+    created_at: str
+    updated_at: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RebuildCloudVmResponse:
+        kwargs: dict[str, Any] = {}
+        if 'vm_id' in data:
+            kwargs['vm_id'] = data['vm_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'region' in data:
+            kwargs['region'] = data['region']
+        if 'runtime' in data:
+            kwargs['runtime'] = data['runtime']
+        if 'power_state' in data:
+            kwargs['power_state'] = data['power_state']
+        if 'idle_auto_pause_secs' in data:
+            kwargs['idle_auto_pause_secs'] = data['idle_auto_pause_secs']
+        if 'last_activity_at' in data:
+            kwargs['last_activity_at'] = data['last_activity_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
         return cls(**kwargs)
 
 @dataclass
@@ -3304,6 +4474,149 @@ class ResponseUsage:
         return cls(**kwargs)
 
 @dataclass
+class RunBotDuplexVoiceRequest:
+    bot_name: str | None = None
+    instructions: str | None = None
+    voice_id: str | None = None
+    language: str | None = None
+    messages: list[DuplexVoiceMessage] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RunBotDuplexVoiceRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'instructions' in data:
+            kwargs['instructions'] = data['instructions']
+        if 'voice_id' in data:
+            kwargs['voice_id'] = data['voice_id']
+        if 'language' in data:
+            kwargs['language'] = data['language']
+        if 'messages' in data:
+            kwargs['messages'] = data['messages']
+        return cls(**kwargs)
+
+@dataclass
+class RunBotDuplexVoiceResponse:
+    text: str
+    audio_b64: str
+    mime_type: str
+    voice_id: str
+    model: str
+    voice_engine: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RunBotDuplexVoiceResponse:
+        kwargs: dict[str, Any] = {}
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        if 'audio_b64' in data:
+            kwargs['audio_b64'] = data['audio_b64']
+        if 'mime_type' in data:
+            kwargs['mime_type'] = data['mime_type']
+        if 'voice_id' in data:
+            kwargs['voice_id'] = data['voice_id']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'voice_engine' in data:
+            kwargs['voice_engine'] = data['voice_engine']
+        return cls(**kwargs)
+
+@dataclass
+class RunCloudVmTerminalRequest:
+    bot_id: str
+    command: str
+    timeout_secs: int | None = None
+    model_kind: str | None = None
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RunCloudVmTerminalRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'command' in data:
+            kwargs['command'] = data['command']
+        if 'timeout_secs' in data:
+            kwargs['timeout_secs'] = data['timeout_secs']
+        if 'model_kind' in data:
+            kwargs['model_kind'] = data['model_kind']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class RunCloudVmTerminalRequestBody:
+    command: str
+    timeout_secs: int | None = None
+    model_kind: str | None = None
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RunCloudVmTerminalRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'command' in data:
+            kwargs['command'] = data['command']
+        if 'timeout_secs' in data:
+            kwargs['timeout_secs'] = data['timeout_secs']
+        if 'model_kind' in data:
+            kwargs['model_kind'] = data['model_kind']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class RunCloudVmTerminalResponse:
+    stdout: str
+    stderr: str
+    exit_code: int
+    cwd: str
+    duration_ms: int
+    vm: Any
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RunCloudVmTerminalResponse:
+        kwargs: dict[str, Any] = {}
+        if 'stdout' in data:
+            kwargs['stdout'] = data['stdout']
+        if 'stderr' in data:
+            kwargs['stderr'] = data['stderr']
+        if 'exit_code' in data:
+            kwargs['exit_code'] = data['exit_code']
+        if 'cwd' in data:
+            kwargs['cwd'] = data['cwd']
+        if 'duration_ms' in data:
+            kwargs['duration_ms'] = data['duration_ms']
+        if 'vm' in data:
+            kwargs['vm'] = data['vm']
+        return cls(**kwargs)
+
+@dataclass
 class SealedBenchmarkReport:
     sealed_gate_passed: bool
     baseline_score: float
@@ -3326,6 +4639,135 @@ class SealedBenchmarkReport:
             kwargs['candidate_score'] = data['candidate_score']
         if 'secret_refusal_rate' in data:
             kwargs['secret_refusal_rate'] = data['secret_refusal_rate']
+        return cls(**kwargs)
+
+@dataclass
+class SendCloudVmInputRequest:
+    bot_id: str
+    action: str
+    url: str | None = None
+    x: int | None = None
+    y: int | None = None
+    button: int | None = None
+    text: str | None = None
+    key: str | None = None
+    delta_y: int | None = None
+    model_kind: str | None = None
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SendCloudVmInputRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'action' in data:
+            kwargs['action'] = data['action']
+        if 'url' in data:
+            kwargs['url'] = data['url']
+        if 'x' in data:
+            kwargs['x'] = data['x']
+        if 'y' in data:
+            kwargs['y'] = data['y']
+        if 'button' in data:
+            kwargs['button'] = data['button']
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        if 'key' in data:
+            kwargs['key'] = data['key']
+        if 'delta_y' in data:
+            kwargs['delta_y'] = data['delta_y']
+        if 'model_kind' in data:
+            kwargs['model_kind'] = data['model_kind']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class SendCloudVmInputRequestBody:
+    action: str
+    url: str | None = None
+    x: int | None = None
+    y: int | None = None
+    button: int | None = None
+    text: str | None = None
+    key: str | None = None
+    delta_y: int | None = None
+    model_kind: str | None = None
+    model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SendCloudVmInputRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'action' in data:
+            kwargs['action'] = data['action']
+        if 'url' in data:
+            kwargs['url'] = data['url']
+        if 'x' in data:
+            kwargs['x'] = data['x']
+        if 'y' in data:
+            kwargs['y'] = data['y']
+        if 'button' in data:
+            kwargs['button'] = data['button']
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        if 'key' in data:
+            kwargs['key'] = data['key']
+        if 'delta_y' in data:
+            kwargs['delta_y'] = data['delta_y']
+        if 'model_kind' in data:
+            kwargs['model_kind'] = data['model_kind']
+        if 'model_id' in data:
+            kwargs['model_id'] = data['model_id']
+        return cls(**kwargs)
+
+@dataclass
+class SendCloudVmInputResponse:
+    image_b64: str
+    width: int
+    height: int
+    url: str
+    title: str
+    has_browser: bool
+    has_terminal: bool
+    cwd: str
+    vm: Any
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SendCloudVmInputResponse:
+        kwargs: dict[str, Any] = {}
+        if 'image_b64' in data:
+            kwargs['image_b64'] = data['image_b64']
+        if 'width' in data:
+            kwargs['width'] = data['width']
+        if 'height' in data:
+            kwargs['height'] = data['height']
+        if 'url' in data:
+            kwargs['url'] = data['url']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'has_browser' in data:
+            kwargs['has_browser'] = data['has_browser']
+        if 'has_terminal' in data:
+            kwargs['has_terminal'] = data['has_terminal']
+        if 'cwd' in data:
+            kwargs['cwd'] = data['cwd']
+        if 'vm' in data:
+            kwargs['vm'] = data['vm']
         return cls(**kwargs)
 
 class SharingDisposition(str, Enum):
@@ -3473,6 +4915,113 @@ class SubmitFeedbackResponse:
             kwargs['rating'] = data['rating']
         if 'training_consent' in data:
             kwargs['training_consent'] = data['training_consent']
+        return cls(**kwargs)
+
+@dataclass
+class SyncCloudVmVaultRequest:
+    bot_id: str
+    secrets: dict[str, str]
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SyncCloudVmVaultRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'secrets' in data:
+            kwargs['secrets'] = data['secrets']
+        return cls(**kwargs)
+
+@dataclass
+class SyncCloudVmVaultRequestBody:
+    secrets: dict[str, str]
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SyncCloudVmVaultRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'secrets' in data:
+            kwargs['secrets'] = data['secrets']
+        return cls(**kwargs)
+
+@dataclass
+class SyncCloudVmVaultResponse:
+    ok: bool
+    bot_id: str
+    count: int
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SyncCloudVmVaultResponse:
+        kwargs: dict[str, Any] = {}
+        if 'ok' in data:
+            kwargs['ok'] = data['ok']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'count' in data:
+            kwargs['count'] = data['count']
+        return cls(**kwargs)
+
+@dataclass
+class SynthesizeBotSpeechRequest:
+    text: str
+    voice_id: str | None = None
+    language: str | None = None
+    speed: float | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SynthesizeBotSpeechRequest:
+        kwargs: dict[str, Any] = {}
+        if 'text' in data:
+            kwargs['text'] = data['text']
+        if 'voice_id' in data:
+            kwargs['voice_id'] = data['voice_id']
+        if 'language' in data:
+            kwargs['language'] = data['language']
+        if 'speed' in data:
+            kwargs['speed'] = data['speed']
+        return cls(**kwargs)
+
+@dataclass
+class SynthesizeBotSpeechResponse:
+    audio_b64: str
+    mime_type: str
+    voice_id: str
+    voice_engine: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> SynthesizeBotSpeechResponse:
+        kwargs: dict[str, Any] = {}
+        if 'audio_b64' in data:
+            kwargs['audio_b64'] = data['audio_b64']
+        if 'mime_type' in data:
+            kwargs['mime_type'] = data['mime_type']
+        if 'voice_id' in data:
+            kwargs['voice_id'] = data['voice_id']
+        if 'voice_engine' in data:
+            kwargs['voice_engine'] = data['voice_engine']
         return cls(**kwargs)
 
 @dataclass
@@ -3762,10 +5311,90 @@ class VaultRecordSummary:
             kwargs['updated_at'] = data['updated_at']
         return cls(**kwargs)
 
+@dataclass
+class WakeCloudVmRequest:
+    bot_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> WakeCloudVmRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        return cls(**kwargs)
+
+@dataclass
+class WakeCloudVmResponse:
+    vm_id: str
+    bot_id: str
+    region: str
+    runtime: str
+    power_state: Any
+    idle_auto_pause_secs: int
+    last_activity_at: str
+    created_at: str
+    updated_at: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> WakeCloudVmResponse:
+        kwargs: dict[str, Any] = {}
+        if 'vm_id' in data:
+            kwargs['vm_id'] = data['vm_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'region' in data:
+            kwargs['region'] = data['region']
+        if 'runtime' in data:
+            kwargs['runtime'] = data['runtime']
+        if 'power_state' in data:
+            kwargs['power_state'] = data['power_state']
+        if 'idle_auto_pause_secs' in data:
+            kwargs['idle_auto_pause_secs'] = data['idle_auto_pause_secs']
+        if 'last_activity_at' in data:
+            kwargs['last_activity_at'] = data['last_activity_at']
+        if 'created_at' in data:
+            kwargs['created_at'] = data['created_at']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class WorkspaceFileEntry:
+    name: str
+    is_dir: bool
+    size: int
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> WorkspaceFileEntry:
+        kwargs: dict[str, Any] = {}
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'is_dir' in data:
+            kwargs['is_dir'] = data['is_dir']
+        if 'size' in data:
+            kwargs['size'] = data['size']
+        return cls(**kwargs)
+
 OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'AutoLearningCycle',
     'AutoLearningCycleStatus',
     'BillingTier',
+    'BotVoiceSummary',
+    'BrandThemePalette',
     'BucketItem',
     'CallMcpRequest',
     'CallMcpResponse',
@@ -3777,6 +5406,15 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ChatTool',
     'ChatToolCall',
     'ChatToolCallFunction',
+    'ClearCloudVmFilesRequest',
+    'ClearCloudVmFilesResponse',
+    'CloneBotVoiceRequest',
+    'CloneBotVoiceResponse',
+    'CloudBillingAddon',
+    'CloudBillingPlan',
+    'CloudPlanLimits',
+    'CloudVm',
+    'CloudVmPowerState',
     'CollectedUnit',
     'CollectionJobRef',
     'CollectionJobStatus',
@@ -3784,6 +5422,10 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ComputeTenancy',
     'CreateChatCompletionRequest',
     'CreateChatCompletionResponse',
+    'CreateCloudCheckoutRequest',
+    'CreateCloudCheckoutResponse',
+    'CreateCloudVmRequest',
+    'CreateCloudVmResponse',
     'CreateEmbeddingRequest',
     'CreateEmbeddingResponse',
     'CreateImageGenerationRequest',
@@ -3794,6 +5436,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'CreateTranscriptionResponse',
     'CreateVideoGenerationRequest',
     'CreateVideoGenerationResponse',
+    'DeleteCloudVmRequest',
+    'DeleteCloudVmResponse',
     'DeleteDeviceRequest',
     'DeleteDeviceResponse',
     'DeleteDocumentRequest',
@@ -3804,6 +5448,7 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'DeviceRecord',
     'DeviceRelayEnvelope',
     'DeviceTransport',
+    'DuplexVoiceMessage',
     'EmbeddingItem',
     'EmbeddingUsage',
     'Empty',
@@ -3814,13 +5459,26 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ErrorResponse',
     'EvaluateAutoLearningRequest',
     'EvaluateAutoLearningResponse',
+    'ExecCloudVmRequest',
+    'ExecCloudVmRequestBody',
+    'ExecCloudVmResponse',
     'ExpertSummary',
     'FeedbackRating',
+    'GenerateBotAvatarRequest',
+    'GenerateBotAvatarResponse',
     'GeneratedImage',
     'GetAutoLearningStatusRequest',
     'GetAutoLearningStatusResponse',
+    'GetBrandThemeRequest',
+    'GetBrandThemeResponse',
     'GetCapabilitiesRequest',
     'GetCapabilitiesResponse',
+    'GetCloudBillingCatalogRequest',
+    'GetCloudBillingCatalogResponse',
+    'GetCloudCheckoutStatusRequest',
+    'GetCloudCheckoutStatusResponse',
+    'GetCloudVmScreenRequest',
+    'GetCloudVmScreenResponse',
     'GetCostRequest',
     'GetCostResponse',
     'GetDocumentRequest',
@@ -3833,6 +5491,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'GetVaultPublicKeyResponse',
     'GetVaultRecordRequest',
     'GetVaultRecordResponse',
+    'GetVideoGenerationRequest',
+    'GetVideoGenerationResponse',
     'GrantSelector',
     'GroundingCitation',
     'GroundingPassage',
@@ -3851,8 +5511,14 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'IngestBucketItemResponse',
     'IngestObservationRequest',
     'IngestObservationResponse',
+    'ListBotVoicesRequest',
+    'ListBotVoicesResponse',
     'ListBucketItemsRequest',
     'ListBucketItemsResponse',
+    'ListCloudVmFilesRequest',
+    'ListCloudVmFilesResponse',
+    'ListCloudVmsRequest',
+    'ListCloudVmsResponse',
     'ListDevicesRequest',
     'ListDevicesResponse',
     'ListMachinesRequest',
@@ -3868,12 +5534,16 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'McpJsonRpcError',
     'ModelCapabilities',
     'ModelSummary',
+    'PauseCloudVmRequest',
+    'PauseCloudVmResponse',
     'PluginPartCount',
     'PluginSummary',
     'PluginTab',
     'PluginUsageQuota',
     'PollDeviceRelayRequest',
     'PollDeviceRelayResponse',
+    'PutBrandThemeRequest',
+    'PutBrandThemeResponse',
     'PutVaultPublicKeyRequest',
     'PutVaultPublicKeyResponse',
     'PutVaultRecordRequest',
@@ -3882,6 +5552,9 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'QueryRagRequest',
     'QueryRagResponse',
     'QuerySnapshot',
+    'RebuildCloudVmRequest',
+    'RebuildCloudVmRequestBody',
+    'RebuildCloudVmResponse',
     'RegisterMachineRequest',
     'RegisterMachineResponse',
     'RerankRequest',
@@ -3891,13 +5564,26 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ResponseFormat',
     'ResponseOutputItem',
     'ResponseUsage',
+    'RunBotDuplexVoiceRequest',
+    'RunBotDuplexVoiceResponse',
+    'RunCloudVmTerminalRequest',
+    'RunCloudVmTerminalRequestBody',
+    'RunCloudVmTerminalResponse',
     'SealedBenchmarkReport',
+    'SendCloudVmInputRequest',
+    'SendCloudVmInputRequestBody',
+    'SendCloudVmInputResponse',
     'SharingDisposition',
     'SharingLabel',
     'StoredObservation',
     'StreamOptions',
     'SubmitFeedbackRequest',
     'SubmitFeedbackResponse',
+    'SyncCloudVmVaultRequest',
+    'SyncCloudVmVaultRequestBody',
+    'SyncCloudVmVaultResponse',
+    'SynthesizeBotSpeechRequest',
+    'SynthesizeBotSpeechResponse',
     'TokenUsage',
     'UnitVersionRef',
     'UploadDocumentRequest',
@@ -3906,6 +5592,9 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'VaultPublicIdentity',
     'VaultRecord',
     'VaultRecordSummary',
+    'WakeCloudVmRequest',
+    'WakeCloudVmResponse',
+    'WorkspaceFileEntry',
 )
 
 OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
@@ -3914,8 +5603,29 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "createTranscription": ("POST", "/v1/audio/transcriptions"),
     "evaluateAutoLearning": ("POST", "/v1/auto-learning/evaluate"),
     "getAutoLearningStatus": ("GET", "/v1/auto-learning/status"),
+    "getCloudBillingCatalog": ("GET", "/v1/billing/cloud/catalog"),
+    "createCloudCheckout": ("POST", "/v1/billing/cloud/checkout"),
+    "getCloudCheckoutStatus": ("GET", "/v1/billing/cloud/checkout/status"),
+    "generateBotAvatar": ("POST", "/v1/bots/avatar"),
+    "runBotDuplexVoice": ("POST", "/v1/bots/voice/duplex"),
+    "synthesizeBotSpeech": ("POST", "/v1/bots/voice/speech"),
+    "listBotVoices": ("GET", "/v1/bots/voices"),
+    "cloneBotVoice": ("POST", "/v1/bots/voices/clone"),
     "getCapabilities": ("GET", "/v1/capabilities"),
     "createChatCompletion": ("POST", "/v1/chat/completions"),
+    "listCloudVms": ("GET", "/v1/cloud-vms"),
+    "createCloudVm": ("POST", "/v1/cloud-vms"),
+    "deleteCloudVm": ("DELETE", "/v1/cloud-vms/{bot_id}"),
+    "execCloudVm": ("POST", "/v1/cloud-vms/{bot_id}/exec"),
+    "listCloudVmFiles": ("GET", "/v1/cloud-vms/{bot_id}/files"),
+    "clearCloudVmFiles": ("DELETE", "/v1/cloud-vms/{bot_id}/files"),
+    "sendCloudVmInput": ("POST", "/v1/cloud-vms/{bot_id}/input"),
+    "pauseCloudVm": ("POST", "/v1/cloud-vms/{bot_id}/pause"),
+    "rebuildCloudVm": ("POST", "/v1/cloud-vms/{bot_id}/rebuild"),
+    "getCloudVmScreen": ("GET", "/v1/cloud-vms/{bot_id}/screen"),
+    "runCloudVmTerminal": ("POST", "/v1/cloud-vms/{bot_id}/terminal"),
+    "syncCloudVmVault": ("PUT", "/v1/cloud-vms/{bot_id}/vault"),
+    "wakeCloudVm": ("POST", "/v1/cloud-vms/{bot_id}/wake"),
     "listBucketItems": ("GET", "/v1/collector/bucket"),
     "ingestBucketItem": ("POST", "/v1/collector/bucket"),
     "listObservations": ("GET", "/v1/collector/observations"),
@@ -3942,6 +5652,8 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "queryRag": ("POST", "/v1/rag/query"),
     "rerankDocuments": ("POST", "/v1/rerank"),
     "createResponse": ("POST", "/v1/responses"),
+    "getBrandTheme": ("GET", "/v1/settings/theme"),
+    "putBrandTheme": ("PUT", "/v1/settings/theme"),
     "getUsage": ("GET", "/v1/usage"),
     "getVaultPublicKey": ("GET", "/v1/vault/public-key"),
     "putVaultPublicKey": ("PUT", "/v1/vault/public-key"),
@@ -3950,4 +5662,5 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "putVaultRecord": ("PUT", "/v1/vault/records/{record_id}"),
     "deleteVaultRecord": ("DELETE", "/v1/vault/records/{record_id}"),
     "createVideoGeneration": ("POST", "/v1/videos"),
+    "getVideoGeneration": ("GET", "/v1/videos/{id}"),
 }

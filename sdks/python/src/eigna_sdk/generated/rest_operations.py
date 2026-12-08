@@ -27,8 +27,29 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "createTranscription": OpenApiOperationSpec(operation_id="createTranscription", method_name="create_transcription", method="POST", path="/v1/audio/transcriptions", path_params=(), has_body=True),
     "evaluateAutoLearning": OpenApiOperationSpec(operation_id="evaluateAutoLearning", method_name="evaluate_auto_learning", method="POST", path="/v1/auto-learning/evaluate", path_params=(), has_body=True),
     "getAutoLearningStatus": OpenApiOperationSpec(operation_id="getAutoLearningStatus", method_name="get_auto_learning_status", method="GET", path="/v1/auto-learning/status", path_params=(), has_body=False),
+    "getCloudBillingCatalog": OpenApiOperationSpec(operation_id="getCloudBillingCatalog", method_name="get_cloud_billing_catalog", method="GET", path="/v1/billing/cloud/catalog", path_params=(), has_body=False),
+    "createCloudCheckout": OpenApiOperationSpec(operation_id="createCloudCheckout", method_name="create_cloud_checkout", method="POST", path="/v1/billing/cloud/checkout", path_params=(), has_body=True),
+    "getCloudCheckoutStatus": OpenApiOperationSpec(operation_id="getCloudCheckoutStatus", method_name="get_cloud_checkout_status", method="GET", path="/v1/billing/cloud/checkout/status", path_params=(), has_body=False),
+    "generateBotAvatar": OpenApiOperationSpec(operation_id="generateBotAvatar", method_name="generate_bot_avatar", method="POST", path="/v1/bots/avatar", path_params=(), has_body=True),
+    "runBotDuplexVoice": OpenApiOperationSpec(operation_id="runBotDuplexVoice", method_name="run_bot_duplex_voice", method="POST", path="/v1/bots/voice/duplex", path_params=(), has_body=True),
+    "synthesizeBotSpeech": OpenApiOperationSpec(operation_id="synthesizeBotSpeech", method_name="synthesize_bot_speech", method="POST", path="/v1/bots/voice/speech", path_params=(), has_body=True),
+    "listBotVoices": OpenApiOperationSpec(operation_id="listBotVoices", method_name="list_bot_voices", method="GET", path="/v1/bots/voices", path_params=(), has_body=False),
+    "cloneBotVoice": OpenApiOperationSpec(operation_id="cloneBotVoice", method_name="clone_bot_voice", method="POST", path="/v1/bots/voices/clone", path_params=(), has_body=True),
     "getCapabilities": OpenApiOperationSpec(operation_id="getCapabilities", method_name="get_capabilities", method="GET", path="/v1/capabilities", path_params=(), has_body=False),
     "createChatCompletion": OpenApiOperationSpec(operation_id="createChatCompletion", method_name="create_chat_completion", method="POST", path="/v1/chat/completions", path_params=(), has_body=True),
+    "listCloudVms": OpenApiOperationSpec(operation_id="listCloudVms", method_name="list_cloud_vms", method="GET", path="/v1/cloud-vms", path_params=(), has_body=False),
+    "createCloudVm": OpenApiOperationSpec(operation_id="createCloudVm", method_name="create_cloud_vm", method="POST", path="/v1/cloud-vms", path_params=(), has_body=True),
+    "deleteCloudVm": OpenApiOperationSpec(operation_id="deleteCloudVm", method_name="delete_cloud_vm", method="DELETE", path="/v1/cloud-vms/{bot_id}", path_params=('bot_id',), has_body=False),
+    "execCloudVm": OpenApiOperationSpec(operation_id="execCloudVm", method_name="exec_cloud_vm", method="POST", path="/v1/cloud-vms/{bot_id}/exec", path_params=('bot_id',), has_body=True),
+    "listCloudVmFiles": OpenApiOperationSpec(operation_id="listCloudVmFiles", method_name="list_cloud_vm_files", method="GET", path="/v1/cloud-vms/{bot_id}/files", path_params=('bot_id',), has_body=False),
+    "clearCloudVmFiles": OpenApiOperationSpec(operation_id="clearCloudVmFiles", method_name="clear_cloud_vm_files", method="DELETE", path="/v1/cloud-vms/{bot_id}/files", path_params=('bot_id',), has_body=False),
+    "sendCloudVmInput": OpenApiOperationSpec(operation_id="sendCloudVmInput", method_name="send_cloud_vm_input", method="POST", path="/v1/cloud-vms/{bot_id}/input", path_params=('bot_id',), has_body=True),
+    "pauseCloudVm": OpenApiOperationSpec(operation_id="pauseCloudVm", method_name="pause_cloud_vm", method="POST", path="/v1/cloud-vms/{bot_id}/pause", path_params=('bot_id',), has_body=False),
+    "rebuildCloudVm": OpenApiOperationSpec(operation_id="rebuildCloudVm", method_name="rebuild_cloud_vm", method="POST", path="/v1/cloud-vms/{bot_id}/rebuild", path_params=('bot_id',), has_body=True),
+    "getCloudVmScreen": OpenApiOperationSpec(operation_id="getCloudVmScreen", method_name="get_cloud_vm_screen", method="GET", path="/v1/cloud-vms/{bot_id}/screen", path_params=('bot_id',), has_body=False),
+    "runCloudVmTerminal": OpenApiOperationSpec(operation_id="runCloudVmTerminal", method_name="run_cloud_vm_terminal", method="POST", path="/v1/cloud-vms/{bot_id}/terminal", path_params=('bot_id',), has_body=True),
+    "syncCloudVmVault": OpenApiOperationSpec(operation_id="syncCloudVmVault", method_name="sync_cloud_vm_vault", method="PUT", path="/v1/cloud-vms/{bot_id}/vault", path_params=('bot_id',), has_body=True),
+    "wakeCloudVm": OpenApiOperationSpec(operation_id="wakeCloudVm", method_name="wake_cloud_vm", method="POST", path="/v1/cloud-vms/{bot_id}/wake", path_params=('bot_id',), has_body=False),
     "listBucketItems": OpenApiOperationSpec(operation_id="listBucketItems", method_name="list_bucket_items", method="GET", path="/v1/collector/bucket", path_params=(), has_body=False),
     "ingestBucketItem": OpenApiOperationSpec(operation_id="ingestBucketItem", method_name="ingest_bucket_item", method="POST", path="/v1/collector/bucket", path_params=(), has_body=True),
     "listObservations": OpenApiOperationSpec(operation_id="listObservations", method_name="list_observations", method="GET", path="/v1/collector/observations", path_params=(), has_body=False),
@@ -55,6 +76,8 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "queryRag": OpenApiOperationSpec(operation_id="queryRag", method_name="query_rag", method="POST", path="/v1/rag/query", path_params=(), has_body=True),
     "rerankDocuments": OpenApiOperationSpec(operation_id="rerankDocuments", method_name="rerank_documents", method="POST", path="/v1/rerank", path_params=(), has_body=True),
     "createResponse": OpenApiOperationSpec(operation_id="createResponse", method_name="create_response", method="POST", path="/v1/responses", path_params=(), has_body=True),
+    "getBrandTheme": OpenApiOperationSpec(operation_id="getBrandTheme", method_name="get_brand_theme", method="GET", path="/v1/settings/theme", path_params=(), has_body=False),
+    "putBrandTheme": OpenApiOperationSpec(operation_id="putBrandTheme", method_name="put_brand_theme", method="PUT", path="/v1/settings/theme", path_params=(), has_body=True),
     "getUsage": OpenApiOperationSpec(operation_id="getUsage", method_name="get_usage", method="GET", path="/v1/usage", path_params=(), has_body=False),
     "getVaultPublicKey": OpenApiOperationSpec(operation_id="getVaultPublicKey", method_name="get_vault_public_key", method="GET", path="/v1/vault/public-key", path_params=(), has_body=False),
     "putVaultPublicKey": OpenApiOperationSpec(operation_id="putVaultPublicKey", method_name="put_vault_public_key", method="PUT", path="/v1/vault/public-key", path_params=(), has_body=True),
@@ -63,6 +86,7 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "putVaultRecord": OpenApiOperationSpec(operation_id="putVaultRecord", method_name="put_vault_record", method="PUT", path="/v1/vault/records/{record_id}", path_params=('record_id',), has_body=True),
     "deleteVaultRecord": OpenApiOperationSpec(operation_id="deleteVaultRecord", method_name="delete_vault_record", method="DELETE", path="/v1/vault/records/{record_id}", path_params=('record_id',), has_body=False),
     "createVideoGeneration": OpenApiOperationSpec(operation_id="createVideoGeneration", method_name="create_video_generation", method="POST", path="/v1/videos", path_params=(), has_body=True),
+    "getVideoGeneration": OpenApiOperationSpec(operation_id="getVideoGeneration", method_name="get_video_generation", method="GET", path="/v1/videos/{id}", path_params=('id',), has_body=False),
 }
 
 
@@ -200,6 +224,150 @@ class SyncOperationsApi:
             idempotency_key=idempotency_key,
         )
 
+    def get_cloud_billing_catalog(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "getCloudBillingCatalog",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def create_cloud_checkout(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "createCloudCheckout",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def get_cloud_checkout_status(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "getCloudCheckoutStatus",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def generate_bot_avatar(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "generateBotAvatar",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def run_bot_duplex_voice(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "runBotDuplexVoice",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def synthesize_bot_speech(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "synthesizeBotSpeech",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_bot_voices(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listBotVoices",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def clone_bot_voice(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "cloneBotVoice",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
     def get_capabilities(
         self,
         *,
@@ -229,6 +397,240 @@ class SyncOperationsApi:
     ) -> Any:
         return self.call(
             "createChatCompletion",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_cloud_vms(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listCloudVms",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def create_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "createCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def delete_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "deleteCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def exec_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "execCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_cloud_vm_files(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listCloudVmFiles",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def clear_cloud_vm_files(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "clearCloudVmFiles",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def send_cloud_vm_input(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "sendCloudVmInput",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def pause_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "pauseCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def rebuild_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "rebuildCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def get_cloud_vm_screen(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "getCloudVmScreen",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def run_cloud_vm_terminal(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "runCloudVmTerminal",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def sync_cloud_vm_vault(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "syncCloudVmVault",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def wake_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "wakeCloudVm",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -704,6 +1106,42 @@ class SyncOperationsApi:
             idempotency_key=idempotency_key,
         )
 
+    def get_brand_theme(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "getBrandTheme",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def put_brand_theme(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "putBrandTheme",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
     def get_usage(
         self,
         *,
@@ -848,6 +1286,24 @@ class SyncOperationsApi:
             idempotency_key=idempotency_key,
         )
 
+    def get_video_generation(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "getVideoGeneration",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
 class AsyncOperationsApi:
     """Auto-generated async methods for every OpenAPI operation."""
 
@@ -965,6 +1421,150 @@ class AsyncOperationsApi:
             idempotency_key=idempotency_key,
         )
 
+    async def get_cloud_billing_catalog(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "getCloudBillingCatalog",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def create_cloud_checkout(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "createCloudCheckout",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def get_cloud_checkout_status(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "getCloudCheckoutStatus",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def generate_bot_avatar(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "generateBotAvatar",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def run_bot_duplex_voice(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "runBotDuplexVoice",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def synthesize_bot_speech(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "synthesizeBotSpeech",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_bot_voices(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listBotVoices",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def clone_bot_voice(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "cloneBotVoice",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
     async def get_capabilities(
         self,
         *,
@@ -994,6 +1594,240 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "createChatCompletion",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_cloud_vms(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listCloudVms",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def create_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "createCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def delete_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "deleteCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def exec_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "execCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_cloud_vm_files(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listCloudVmFiles",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def clear_cloud_vm_files(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "clearCloudVmFiles",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def send_cloud_vm_input(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "sendCloudVmInput",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def pause_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "pauseCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def rebuild_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "rebuildCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def get_cloud_vm_screen(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "getCloudVmScreen",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def run_cloud_vm_terminal(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "runCloudVmTerminal",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def sync_cloud_vm_vault(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "syncCloudVmVault",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def wake_cloud_vm(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "wakeCloudVm",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -1469,6 +2303,42 @@ class AsyncOperationsApi:
             idempotency_key=idempotency_key,
         )
 
+    async def get_brand_theme(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "getBrandTheme",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def put_brand_theme(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "putBrandTheme",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
     async def get_usage(
         self,
         *,
@@ -1606,6 +2476,24 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "createVideoGeneration",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def get_video_generation(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "getVideoGeneration",
             path_params=path_params,
             params=params,
             json_body=json_body,

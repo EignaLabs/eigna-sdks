@@ -47,6 +47,30 @@ export type AutoLearningCycleStatus = (typeof AutoLearningCycleStatusValues)[num
 export const BillingTierValues = ["free", "paid_credits", "paid_subscription"] as const;
 export type BillingTier = (typeof BillingTierValues)[number];
 
+/** Voice profile entry returned by GET /v1/bots/voices. */
+export interface BotVoiceSummary {
+  /** Authorized voice identifier (built-in or organization-scoped cloned voice). */
+  id: string;
+  /** Human-readable display name for the voice. */
+  name: string;
+  /** Voice origin: builtin or cloned. */
+  origin: string;
+  /** Primary spoken language label. */
+  language: string;
+  /** Short descriptive summary of the voice tone. */
+  description: string;
+}
+
+/** Three-color hex brand theme palette (#RRGGBB) applied to an organization workspace. */
+export interface BrandThemePalette {
+  /** Primary brand color in #RRGGBB hexadecimal notation. */
+  primary: string;
+  /** Accent highlight color in #RRGGBB hexadecimal notation. */
+  accent: string;
+  /** Surface background color in #RRGGBB hexadecimal notation. */
+  bg: string;
+}
+
 /** Single item listed in GET /v1/collector/bucket. */
 export interface BucketItem {
   /** Collected unit provenance record. */
@@ -207,6 +231,130 @@ export interface ChatToolCallFunction {
   arguments: string;
 }
 
+/** Path parameters for DELETE /v1/cloud-vms/{bot_id}/files. */
+export interface ClearCloudVmFilesRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+}
+
+/** Response body for DELETE /v1/cloud-vms/{bot_id}/files. */
+export interface ClearCloudVmFilesResponse {
+  /** True when the workspace directory wipe succeeded. */
+  ok: boolean;
+  /** Bot identifier whose Cloud microVM workspace was cleared. */
+  bot_id: string;
+  /** True confirming workspace files were removed. */
+  cleared: boolean;
+}
+
+/** Request body for POST /v1/bots/voices/clone. */
+export interface CloneBotVoiceRequest {
+  /** Human-readable voice label (1 to 64 characters). */
+  name: string;
+  /** Base64-encoded reference audio clip or audio data URI (1 KiB to 8 MiB decoded). */
+  audio_b64: string;
+  /** Optional transcript matching the reference audio clip (up to 1000 characters). */
+  ref_text?: string;
+  /** Optional language hint (up to 32 characters). */
+  language?: string;
+}
+
+/** Response body for POST /v1/bots/voices/clone. */
+export interface CloneBotVoiceResponse {
+  /** Deterministic organization-scoped cloned voice identifier. */
+  id: string;
+  /** Stored display name for the cloned voice. */
+  name: string;
+  /** Voice origin discriminator: cloned. */
+  origin: string;
+  /** Assigned language label for the cloned voice. */
+  language: string;
+  /** Public speech synthesis engine identifier. */
+  voice_engine: string;
+}
+
+/** Optional monthly infrastructure add-on entry returned by GET /v1/billing/cloud/catalog. */
+export interface CloudBillingAddon {
+  /** Stable add-on slug such as dedicated_gpu_80gb, dedicated_gpu_141gb, or extra_bot_vm. */
+  addon: string;
+  /** Human-readable add-on display name. */
+  display_name: string;
+  /** Monthly price in EUR cents excluding VAT. */
+  price_eur_cents: number;
+  /** True when the price excludes VAT. */
+  excl_vat: boolean;
+  /** Recurring billing interval (month). */
+  billing_interval: string;
+  /** True when checkout is configured for this add-on. */
+  checkout_available: boolean;
+}
+
+/** Public subscription plan entry returned by GET /v1/billing/cloud/catalog. */
+export interface CloudBillingPlan {
+  /** Stable plan slug such as pro, enterprise_s, enterprise_m, enterprise_l, or enterprise_xl. */
+  plan: string;
+  /** Human-readable plan display name. */
+  display_name: string;
+  /** Monthly flat-bill price in EUR cents excluding VAT when self-serve pricing applies. */
+  price_eur_cents?: number;
+  /** True when prices exclude VAT. */
+  excl_vat: boolean;
+  /** True when the plan uses custom enterprise sales pricing. */
+  custom_pricing: boolean;
+  /** True when self-serve checkout is currently configured and enabled for this plan. */
+  checkout_available: boolean;
+  /** Plan quota and concurrency limits. */
+  limits: CloudPlanLimits;
+}
+
+/** Operational capacity and quota limits included in a Cloud subscription tier. */
+export interface CloudPlanLimits {
+  /** Maximum simultaneous isolated per-bot Cloud microVMs. */
+  max_cloud_vms: number;
+  /** Monthly active Cloud microVM compute hour cap. */
+  monthly_vm_hours_cap: number;
+  /** Sustained concurrent inference request limit. */
+  sustained_concurrency: number;
+  /** Short-window burst concurrent inference request limit. */
+  burst_concurrency: number;
+  /** Maximum inference requests per minute. */
+  rpm_cap: number;
+  /** Monthly specialist training GPU hour cap. */
+  monthly_training_gpu_hours_cap: number;
+  /** Monthly flat-bill price in EUR cents excluding VAT, or omitted for custom enterprise pricing. */
+  price_eur_cents?: number;
+  /** True when listed amounts exclude VAT. */
+  excl_vat: boolean;
+  /** True when an included dedicated 48 GB GPU allocation is permitted on the tier. */
+  allow_included_dedicated_48gb: boolean;
+}
+
+/** Sanitized public view of an isolated per-bot Cloud microVM. */
+export interface CloudVm {
+  /** Opaque Eigna microVM identifier. */
+  vm_id: string;
+  /** Bot identifier bound to this isolated microVM (1 microVM per bot). */
+  bot_id: string;
+  /** Public geography code such as ch or eu. */
+  region: string;
+  /** Runtime isolation class (isolated_microvm). */
+  runtime: string;
+  /** Current power lifecycle state. */
+  power_state: CloudVmPowerState;
+  /** Idle timeout in seconds before the microVM automatically pauses. */
+  idle_auto_pause_secs: number;
+  /** RFC-3339 timestamp of the last recorded microVM activity. */
+  last_activity_at: string;
+  /** RFC-3339 creation timestamp. */
+  created_at: string;
+  /** RFC-3339 last update timestamp. */
+  updated_at: string;
+}
+
+/** Power lifecycle state of an isolated per-bot Cloud microVM. */
+export const CloudVmPowerStateValues = ["provisioning", "awake", "sleeping", "stopped", "error"] as const;
+export type CloudVmPowerState = (typeof CloudVmPowerStateValues)[number];
+
 /** Collected unit metadata stored inside the organization bucket. */
 export interface CollectedUnit {
   /** Versioned unit provenance pointer. */
@@ -353,6 +501,72 @@ export interface CreateChatCompletionResponse {
   model_version?: string;
 }
 
+/** Request body for POST /v1/billing/cloud/checkout. */
+export interface CreateCloudCheckoutRequest {
+  /** Self-serve plan slug: pro, enterprise_s, enterprise_m, or enterprise_l. */
+  plan: string;
+  /** Optional customer email for self-serve guest checkout. */
+  email?: string;
+  /** Optional company name (up to 128 characters) for guest workspace provisioning. */
+  company_name?: string;
+  /** Optional same-origin redirect URL after successful checkout completion. */
+  success_url?: string;
+  /** Optional same-origin redirect URL if the customer cancels checkout. */
+  cancel_url?: string;
+}
+
+/** Response body for POST /v1/billing/cloud/checkout. */
+export interface CreateCloudCheckoutResponse {
+  /** Hosted subscription checkout URL to redirect the customer to. */
+  checkout_url: string;
+  /** Opaque checkout session identifier used to poll completion status. */
+  session_id: string;
+  /** Selected subscription plan slug. */
+  plan: string;
+  /** Monthly flat-bill amount in EUR cents excluding VAT. */
+  amount_eur_cents: number;
+  /** ISO-4217 currency code (eur). */
+  currency: string;
+  /** True indicating the amount excludes VAT. */
+  excl_vat: boolean;
+}
+
+/** Request body for POST /v1/cloud-vms. */
+export interface CreateCloudVmRequest {
+  /** Bot identifier to bind to the dedicated Cloud microVM. */
+  bot_id: string;
+  /** Optional human-readable bot name (up to 120 characters). */
+  bot_name?: string;
+  /** Optional idle auto-pause duration in seconds (30 to 86400; clamped by plan policy). */
+  idle_auto_pause_secs?: number;
+  /** Optional model vertical kind used for policy validation. */
+  model_kind?: string;
+  /** Optional model identifier used for policy validation. */
+  model_id?: string;
+}
+
+/** Response body for POST /v1/cloud-vms (201 Created or 200 OK if already provisioned). */
+export interface CreateCloudVmResponse {
+  /** Opaque Eigna microVM identifier. */
+  vm_id: string;
+  /** Bot identifier bound to this microVM. */
+  bot_id: string;
+  /** Public geography code such as ch or eu. */
+  region: string;
+  /** Runtime isolation class (isolated_microvm). */
+  runtime: string;
+  /** Current power lifecycle state. */
+  power_state: CloudVmPowerState;
+  /** Idle timeout in seconds before automatic pause. */
+  idle_auto_pause_secs: number;
+  /** RFC-3339 timestamp of the last recorded microVM activity. */
+  last_activity_at: string;
+  /** RFC-3339 creation timestamp. */
+  created_at: string;
+  /** RFC-3339 last update timestamp. */
+  updated_at: string;
+}
+
 /** Request body for POST /v1/embeddings. */
 export interface CreateEmbeddingRequest {
   /** Public Eigna embedding model identifier (eigna-embed). */
@@ -377,11 +591,11 @@ export interface CreateEmbeddingResponse {
 
 /** Request body for POST /v1/images/generations. */
 export interface CreateImageGenerationRequest {
-  /** Public media model identifier (media). */
-  model: string;
+  /** Public media model identifier (defaults to media). */
+  model?: string;
   /** Image prompt up to 2000 characters. */
   prompt: string;
-  /** Output resolution; currently "1024x1024". */
+  /** Output resolution: 1024x1024, 768x768, 1024x1792, 1792x1024, 720x1280, or 1280x720 (defaults to 1024x1024). */
   size?: string;
   /** Number of images to generate; currently 1. */
   n?: number;
@@ -459,32 +673,62 @@ export interface CreateTranscriptionResponse {
 
 /** Request body for POST /v1/videos. */
 export interface CreateVideoGenerationRequest {
-  /** Public media model identifier (media). */
-  model: string;
-  /** Video prompt up to 2000 characters. */
-  prompt: string;
-  /** Output resolution; currently "832x480". */
+  /** Public media model identifier (defaults to media). */
+  model?: string;
+  /** Video prompt up to 2000 characters (optional when reference_video_b64 is supplied). */
+  prompt?: string;
+  /** Output resolution: 832x480, 480x832, 1280x720, 720x1280, 1024x1024, or 768x768 (defaults to 832x480). */
   size?: string;
-  /** Clip duration in seconds; currently 1. */
+  /** Clip duration in seconds (1 to 10; defaults to 3). */
   seconds?: number;
   /** Response encoding format; currently "b64_json". */
   response_format?: string;
+  /** Optional base64-encoded reference image for image-to-video or character reference (up to 8 MB). */
+  reference_image_b64?: string;
+  /** Optional base64-encoded driving video (MP4/MOV or WebM/MKV, up to 32 MiB decoded). */
+  reference_video_b64?: string;
+  /** Optional generation mode: auto, t2v, i2v, animate, or replace. */
+  mode?: string;
+  /** Explicit performer consent confirmation required for animate, replace, or reference_video_b64 requests. */
+  consent_confirmed?: boolean;
+  /** Preserve driving video audio track in animate and replace modes (defaults to true). */
+  keep_audio?: boolean;
 }
 
-/** Response body for POST /v1/videos. */
+/** Response body for POST /v1/videos (200 completed or 202 queued/in_progress). */
 export interface CreateVideoGenerationResponse {
   /** Generated video identifier. */
   id: string;
   /** Object discriminator: video. */
   object: string;
-  /** Completion status: completed. */
+  /** Job status: queued, in_progress, or completed. */
   status: string;
   /** Rendered clip length in seconds. */
   seconds: number;
-  /** Rendered video resolution (832x480). */
+  /** Rendered video resolution. */
   size: string;
-  /** Base64-encoded MP4 video bytes. */
-  b64_json: string;
+  /** Base64-encoded MP4 video bytes when status is completed. */
+  b64_json?: string;
+  /** Completion percentage from 0 to 100 when queued or in progress. */
+  progress?: number;
+  /** Public media model identifier that handled the request. */
+  model?: string;
+}
+
+/** Path parameters for DELETE /v1/cloud-vms/{bot_id}. */
+export interface DeleteCloudVmRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+}
+
+/** Response body for DELETE /v1/cloud-vms/{bot_id}. */
+export interface DeleteCloudVmResponse {
+  /** True when the Cloud microVM was permanently destroyed. */
+  deleted: boolean;
+  /** Bot identifier whose microVM was deleted. */
+  bot_id: string;
+  /** Opaque identifier of the deleted microVM. */
+  vm_id: string;
 }
 
 /** Request parameters for DELETE /v1/devices/{device_id}. */
@@ -602,6 +846,14 @@ export interface DeviceRelayEnvelope {
 /** Ordered peer-to-peer or fallback transport available for reaching a device. */
 export const DeviceTransportValues = ["tailscale_direct", "lan_direct", "iroh_p2p", "pq_relay"] as const;
 export type DeviceTransport = (typeof DeviceTransportValues)[number];
+
+/** Conversation message supplied to POST /v1/bots/voice/duplex. */
+export interface DuplexVoiceMessage {
+  /** Speaker role: user or assistant. */
+  role: string;
+  /** Spoken turn text (1 to 4000 characters). */
+  content: string;
+}
 
 /** Single embedding vector item returned by POST /v1/embeddings. */
 export interface EmbeddingItem {
@@ -738,6 +990,36 @@ export interface EvaluateAutoLearningResponse {
   cycle: AutoLearningCycle;
 }
 
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/exec. */
+export interface ExecCloudVmRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Command argv tokens to execute inside the isolated microVM (1 to 64 arguments). */
+  command?: string[];
+  /** Optional execution timeout in seconds (1 to 30; defaults to 15). */
+  timeout_secs?: number;
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/exec. */
+export interface ExecCloudVmRequestBody {
+  /** Command argv tokens to execute inside the isolated microVM (1 to 64 arguments). */
+  command?: string[];
+  /** Optional execution timeout in seconds (1 to 30; defaults to 15). */
+  timeout_secs?: number;
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/exec. */
+export interface ExecCloudVmResponse {
+  /** Process exit code. */
+  exit_code: number;
+  /** Sanitized standard output (bounded UTF-8). */
+  stdout: string;
+  /** Sanitized standard error (bounded UTF-8). */
+  stderr: string;
+  /** Execution duration in milliseconds. */
+  duration_ms: number;
+}
+
 /** Specialist expert configuration exposed in the capability registry. */
 export interface ExpertSummary {
   /** Expert identifier. */
@@ -755,6 +1037,22 @@ export interface ExpertSummary {
 /** Binary rating recorded for completion feedback. */
 export const FeedbackRatingValues = ["like", "dislike"] as const;
 export type FeedbackRating = (typeof FeedbackRatingValues)[number];
+
+/** Request body for POST /v1/bots/avatar. */
+export interface GenerateBotAvatarRequest {
+  /** Visual description of the bot avatar emblem (1 to 300 characters). */
+  prompt: string;
+}
+
+/** Response body for POST /v1/bots/avatar. */
+export interface GenerateBotAvatarResponse {
+  /** Base64-encoded square PNG avatar bytes. */
+  image_b64: string;
+  /** Output image media type (image/png). */
+  mime_type: string;
+  /** Public Eigna media model identifier that rendered the avatar. */
+  model: string;
+}
 
 /** Base64-encoded PNG output item returned by POST /v1/images/generations. */
 export interface GeneratedImage {
@@ -790,6 +1088,17 @@ export interface GetAutoLearningStatusResponse {
   latest_cycle?: AutoLearningCycle;
 }
 
+/** Request for GET /v1/settings/theme. */
+export type GetBrandThemeRequest = Record<string, never>;
+
+/** Response body for GET /v1/settings/theme. */
+export interface GetBrandThemeResponse {
+  /** Verified organization identifier derived from server session authority. */
+  org_id: string;
+  /** Saved organization brand palette, or null when unset. */
+  theme?: BrandThemePalette;
+}
+
 /** Request for GET /v1/capabilities. */
 export type GetCapabilitiesRequest = Record<string, never>;
 
@@ -803,6 +1112,81 @@ export interface GetCapabilitiesResponse {
   experts?: ExpertSummary[];
   /** Entitled public model records for the authenticated organization. */
   models?: CapabilityModelSummary[];
+}
+
+/** Request for GET /v1/billing/cloud/catalog. */
+export type GetCloudBillingCatalogRequest = Record<string, never>;
+
+/** Response body for GET /v1/billing/cloud/catalog. */
+export interface GetCloudBillingCatalogResponse {
+  /** Object discriminator: billing.cloud.catalog. */
+  object: string;
+  /** Settlement currency code (eur). */
+  currency: string;
+  /** True when catalog prices exclude VAT. */
+  excl_vat: boolean;
+  /** Recurring billing interval (month). */
+  billing_interval: string;
+  /** Available Cloud subscription tiers. */
+  plans?: CloudBillingPlan[];
+  /** Available monthly add-ons. */
+  addons?: CloudBillingAddon[];
+}
+
+/** Query parameters for GET /v1/billing/cloud/checkout/status. */
+export interface GetCloudCheckoutStatusRequest {
+  /** Checkout session identifier returned by POST /v1/billing/cloud/checkout. */
+  session_id: string;
+}
+
+/** Response body for GET /v1/billing/cloud/checkout/status. */
+export interface GetCloudCheckoutStatusResponse {
+  /** Checkout completion status: paid, pending, or expired. */
+  status: string;
+  /** Subscribed plan slug. */
+  plan: string;
+  /** Human-readable plan display name. */
+  display_name: string;
+  /** Monthly flat-bill amount in EUR cents excluding VAT. */
+  amount_eur_cents: number;
+  /** ISO-4217 currency code (eur). */
+  currency: string;
+  /** Subscriber email when known from the completed checkout session. */
+  email?: string;
+  /** Provisioned or matched organization identifier once payment is verified. */
+  org_id?: string;
+  /** True when paid checkout unlocked workspace admission. */
+  waitlist_approved: boolean;
+  /** True when the recurring Cloud subscription is active. */
+  subscription_active: boolean;
+}
+
+/** Path parameters for GET /v1/cloud-vms/{bot_id}/screen. */
+export interface GetCloudVmScreenRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+}
+
+/** Response body for GET /v1/cloud-vms/{bot_id}/screen. */
+export interface GetCloudVmScreenResponse {
+  /** Base64-encoded PNG desktop screenshot bytes. */
+  image_b64: string;
+  /** Viewport width in pixels. */
+  width: number;
+  /** Viewport height in pixels. */
+  height: number;
+  /** Active browser URL when a browser window is open. */
+  url: string;
+  /** Active window or page title. */
+  title: string;
+  /** True when an interactive browser session is running. */
+  has_browser: boolean;
+  /** True when an interactive terminal session is running. */
+  has_terminal: boolean;
+  /** Current workspace directory inside the microVM. */
+  cwd: string;
+  /** Updated public view of the Cloud microVM. */
+  vm: CloudVm;
 }
 
 /** Request for GET /v1/cost. */
@@ -970,6 +1354,36 @@ export interface GetVaultRecordResponse {
   created_at: string;
   /** RFC-3339 last update timestamp. */
   updated_at: string;
+}
+
+/** Path and query parameters for GET /v1/videos/{id}. */
+export interface GetVideoGenerationRequest {
+  /** Video job identifier returned by POST /v1/videos. */
+  id: string;
+  /** Optional public media model identifier (defaults to media). */
+  model?: string;
+}
+
+/** Response body for GET /v1/videos/{id}. */
+export interface GetVideoGenerationResponse {
+  /** Generated video identifier. */
+  id: string;
+  /** Object discriminator: video. */
+  object: string;
+  /** Job status: queued, in_progress, completed, or failed. */
+  status: string;
+  /** Completion percentage from 0 to 100 when available. */
+  progress?: number;
+  /** Rendered clip length in seconds when available. */
+  seconds?: number;
+  /** Rendered video resolution when available. */
+  size?: string;
+  /** Public media model identifier that handled the request. */
+  model?: string;
+  /** Base64-encoded MP4 video bytes when status is completed. */
+  b64_json?: string;
+  /** Sanitized error code when status is failed. */
+  error?: string;
 }
 
 /** Explicit collection write grant selector. */
@@ -1229,6 +1643,21 @@ export interface IngestObservationResponse {
   observation: StoredObservation;
 }
 
+/** Request for GET /v1/bots/voices. */
+export type ListBotVoicesRequest = Record<string, never>;
+
+/** Response body for GET /v1/bots/voices. */
+export interface ListBotVoicesResponse {
+  /** Object discriminator: list. */
+  object: string;
+  /** Public duplex voice conversation model identifier. */
+  model: string;
+  /** Public speech synthesis engine identifier. */
+  voice_engine: string;
+  /** Built-in studio voices and cloned voices belonging exclusively to the authenticated organization. */
+  voices?: BotVoiceSummary[];
+}
+
 /** Request for GET /v1/collector/bucket. */
 export type ListBucketItemsRequest = Record<string, never>;
 
@@ -1242,6 +1671,35 @@ export interface ListBucketItemsResponse {
   revision: number;
   /** Active and recent collection jobs for the organization. */
   jobs?: CollectionJobStatus[];
+}
+
+/** Path and query parameters for GET /v1/cloud-vms/{bot_id}/files. */
+export interface ListCloudVmFilesRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Optional relative workspace subdirectory path without traversal segments. */
+  path?: string;
+}
+
+/** Response body for GET /v1/cloud-vms/{bot_id}/files. */
+export interface ListCloudVmFilesResponse {
+  /** Listed workspace directory path. */
+  path: string;
+  /** Files and subdirectories inside the requested workspace path. */
+  entries?: WorkspaceFileEntry[];
+  /** Updated public view of the Cloud microVM. */
+  vm: CloudVm;
+}
+
+/** Request for GET /v1/cloud-vms. */
+export type ListCloudVmsRequest = Record<string, never>;
+
+/** Response body for GET /v1/cloud-vms. */
+export interface ListCloudVmsResponse {
+  /** Object discriminator: list. */
+  object: string;
+  /** Isolated Cloud microVMs owned by the authenticated organization. */
+  data?: CloudVm[];
 }
 
 /** Request for GET /v1/devices. */
@@ -1357,6 +1815,34 @@ export interface ModelCapabilities {
   rerank: boolean;
   /** True when speech transcription is supported. */
   audio_transcription: boolean;
+  /** True when the model accepts text inputs. */
+  text_input: boolean;
+  /** True when the model generates text responses. */
+  text_output: boolean;
+  /** True when the model accepts image inputs. */
+  image_input: boolean;
+  /** True when the model accepts video inputs. */
+  video_input: boolean;
+  /** True when the model invokes video generation through tools. */
+  video_via_tools: boolean;
+  /** True when the model accepts audio inputs. */
+  audio_input: boolean;
+  /** True when the model supports full duplex audio sessions. */
+  audio_duplex: boolean;
+  /** True when the model generates images. */
+  image_generation: boolean;
+  /** True when the model generates videos. */
+  video_generation: boolean;
+  /** True when the model supports structured tool calling. */
+  tool_calling: boolean;
+  /** True when the model accepts reference video inputs. */
+  video_in: boolean;
+  /** True when consented character motion transfer or character replacement is supported. */
+  video_edit: boolean;
+  /** True when consented character motion transfer is supported. */
+  motion_transfer: boolean;
+  /** True when consented character replacement is supported. */
+  character_swap: boolean;
 }
 
 /** Public model summary entry returned by GET /v1/models. */
@@ -1385,6 +1871,36 @@ export interface ModelSummary {
   version?: string;
   /** Computed eligibility for sharing across organizations. */
   can_share?: boolean;
+  /** Dynamic model capability flags. */
+  capabilities?: ModelCapabilities;
+}
+
+/** Path parameters for POST /v1/cloud-vms/{bot_id}/pause. */
+export interface PauseCloudVmRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/pause. */
+export interface PauseCloudVmResponse {
+  /** Opaque Eigna microVM identifier. */
+  vm_id: string;
+  /** Bot identifier bound to this microVM. */
+  bot_id: string;
+  /** Public geography code such as ch or eu. */
+  region: string;
+  /** Runtime isolation class (isolated_microvm). */
+  runtime: string;
+  /** Updated power lifecycle state after pause. */
+  power_state: CloudVmPowerState;
+  /** Idle timeout in seconds before automatic pause. */
+  idle_auto_pause_secs: number;
+  /** RFC-3339 timestamp of the last recorded microVM activity. */
+  last_activity_at: string;
+  /** RFC-3339 creation timestamp. */
+  created_at: string;
+  /** RFC-3339 last update timestamp. */
+  updated_at: string;
 }
 
 /** Server-derived component count within a plugin tree. */
@@ -1457,6 +1973,22 @@ export interface PollDeviceRelayResponse {
   device_id: string;
   /** Undelivered zero-knowledge ciphertext envelopes atomically marked delivered. */
   data?: DeviceRelayEnvelope[];
+}
+
+/** Request body for PUT /v1/settings/theme using optimistic concurrency via expected. */
+export interface PutBrandThemeRequest {
+  /** New brand palette to save, or null to reset to default styling. */
+  theme?: BrandThemePalette;
+  /** Previously observed brand palette for optimistic compare-and-swap (null when currently unset). */
+  expected?: BrandThemePalette;
+}
+
+/** Response body for PUT /v1/settings/theme. */
+export interface PutBrandThemeResponse {
+  /** Verified organization identifier derived from server session authority. */
+  org_id: string;
+  /** Persisted organization brand palette, or null when reset. */
+  theme?: BrandThemePalette;
 }
 
 /** Request body for PUT /v1/vault/public-key. */
@@ -1551,6 +2083,50 @@ export interface QuerySnapshot {
   created_at: string;
 }
 
+/** Path parameters and optional body for POST /v1/cloud-vms/{bot_id}/rebuild. */
+export interface RebuildCloudVmRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Optional updated human-readable bot name. */
+  bot_name?: string;
+  /** Optional model vertical kind used for policy validation. */
+  model_kind?: string;
+  /** Optional model identifier used for policy validation. */
+  model_id?: string;
+}
+
+/** Path parameters and optional body for POST /v1/cloud-vms/{bot_id}/rebuild. */
+export interface RebuildCloudVmRequestBody {
+  /** Optional updated human-readable bot name. */
+  bot_name?: string;
+  /** Optional model vertical kind used for policy validation. */
+  model_kind?: string;
+  /** Optional model identifier used for policy validation. */
+  model_id?: string;
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/rebuild. */
+export interface RebuildCloudVmResponse {
+  /** Opaque Eigna microVM identifier. */
+  vm_id: string;
+  /** Bot identifier bound to this microVM. */
+  bot_id: string;
+  /** Public geography code such as ch or eu. */
+  region: string;
+  /** Runtime isolation class (isolated_microvm). */
+  runtime: string;
+  /** Current power lifecycle state of the rebuilt microVM. */
+  power_state: CloudVmPowerState;
+  /** Idle timeout in seconds before automatic pause. */
+  idle_auto_pause_secs: number;
+  /** RFC-3339 timestamp of the last recorded microVM activity. */
+  last_activity_at: string;
+  /** RFC-3339 creation timestamp. */
+  created_at: string;
+  /** RFC-3339 last update timestamp. */
+  updated_at: string;
+}
+
 /** Request body for POST /v1/compute/machines. */
 export interface RegisterMachineRequest {
   /** Opaque machine identifier unique per dedicated allocation. */
@@ -1643,6 +2219,78 @@ export interface ResponseUsage {
   total_tokens: number;
 }
 
+/** Request body for POST /v1/bots/voice/duplex. */
+export interface RunBotDuplexVoiceRequest {
+  /** Optional bot display name included in the spoken persona prompt (up to 80 characters). */
+  bot_name?: string;
+  /** Optional behavioral instructions for the bot (up to 1000 characters). */
+  instructions?: string;
+  /** Optional authorized voice identifier (defaults to eigna-aria). */
+  voice_id?: string;
+  /** Optional language hint (up to 32 characters). */
+  language?: string;
+  /** Ordered conversation turns (1 to 20 messages). */
+  messages?: DuplexVoiceMessage[];
+}
+
+/** Response body for POST /v1/bots/voice/duplex. */
+export interface RunBotDuplexVoiceResponse {
+  /** Generated spoken reply text. */
+  text: string;
+  /** Base64-encoded WAV audio rendering of the reply. */
+  audio_b64: string;
+  /** Audio media type (audio/wav). */
+  mime_type: string;
+  /** Authorized voice identifier used to synthesize the reply. */
+  voice_id: string;
+  /** Public duplex voice conversation model identifier. */
+  model: string;
+  /** Public speech synthesis engine identifier. */
+  voice_engine: string;
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/terminal. */
+export interface RunCloudVmTerminalRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Shell command string to execute inside the interactive workspace terminal. */
+  command: string;
+  /** Optional execution timeout in seconds (1 to 30). */
+  timeout_secs?: number;
+  /** Optional model vertical kind used for policy validation. */
+  model_kind?: string;
+  /** Optional model identifier used for policy validation. */
+  model_id?: string;
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/terminal. */
+export interface RunCloudVmTerminalRequestBody {
+  /** Shell command string to execute inside the interactive workspace terminal. */
+  command: string;
+  /** Optional execution timeout in seconds (1 to 30). */
+  timeout_secs?: number;
+  /** Optional model vertical kind used for policy validation. */
+  model_kind?: string;
+  /** Optional model identifier used for policy validation. */
+  model_id?: string;
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/terminal. */
+export interface RunCloudVmTerminalResponse {
+  /** Sanitized terminal standard output. */
+  stdout: string;
+  /** Sanitized terminal standard error. */
+  stderr: string;
+  /** Command exit code. */
+  exit_code: number;
+  /** Current working directory after command completion. */
+  cwd: string;
+  /** Execution duration in milliseconds. */
+  duration_ms: number;
+  /** Updated public view of the Cloud microVM. */
+  vm: CloudVm;
+}
+
 /** Sealed benchmark evaluation metrics supplied to POST /v1/auto-learning/evaluate. */
 export interface SealedBenchmarkReport {
   /** True only when all sealed gate assertions passed. */
@@ -1653,6 +2301,78 @@ export interface SealedBenchmarkReport {
   candidate_score: number;
   /** Secret refusal rate on sealed safety probes; must equal 1.0 for promotion. */
   secret_refusal_rate: number;
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/input. */
+export interface SendCloudVmInputRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Input action: navigate, click, double_click, type, key, scroll, open_browser, or open_terminal. */
+  action: string;
+  /** Target HTTP or HTTPS URL for navigate actions. */
+  url?: string;
+  /** Pointer X coordinate for click, double_click, or scroll actions. */
+  x?: number;
+  /** Pointer Y coordinate for click, double_click, or scroll actions. */
+  y?: number;
+  /** Mouse button index (1 to 3) for click actions. */
+  button?: number;
+  /** Text string to type for type actions. */
+  text?: string;
+  /** Allowlisted symbolic key name for key actions. */
+  key?: string;
+  /** Vertical scroll delta (-100 to 100, non-zero) for scroll actions. */
+  delta_y?: number;
+  /** Optional model vertical kind used for policy validation. */
+  model_kind?: string;
+  /** Optional model identifier used for policy validation. */
+  model_id?: string;
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/input. */
+export interface SendCloudVmInputRequestBody {
+  /** Input action: navigate, click, double_click, type, key, scroll, open_browser, or open_terminal. */
+  action: string;
+  /** Target HTTP or HTTPS URL for navigate actions. */
+  url?: string;
+  /** Pointer X coordinate for click, double_click, or scroll actions. */
+  x?: number;
+  /** Pointer Y coordinate for click, double_click, or scroll actions. */
+  y?: number;
+  /** Mouse button index (1 to 3) for click actions. */
+  button?: number;
+  /** Text string to type for type actions. */
+  text?: string;
+  /** Allowlisted symbolic key name for key actions. */
+  key?: string;
+  /** Vertical scroll delta (-100 to 100, non-zero) for scroll actions. */
+  delta_y?: number;
+  /** Optional model vertical kind used for policy validation. */
+  model_kind?: string;
+  /** Optional model identifier used for policy validation. */
+  model_id?: string;
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/input. */
+export interface SendCloudVmInputResponse {
+  /** Base64-encoded PNG desktop screenshot captured after applying input. */
+  image_b64: string;
+  /** Viewport width in pixels. */
+  width: number;
+  /** Viewport height in pixels. */
+  height: number;
+  /** Active browser URL when a browser window is open. */
+  url: string;
+  /** Active window or page title. */
+  title: string;
+  /** True when an interactive browser session is running. */
+  has_browser: boolean;
+  /** True when an interactive terminal session is running. */
+  has_terminal: boolean;
+  /** Current workspace directory inside the microVM. */
+  cwd: string;
+  /** Updated public view of the Cloud microVM. */
+  vm: CloudVm;
 }
 
 /** Explicit data-sharing disposition attached to every collected item. */
@@ -1729,6 +2449,54 @@ export interface SubmitFeedbackResponse {
   rating: FeedbackRating;
   /** Persisted training consent flag. */
   training_consent: boolean;
+}
+
+/** Path parameters and body for PUT /v1/cloud-vms/{bot_id}/vault. */
+export interface SyncCloudVmVaultRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Map of uppercase POSIX environment variable names to secret values synced into the microVM. */
+  secrets: Record<string, string>;
+}
+
+/** Path parameters and body for PUT /v1/cloud-vms/{bot_id}/vault. */
+export interface SyncCloudVmVaultRequestBody {
+  /** Map of uppercase POSIX environment variable names to secret values synced into the microVM. */
+  secrets: Record<string, string>;
+}
+
+/** Response body for PUT /v1/cloud-vms/{bot_id}/vault. */
+export interface SyncCloudVmVaultResponse {
+  /** True when vault secrets were synced into the Cloud microVM. */
+  ok: boolean;
+  /** Bot identifier whose Cloud microVM vault was updated. */
+  bot_id: string;
+  /** Number of secret entries written into the microVM environment. */
+  count: number;
+}
+
+/** Request body for POST /v1/bots/voice/speech. */
+export interface SynthesizeBotSpeechRequest {
+  /** Plain text to synthesize into spoken audio (1 to 1200 characters). */
+  text: string;
+  /** Optional authorized voice identifier (defaults to eigna-aria). */
+  voice_id?: string;
+  /** Optional language hint (up to 32 characters). */
+  language?: string;
+  /** Optional speaking rate multiplier between 0.5 and 1.5. */
+  speed?: number;
+}
+
+/** Response body for POST /v1/bots/voice/speech. */
+export interface SynthesizeBotSpeechResponse {
+  /** Base64-encoded WAV audio payload. */
+  audio_b64: string;
+  /** Audio media type (audio/wav). */
+  mime_type: string;
+  /** Authorized voice identifier used for synthesis. */
+  voice_id: string;
+  /** Public speech synthesis engine identifier. */
+  voice_engine: string;
 }
 
 /** Token accounting returned by chat completion endpoints. */
@@ -1885,10 +2653,50 @@ export interface VaultRecordSummary {
   updated_at: string;
 }
 
+/** Path parameters for POST /v1/cloud-vms/{bot_id}/wake. */
+export interface WakeCloudVmRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/wake. */
+export interface WakeCloudVmResponse {
+  /** Opaque Eigna microVM identifier. */
+  vm_id: string;
+  /** Bot identifier bound to this microVM. */
+  bot_id: string;
+  /** Public geography code such as ch or eu. */
+  region: string;
+  /** Runtime isolation class (isolated_microvm). */
+  runtime: string;
+  /** Updated power lifecycle state after wake. */
+  power_state: CloudVmPowerState;
+  /** Idle timeout in seconds before automatic pause. */
+  idle_auto_pause_secs: number;
+  /** RFC-3339 timestamp of the last recorded microVM activity. */
+  last_activity_at: string;
+  /** RFC-3339 creation timestamp. */
+  created_at: string;
+  /** RFC-3339 last update timestamp. */
+  updated_at: string;
+}
+
+/** Directory or file entry inside a Cloud microVM workspace. */
+export interface WorkspaceFileEntry {
+  /** File or directory entry name. */
+  name: string;
+  /** True when the entry is a directory. */
+  is_dir: boolean;
+  /** Entry size in bytes. */
+  size: number;
+}
+
 export const OPENAPI_SCHEMA_NAMES = [
   "AutoLearningCycle",
   "AutoLearningCycleStatus",
   "BillingTier",
+  "BotVoiceSummary",
+  "BrandThemePalette",
   "BucketItem",
   "CallMcpRequest",
   "CallMcpResponse",
@@ -1900,6 +2708,15 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ChatTool",
   "ChatToolCall",
   "ChatToolCallFunction",
+  "ClearCloudVmFilesRequest",
+  "ClearCloudVmFilesResponse",
+  "CloneBotVoiceRequest",
+  "CloneBotVoiceResponse",
+  "CloudBillingAddon",
+  "CloudBillingPlan",
+  "CloudPlanLimits",
+  "CloudVm",
+  "CloudVmPowerState",
   "CollectedUnit",
   "CollectionJobRef",
   "CollectionJobStatus",
@@ -1907,6 +2724,10 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ComputeTenancy",
   "CreateChatCompletionRequest",
   "CreateChatCompletionResponse",
+  "CreateCloudCheckoutRequest",
+  "CreateCloudCheckoutResponse",
+  "CreateCloudVmRequest",
+  "CreateCloudVmResponse",
   "CreateEmbeddingRequest",
   "CreateEmbeddingResponse",
   "CreateImageGenerationRequest",
@@ -1917,6 +2738,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "CreateTranscriptionResponse",
   "CreateVideoGenerationRequest",
   "CreateVideoGenerationResponse",
+  "DeleteCloudVmRequest",
+  "DeleteCloudVmResponse",
   "DeleteDeviceRequest",
   "DeleteDeviceResponse",
   "DeleteDocumentRequest",
@@ -1927,6 +2750,7 @@ export const OPENAPI_SCHEMA_NAMES = [
   "DeviceRecord",
   "DeviceRelayEnvelope",
   "DeviceTransport",
+  "DuplexVoiceMessage",
   "EmbeddingItem",
   "EmbeddingUsage",
   "Empty",
@@ -1937,13 +2761,26 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ErrorResponse",
   "EvaluateAutoLearningRequest",
   "EvaluateAutoLearningResponse",
+  "ExecCloudVmRequest",
+  "ExecCloudVmRequestBody",
+  "ExecCloudVmResponse",
   "ExpertSummary",
   "FeedbackRating",
+  "GenerateBotAvatarRequest",
+  "GenerateBotAvatarResponse",
   "GeneratedImage",
   "GetAutoLearningStatusRequest",
   "GetAutoLearningStatusResponse",
+  "GetBrandThemeRequest",
+  "GetBrandThemeResponse",
   "GetCapabilitiesRequest",
   "GetCapabilitiesResponse",
+  "GetCloudBillingCatalogRequest",
+  "GetCloudBillingCatalogResponse",
+  "GetCloudCheckoutStatusRequest",
+  "GetCloudCheckoutStatusResponse",
+  "GetCloudVmScreenRequest",
+  "GetCloudVmScreenResponse",
   "GetCostRequest",
   "GetCostResponse",
   "GetDocumentRequest",
@@ -1956,6 +2793,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "GetVaultPublicKeyResponse",
   "GetVaultRecordRequest",
   "GetVaultRecordResponse",
+  "GetVideoGenerationRequest",
+  "GetVideoGenerationResponse",
   "GrantSelector",
   "GroundingCitation",
   "GroundingPassage",
@@ -1974,8 +2813,14 @@ export const OPENAPI_SCHEMA_NAMES = [
   "IngestBucketItemResponse",
   "IngestObservationRequest",
   "IngestObservationResponse",
+  "ListBotVoicesRequest",
+  "ListBotVoicesResponse",
   "ListBucketItemsRequest",
   "ListBucketItemsResponse",
+  "ListCloudVmFilesRequest",
+  "ListCloudVmFilesResponse",
+  "ListCloudVmsRequest",
+  "ListCloudVmsResponse",
   "ListDevicesRequest",
   "ListDevicesResponse",
   "ListMachinesRequest",
@@ -1991,12 +2836,16 @@ export const OPENAPI_SCHEMA_NAMES = [
   "McpJsonRpcError",
   "ModelCapabilities",
   "ModelSummary",
+  "PauseCloudVmRequest",
+  "PauseCloudVmResponse",
   "PluginPartCount",
   "PluginSummary",
   "PluginTab",
   "PluginUsageQuota",
   "PollDeviceRelayRequest",
   "PollDeviceRelayResponse",
+  "PutBrandThemeRequest",
+  "PutBrandThemeResponse",
   "PutVaultPublicKeyRequest",
   "PutVaultPublicKeyResponse",
   "PutVaultRecordRequest",
@@ -2005,6 +2854,9 @@ export const OPENAPI_SCHEMA_NAMES = [
   "QueryRagRequest",
   "QueryRagResponse",
   "QuerySnapshot",
+  "RebuildCloudVmRequest",
+  "RebuildCloudVmRequestBody",
+  "RebuildCloudVmResponse",
   "RegisterMachineRequest",
   "RegisterMachineResponse",
   "RerankRequest",
@@ -2014,13 +2866,26 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ResponseFormat",
   "ResponseOutputItem",
   "ResponseUsage",
+  "RunBotDuplexVoiceRequest",
+  "RunBotDuplexVoiceResponse",
+  "RunCloudVmTerminalRequest",
+  "RunCloudVmTerminalRequestBody",
+  "RunCloudVmTerminalResponse",
   "SealedBenchmarkReport",
+  "SendCloudVmInputRequest",
+  "SendCloudVmInputRequestBody",
+  "SendCloudVmInputResponse",
   "SharingDisposition",
   "SharingLabel",
   "StoredObservation",
   "StreamOptions",
   "SubmitFeedbackRequest",
   "SubmitFeedbackResponse",
+  "SyncCloudVmVaultRequest",
+  "SyncCloudVmVaultRequestBody",
+  "SyncCloudVmVaultResponse",
+  "SynthesizeBotSpeechRequest",
+  "SynthesizeBotSpeechResponse",
   "TokenUsage",
   "UnitVersionRef",
   "UploadDocumentRequest",
@@ -2029,6 +2894,9 @@ export const OPENAPI_SCHEMA_NAMES = [
   "VaultPublicIdentity",
   "VaultRecord",
   "VaultRecordSummary",
+  "WakeCloudVmRequest",
+  "WakeCloudVmResponse",
+  "WorkspaceFileEntry",
 ] as const;
 
 export type OpenApiSchemaName = (typeof OPENAPI_SCHEMA_NAMES)[number];

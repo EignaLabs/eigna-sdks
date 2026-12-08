@@ -32,26 +32,35 @@ def _to_snake(name: str) -> str:
 
 
 class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
-    def test_covers_all_143_schemas_and_11_proto_files(self) -> None:
+    def test_covers_all_205_schemas_and_14_proto_files(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
             )
         )
         spec_schemas = tuple(sorted(openapi["components"]["schemas"].keys()))
-        self.assertEqual(len(spec_schemas), 143)
+        self.assertEqual(len(spec_schemas), 205)
         self.assertEqual(rest_models.OPENAPI_SCHEMA_NAMES, spec_schemas)
 
         proto_files = sorted(
             f"eigna/v1/{p.name}"
             for p in (CONTRACTS_DIR / "proto" / "eigna" / "v1").glob("*.proto")
         )
-        self.assertEqual(len(proto_files), 11)
+        self.assertEqual(len(proto_files), 14)
         self.assertEqual(list(proto_models.PROTO_FILES), proto_files)
-        self.assertGreater(len(proto_models.PROTO_MESSAGE_NAMES), 100)
-        self.assertGreater(len(proto_models.PROTO_ENUM_NAMES), 10)
+        self.assertGreater(len(proto_models.PROTO_MESSAGE_NAMES), 180)
+        self.assertGreater(len(proto_models.PROTO_ENUM_NAMES), 15)
 
-    def test_covers_and_mock_invokes_all_41_rest_operations_sync(self) -> None:
+        vault_sync = proto_models.SyncCloudVmVaultRequest(
+            bot_id="bot-ops-1",
+            secrets={"API_KEY": "synthetic"},
+        )
+        self.assertEqual(
+            vault_sync.to_dict(),
+            {"bot_id": "bot-ops-1", "secrets": {"API_KEY": "synthetic"}},
+        )
+
+    def test_covers_and_mock_invokes_all_65_rest_operations_sync(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
@@ -71,8 +80,34 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                         )
                     )
 
-        self.assertEqual(len(spec_ops), 41)
-        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 41)
+        self.assertEqual(len(spec_ops), 65)
+        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 65)
+        for required_op in (
+            "generateBotAvatar",
+            "listBotVoices",
+            "cloneBotVoice",
+            "synthesizeBotSpeech",
+            "runBotDuplexVoice",
+            "listCloudVms",
+            "createCloudVm",
+            "wakeCloudVm",
+            "pauseCloudVm",
+            "execCloudVm",
+            "getCloudVmScreen",
+            "sendCloudVmInput",
+            "runCloudVmTerminal",
+            "listCloudVmFiles",
+            "clearCloudVmFiles",
+            "syncCloudVmVault",
+            "rebuildCloudVm",
+            "deleteCloudVm",
+            "getBrandTheme",
+            "putBrandTheme",
+            "getCloudBillingCatalog",
+            "createCloudCheckout",
+            "getCloudCheckoutStatus",
+        ):
+            self.assertIn(required_op, OPENAPI_OPERATION_SPECS)
         missing = [op_id for op_id, _, _, _ in spec_ops if op_id not in OPENAPI_OPERATION_SPECS]
         self.assertEqual(missing, [])
 
@@ -121,9 +156,9 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             if has_body:
                 self.assertEqual(json.loads(req_body.decode("utf-8")), {"sample": op_id})
 
-        self.assertEqual(len(recorded), 41)
+        self.assertEqual(len(recorded), 65)
 
-    async def test_covers_and_mock_invokes_all_41_rest_operations_async(self) -> None:
+    async def test_covers_and_mock_invokes_all_65_rest_operations_async(self) -> None:
         recorded: list[str] = []
 
         async def fake_async_transport(
@@ -146,7 +181,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertTrue(res["ok"])
 
-        self.assertEqual(len(recorded), 41)
+        self.assertEqual(len(recorded), 65)
 
     async def test_covers_and_mock_subscribes_all_15_asyncapi_channels(self) -> None:
         asyncapi = json.loads(

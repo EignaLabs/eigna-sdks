@@ -610,6 +610,19 @@ def _parse_proto_file(
             continue
 
         in_oneof = bool(stack and stack[-1][0] == "oneof")
+        m_map = re.match(
+            r"^map<\s*([A-Za-z0-9_]+)\s*,\s*([A-Za-z0-9_.]+)\s*>\s+(\w+)\s*=\s*\d+\s*(?:\[[^\]]*\])?\s*;$",
+            line,
+        )
+        if m_map:
+            ktype = PROTO_SCALAR_MAP.get(m_map.group(1), ("str", '""'))[0]
+            vraw = m_map.group(2).split(".")[-1]
+            vtype = PROTO_SCALAR_MAP.get(vraw, (vraw, "None"))[0]
+            msg_fields[enclosing_msg].append(
+                (m_map.group(3), f"dict[{ktype}, {vtype}]", False, False)
+            )
+            continue
+
         m_field = re.match(
             r"^(optional\s+|repeated\s+)?([A-Za-z0-9_.]+)\s+(\w+)\s*=\s*\d+\s*(?:\[[^\]]*\])?\s*;$",
             line,
@@ -693,7 +706,9 @@ def generate_proto_models() -> tuple[int, int, int]:
                 wire_map[safe] = fname
             scalar = PROTO_SCALAR_MAP.get(ftype)
             py_base = scalar[0] if scalar else ftype
-            if is_rep:
+            if ftype.startswith("dict["):
+                out.append(f"    {safe}: {ftype} = field(default_factory=dict)")
+            elif is_rep:
                 out.append(f"    {safe}: list[{py_base}] = field(default_factory=list)")
             elif is_opt and ftype not in enum_names:
                 out.append(f"    {safe}: {py_base} | None = None")

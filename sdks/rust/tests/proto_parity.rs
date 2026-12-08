@@ -336,3 +336,95 @@ fn parity_audio_transcription_response() {
     assert_eq!(msg_view.remaining_free_seconds, Some(1791));
     assert_eq!(msg_view.to_owned_message().expect("to_owned_message"), resp);
 }
+
+#[test]
+fn parity_bot_voice_cloud_vm_theme_and_billing() {
+    let avatar = proto::GenerateBotAvatarRequest {
+        prompt: "Minimalist obsidian emblem".into(),
+        ..Default::default()
+    };
+    let avatar_wire = roundtrip_binary_and_json(&avatar);
+    let avatar_view =
+        view::GenerateBotAvatarRequestView::decode_view(&avatar_wire).expect("avatar view");
+    assert_borrowed_from_wire(avatar_view.prompt, &avatar_wire, "avatar.prompt");
+    assert_eq!(
+        avatar_view.to_owned_message().expect("to_owned_message"),
+        avatar
+    );
+
+    let duplex = proto::RunBotDuplexVoiceRequest {
+        bot_name: Some("Ops Bot".into()),
+        voice_id: Some("eigna-aria".into()),
+        language: Some("en".into()),
+        messages: vec![proto::DuplexVoiceMessage {
+            role: "user".into(),
+            content: "Check cluster health.".into(),
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let duplex_wire = roundtrip_binary_and_json(&duplex);
+    let duplex_view =
+        view::RunBotDuplexVoiceRequestView::decode_view(&duplex_wire).expect("duplex view");
+    assert_borrowed_from_wire(
+        duplex_view.messages[0].content,
+        &duplex_wire,
+        "duplex.messages[0].content",
+    );
+    assert_eq!(
+        duplex_view.to_owned_message().expect("to_owned_message"),
+        duplex
+    );
+
+    let mut vault_sync = proto::SyncCloudVmVaultRequest {
+        bot_id: "bot-ops-1".into(),
+        ..Default::default()
+    };
+    vault_sync
+        .secrets
+        .insert("API_TOKEN".to_string(), "synthetic-secret".to_string());
+    let vault_wire = roundtrip_binary_and_json(&vault_sync);
+    let vault_view =
+        view::SyncCloudVmVaultRequestView::decode_view(&vault_wire).expect("vault view");
+    assert_borrowed_from_wire(vault_view.bot_id, &vault_wire, "vault.bot_id");
+    assert_eq!(
+        vault_view.secrets.get("API_TOKEN"),
+        Some(&"synthetic-secret")
+    );
+    assert_eq!(
+        vault_view.to_owned_message().expect("to_owned_message"),
+        vault_sync
+    );
+
+    let theme = proto::PutBrandThemeRequest {
+        theme: MessageField::some(proto::BrandThemePalette {
+            primary: "#0F3D2E".into(),
+            accent: "#B08D57".into(),
+            bg: "#F6F2EA".into(),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let theme_wire = roundtrip_binary_and_json(&theme);
+    let theme_view = view::PutBrandThemeRequestView::decode_view(&theme_wire).expect("theme view");
+    assert_borrowed_from_wire(theme_view.theme.primary, &theme_wire, "theme.primary");
+    assert_eq!(
+        theme_view.to_owned_message().expect("to_owned_message"),
+        theme
+    );
+
+    let checkout = proto::CreateCloudCheckoutRequest {
+        plan: "pro".into(),
+        email: Some("buyer@example.com".into()),
+        company_name: Some("Acme".into()),
+        ..Default::default()
+    };
+    let checkout_wire = roundtrip_binary_and_json(&checkout);
+    let checkout_view =
+        view::CreateCloudCheckoutRequestView::decode_view(&checkout_wire).expect("checkout view");
+    assert_borrowed_from_wire(checkout_view.plan, &checkout_wire, "checkout.plan");
+    assert_eq!(
+        checkout_view.to_owned_message().expect("to_owned_message"),
+        checkout
+    );
+}

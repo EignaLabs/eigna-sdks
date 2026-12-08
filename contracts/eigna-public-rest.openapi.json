@@ -21,6 +21,15 @@
       "name": "Audio & Media"
     },
     {
+      "name": "Billing"
+    },
+    {
+      "name": "Bots & Voice"
+    },
+    {
+      "name": "Cloud VMs"
+    },
+    {
       "name": "Collector & Auto-Learning"
     },
     {
@@ -46,6 +55,9 @@
     },
     {
       "name": "RAG & Documents"
+    },
+    {
+      "name": "Settings"
     },
     {
       "name": "Zero-Knowledge Vault"
@@ -467,6 +479,546 @@
         ]
       }
     },
+    "/v1/billing/cloud/catalog": {
+      "get": {
+        "operationId": "getCloudBillingCatalog",
+        "summary": "Get Cloud billing catalog",
+        "description": "Returns the public EUR flat-bill Cloud subscription plans, operational caps, and monthly add-on pricing.",
+        "tags": [
+          "Billing"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCloudBillingCatalogResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/cloud/checkout": {
+      "post": {
+        "operationId": "createCloudCheckout",
+        "summary": "Create Cloud subscription checkout",
+        "description": "Creates a hosted subscription checkout session for a Cloud tier; binds to the organization when authenticated or starts self-serve guest checkout otherwise.",
+        "tags": [
+          "Billing"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateCloudCheckoutResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCloudCheckoutRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/billing/cloud/checkout/status": {
+      "get": {
+        "operationId": "getCloudCheckoutStatus",
+        "summary": "Get Cloud checkout status",
+        "description": "Verifies server-side checkout session completion and returns subscription activation and workspace admission status.",
+        "tags": [
+          "Billing"
+        ],
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCloudCheckoutStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Checkout session identifier returned by POST /v1/billing/cloud/checkout."
+          }
+        ]
+      }
+    },
+    "/v1/bots/avatar": {
+      "post": {
+        "operationId": "generateBotAvatar",
+        "summary": "Generate bot avatar",
+        "description": "Generates a square dark studio PNG avatar image for a bot from a short text prompt.",
+        "tags": [
+          "Bots & Voice"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateBotAvatarResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateBotAvatarRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bots/voice/duplex": {
+      "post": {
+        "operationId": "runBotDuplexVoice",
+        "summary": "Run duplex voice turn",
+        "description": "Generates a concise spoken reply and synthesizes WAV audio in one full-duplex bot voice turn.",
+        "tags": [
+          "Bots & Voice"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunBotDuplexVoiceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunBotDuplexVoiceRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bots/voice/speech": {
+      "post": {
+        "operationId": "synthesizeBotSpeech",
+        "summary": "Synthesize bot speech",
+        "description": "Converts plain text into base64-encoded WAV speech using a built-in or organization-authorized voice.",
+        "tags": [
+          "Bots & Voice"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SynthesizeBotSpeechResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SynthesizeBotSpeechRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bots/voices": {
+      "get": {
+        "operationId": "listBotVoices",
+        "summary": "List bot voices",
+        "description": "Lists built-in Eigna studio voices together with cloned voices strictly isolated to the authenticated organization.",
+        "tags": [
+          "Bots & Voice"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListBotVoicesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/bots/voices/clone": {
+      "post": {
+        "operationId": "cloneBotVoice",
+        "summary": "Clone bot voice",
+        "description": "Creates a zero-shot cloned voice scoped with a deterministic organization prefix from a reference audio sample.",
+        "tags": [
+          "Bots & Voice"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Resource created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CloneBotVoiceResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CloneBotVoiceRequest"
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/capabilities": {
       "get": {
         "operationId": "getCapabilities",
@@ -621,6 +1173,1212 @@
             }
           }
         }
+      }
+    },
+    "/v1/cloud-vms": {
+      "get": {
+        "operationId": "listCloudVms",
+        "summary": "List Cloud microVMs",
+        "description": "Lists isolated per-bot Cloud microVMs belonging strictly to the authenticated organization.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCloudVmsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createCloudVm",
+        "summary": "Create Cloud microVM",
+        "description": "Provisions one dedicated isolated Cloud microVM for a bot (idempotent if already provisioned) subject to plan quotas.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Resource created.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateCloudVmResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCloudVmRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cloud-vms/{bot_id}": {
+      "delete": {
+        "operationId": "deleteCloudVm",
+        "summary": "Delete Cloud microVM",
+        "description": "Destroys a bot's isolated Cloud microVM and removes its allocation record.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DeleteCloudVmResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ]
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/exec": {
+      "post": {
+        "operationId": "execCloudVm",
+        "summary": "Execute command in Cloud microVM",
+        "description": "Executes an argv command inside a bot's isolated Cloud microVM with synced vault environment variables.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExecCloudVmResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ExecCloudVmRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/files": {
+      "get": {
+        "operationId": "listCloudVmFiles",
+        "summary": "List Cloud microVM workspace files",
+        "description": "Lists files and directories within the isolated workspace of a bot's Cloud microVM.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCloudVmFilesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          },
+          {
+            "name": "path",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional relative workspace subdirectory path without traversal segments."
+          }
+        ]
+      },
+      "delete": {
+        "operationId": "clearCloudVmFiles",
+        "summary": "Clear Cloud microVM workspace files",
+        "description": "Permanently clears all files from the workspace directory inside a bot's isolated Cloud microVM.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ClearCloudVmFilesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ]
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/input": {
+      "post": {
+        "operationId": "sendCloudVmInput",
+        "summary": "Send Cloud microVM input",
+        "description": "Dispatches pointer, keyboard, scroll, or navigation input to a Cloud microVM and returns the updated screen capture.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SendCloudVmInputResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendCloudVmInputRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/pause": {
+      "post": {
+        "operationId": "pauseCloudVm",
+        "summary": "Pause Cloud microVM",
+        "description": "Suspends an awake per-bot Cloud microVM to conserve monthly compute hours while preserving state.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PauseCloudVmResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ]
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/rebuild": {
+      "post": {
+        "operationId": "rebuildCloudVm",
+        "summary": "Rebuild Cloud microVM",
+        "description": "Replaces a bot's Cloud microVM with a freshly provisioned isolated microVM instance.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RebuildCloudVmResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RebuildCloudVmRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/screen": {
+      "get": {
+        "operationId": "getCloudVmScreen",
+        "summary": "Capture Cloud microVM screen",
+        "description": "Captures a base64 PNG desktop screenshot along with browser, terminal, and workspace status from a Cloud microVM.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetCloudVmScreenResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ]
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/terminal": {
+      "post": {
+        "operationId": "runCloudVmTerminal",
+        "summary": "Run Cloud microVM terminal command",
+        "description": "Runs a shell command inside a Cloud microVM workspace terminal with synced vault environment variables.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunCloudVmTerminalResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunCloudVmTerminalRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/vault": {
+      "put": {
+        "operationId": "syncCloudVmVault",
+        "summary": "Sync Cloud microVM vault secrets",
+        "description": "Replaces the isolated environment secret map mounted inside a bot's Cloud microVM without logging values.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SyncCloudVmVaultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SyncCloudVmVaultRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/wake": {
+      "post": {
+        "operationId": "wakeCloudVm",
+        "summary": "Wake Cloud microVM",
+        "description": "Wakes a sleeping per-bot Cloud microVM so it is ready for interactive desktop and command execution.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WakeCloudVmResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ]
       }
     },
     "/v1/collector/bucket": {
@@ -2229,7 +3987,7 @@
       "post": {
         "operationId": "createImageGeneration",
         "summary": "Generate image",
-        "description": "Generates a 1024x1024 PNG image encoded as b64_json without logging prompt contents.",
+        "description": "Generates a PNG image encoded as b64_json without logging prompt contents.",
         "tags": [
           "Audio & Media"
         ],
@@ -2801,6 +4559,158 @@
             "application/json": {
               "schema": {
                 "$ref": "#/components/schemas/CreateResponseRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/settings/theme": {
+      "get": {
+        "operationId": "getBrandTheme",
+        "summary": "Get organization brand theme",
+        "description": "Returns the saved three-color brand palette for the authenticated organization session.",
+        "tags": [
+          "Settings"
+        ],
+        "security": [
+          {
+            "SessionCookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetBrandThemeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "operationId": "putBrandTheme",
+        "summary": "Update organization brand theme",
+        "description": "Persists or clears the organization brand theme palette using optimistic concurrency (returns 409 on conflict).",
+        "tags": [
+          "Settings"
+        ],
+        "security": [
+          {
+            "SessionCookieAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PutBrandThemeResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "State conflict or unmet precondition.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutBrandThemeRequest"
               }
             }
           }
@@ -3381,7 +5291,7 @@
       "post": {
         "operationId": "createVideoGeneration",
         "summary": "Generate video",
-        "description": "Generates a short 832x480 MP4 clip encoded as b64_json without logging prompt contents.",
+        "description": "Generates an MP4 video clip encoded as b64_json (200 completed or 202 queued) without logging prompt contents.",
         "tags": [
           "Audio & Media"
         ],
@@ -3446,7 +5356,7 @@
           }
         },
         "requestBody": {
-          "required": true,
+          "required": false,
           "content": {
             "application/json": {
               "schema": {
@@ -3455,6 +5365,106 @@
             }
           }
         }
+      }
+    },
+    "/v1/videos/{id}": {
+      "get": {
+        "operationId": "getVideoGeneration",
+        "summary": "Get video generation status",
+        "description": "Returns the current status, progress, or completed MP4 clip for a video generation job.",
+        "tags": [
+          "Audio & Media"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetVideoGenerationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Video job identifier returned by POST /v1/videos."
+          },
+          {
+            "name": "model",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional public media model identifier (defaults to media)."
+          }
+        ]
       }
     }
   },
@@ -3595,6 +5605,64 @@
           "paid_subscription"
         ],
         "description": "Billing tier applied to metered speech transcription usage."
+      },
+      "BotVoiceSummary": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Authorized voice identifier (built-in or organization-scoped cloned voice)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable display name for the voice."
+          },
+          "origin": {
+            "type": "string",
+            "description": "Voice origin: builtin or cloned."
+          },
+          "language": {
+            "type": "string",
+            "description": "Primary spoken language label."
+          },
+          "description": {
+            "type": "string",
+            "description": "Short descriptive summary of the voice tone."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "origin",
+          "language",
+          "description"
+        ],
+        "description": "Voice profile entry returned by GET /v1/bots/voices."
+      },
+      "BrandThemePalette": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "primary": {
+            "type": "string",
+            "description": "Primary brand color in #RRGGBB hexadecimal notation."
+          },
+          "accent": {
+            "type": "string",
+            "description": "Accent highlight color in #RRGGBB hexadecimal notation."
+          },
+          "bg": {
+            "type": "string",
+            "description": "Surface background color in #RRGGBB hexadecimal notation."
+          }
+        },
+        "required": [
+          "primary",
+          "accent",
+          "bg"
+        ],
+        "description": "Three-color hex brand theme palette (#RRGGBB) applied to an organization workspace."
       },
       "BucketItem": {
         "type": "object",
@@ -3998,6 +6066,332 @@
         ],
         "description": "Function call payload emitted by an assistant message during tool invocation."
       },
+      "ClearCloudVmFilesRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters for DELETE /v1/cloud-vms/{bot_id}/files."
+      },
+      "ClearCloudVmFilesResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "True when the workspace directory wipe succeeded."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier whose Cloud microVM workspace was cleared."
+          },
+          "cleared": {
+            "type": "boolean",
+            "description": "True confirming workspace files were removed."
+          }
+        },
+        "required": [
+          "ok",
+          "bot_id",
+          "cleared"
+        ],
+        "description": "Response body for DELETE /v1/cloud-vms/{bot_id}/files."
+      },
+      "CloneBotVoiceRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Human-readable voice label (1 to 64 characters)."
+          },
+          "audio_b64": {
+            "type": "string",
+            "description": "Base64-encoded reference audio clip or audio data URI (1 KiB to 8 MiB decoded)."
+          },
+          "ref_text": {
+            "type": "string",
+            "description": "Optional transcript matching the reference audio clip (up to 1000 characters)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Optional language hint (up to 32 characters)."
+          }
+        },
+        "required": [
+          "name",
+          "audio_b64"
+        ],
+        "description": "Request body for POST /v1/bots/voices/clone."
+      },
+      "CloneBotVoiceResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Deterministic organization-scoped cloned voice identifier."
+          },
+          "name": {
+            "type": "string",
+            "description": "Stored display name for the cloned voice."
+          },
+          "origin": {
+            "type": "string",
+            "description": "Voice origin discriminator: cloned."
+          },
+          "language": {
+            "type": "string",
+            "description": "Assigned language label for the cloned voice."
+          },
+          "voice_engine": {
+            "type": "string",
+            "description": "Public speech synthesis engine identifier."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "origin",
+          "language",
+          "voice_engine"
+        ],
+        "description": "Response body for POST /v1/bots/voices/clone."
+      },
+      "CloudBillingAddon": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "addon": {
+            "type": "string",
+            "description": "Stable add-on slug such as dedicated_gpu_80gb, dedicated_gpu_141gb, or extra_bot_vm."
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable add-on display name."
+          },
+          "price_eur_cents": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Monthly price in EUR cents excluding VAT."
+          },
+          "excl_vat": {
+            "type": "boolean",
+            "description": "True when the price excludes VAT."
+          },
+          "billing_interval": {
+            "type": "string",
+            "description": "Recurring billing interval (month)."
+          },
+          "checkout_available": {
+            "type": "boolean",
+            "description": "True when checkout is configured for this add-on."
+          }
+        },
+        "required": [
+          "addon",
+          "display_name",
+          "price_eur_cents",
+          "excl_vat",
+          "billing_interval",
+          "checkout_available"
+        ],
+        "description": "Optional monthly infrastructure add-on entry returned by GET /v1/billing/cloud/catalog."
+      },
+      "CloudBillingPlan": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "type": "string",
+            "description": "Stable plan slug such as pro, enterprise_s, enterprise_m, enterprise_l, or enterprise_xl."
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable plan display name."
+          },
+          "price_eur_cents": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Monthly flat-bill price in EUR cents excluding VAT when self-serve pricing applies."
+          },
+          "excl_vat": {
+            "type": "boolean",
+            "description": "True when prices exclude VAT."
+          },
+          "custom_pricing": {
+            "type": "boolean",
+            "description": "True when the plan uses custom enterprise sales pricing."
+          },
+          "checkout_available": {
+            "type": "boolean",
+            "description": "True when self-serve checkout is currently configured and enabled for this plan."
+          },
+          "limits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudPlanLimits"
+              }
+            ],
+            "description": "Plan quota and concurrency limits."
+          }
+        },
+        "required": [
+          "plan",
+          "display_name",
+          "excl_vat",
+          "custom_pricing",
+          "checkout_available",
+          "limits"
+        ],
+        "description": "Public subscription plan entry returned by GET /v1/billing/cloud/catalog."
+      },
+      "CloudPlanLimits": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "max_cloud_vms": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Maximum simultaneous isolated per-bot Cloud microVMs."
+          },
+          "monthly_vm_hours_cap": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Monthly active Cloud microVM compute hour cap."
+          },
+          "sustained_concurrency": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Sustained concurrent inference request limit."
+          },
+          "burst_concurrency": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Short-window burst concurrent inference request limit."
+          },
+          "rpm_cap": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Maximum inference requests per minute."
+          },
+          "monthly_training_gpu_hours_cap": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Monthly specialist training GPU hour cap."
+          },
+          "price_eur_cents": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Monthly flat-bill price in EUR cents excluding VAT, or omitted for custom enterprise pricing."
+          },
+          "excl_vat": {
+            "type": "boolean",
+            "description": "True when listed amounts exclude VAT."
+          },
+          "allow_included_dedicated_48gb": {
+            "type": "boolean",
+            "description": "True when an included dedicated 48 GB GPU allocation is permitted on the tier."
+          }
+        },
+        "required": [
+          "max_cloud_vms",
+          "monthly_vm_hours_cap",
+          "sustained_concurrency",
+          "burst_concurrency",
+          "rpm_cap",
+          "monthly_training_gpu_hours_cap",
+          "excl_vat",
+          "allow_included_dedicated_48gb"
+        ],
+        "description": "Operational capacity and quota limits included in a Cloud subscription tier."
+      },
+      "CloudVm": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vm_id": {
+            "type": "string",
+            "description": "Opaque Eigna microVM identifier."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier bound to this isolated microVM (1 microVM per bot)."
+          },
+          "region": {
+            "type": "string",
+            "description": "Public geography code such as ch or eu."
+          },
+          "runtime": {
+            "type": "string",
+            "description": "Runtime isolation class (isolated_microvm)."
+          },
+          "power_state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVmPowerState"
+              }
+            ],
+            "description": "Current power lifecycle state."
+          },
+          "idle_auto_pause_secs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Idle timeout in seconds before the microVM automatically pauses."
+          },
+          "last_activity_at": {
+            "type": "string",
+            "description": "RFC-3339 timestamp of the last recorded microVM activity."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "RFC-3339 creation timestamp."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 last update timestamp."
+          }
+        },
+        "required": [
+          "vm_id",
+          "bot_id",
+          "region",
+          "runtime",
+          "power_state",
+          "idle_auto_pause_secs",
+          "last_activity_at",
+          "created_at",
+          "updated_at"
+        ],
+        "description": "Sanitized public view of an isolated per-bot Cloud microVM."
+      },
+      "CloudVmPowerState": {
+        "type": "string",
+        "enum": [
+          "provisioning",
+          "awake",
+          "sleeping",
+          "stopped",
+          "error"
+        ],
+        "description": "Power lifecycle state of an isolated per-bot Cloud microVM."
+      },
       "CollectedUnit": {
         "type": "object",
         "additionalProperties": false,
@@ -4381,6 +6775,167 @@
         ],
         "description": "Response body for non-streaming POST /v1/chat/completions."
       },
+      "CreateCloudCheckoutRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "plan": {
+            "type": "string",
+            "description": "Self-serve plan slug: pro, enterprise_s, enterprise_m, or enterprise_l."
+          },
+          "email": {
+            "type": "string",
+            "description": "Optional customer email for self-serve guest checkout."
+          },
+          "company_name": {
+            "type": "string",
+            "description": "Optional company name (up to 128 characters) for guest workspace provisioning."
+          },
+          "success_url": {
+            "type": "string",
+            "description": "Optional same-origin redirect URL after successful checkout completion."
+          },
+          "cancel_url": {
+            "type": "string",
+            "description": "Optional same-origin redirect URL if the customer cancels checkout."
+          }
+        },
+        "required": [
+          "plan"
+        ],
+        "description": "Request body for POST /v1/billing/cloud/checkout."
+      },
+      "CreateCloudCheckoutResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "checkout_url": {
+            "type": "string",
+            "description": "Hosted subscription checkout URL to redirect the customer to."
+          },
+          "session_id": {
+            "type": "string",
+            "description": "Opaque checkout session identifier used to poll completion status."
+          },
+          "plan": {
+            "type": "string",
+            "description": "Selected subscription plan slug."
+          },
+          "amount_eur_cents": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Monthly flat-bill amount in EUR cents excluding VAT."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO-4217 currency code (eur)."
+          },
+          "excl_vat": {
+            "type": "boolean",
+            "description": "True indicating the amount excludes VAT."
+          }
+        },
+        "required": [
+          "checkout_url",
+          "session_id",
+          "plan",
+          "amount_eur_cents",
+          "currency",
+          "excl_vat"
+        ],
+        "description": "Response body for POST /v1/billing/cloud/checkout."
+      },
+      "CreateCloudVmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier to bind to the dedicated Cloud microVM."
+          },
+          "bot_name": {
+            "type": "string",
+            "description": "Optional human-readable bot name (up to 120 characters)."
+          },
+          "idle_auto_pause_secs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Optional idle auto-pause duration in seconds (30 to 86400; clamped by plan policy)."
+          },
+          "model_kind": {
+            "type": "string",
+            "description": "Optional model vertical kind used for policy validation."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "Optional model identifier used for policy validation."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Request body for POST /v1/cloud-vms."
+      },
+      "CreateCloudVmResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vm_id": {
+            "type": "string",
+            "description": "Opaque Eigna microVM identifier."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier bound to this microVM."
+          },
+          "region": {
+            "type": "string",
+            "description": "Public geography code such as ch or eu."
+          },
+          "runtime": {
+            "type": "string",
+            "description": "Runtime isolation class (isolated_microvm)."
+          },
+          "power_state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVmPowerState"
+              }
+            ],
+            "description": "Current power lifecycle state."
+          },
+          "idle_auto_pause_secs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Idle timeout in seconds before automatic pause."
+          },
+          "last_activity_at": {
+            "type": "string",
+            "description": "RFC-3339 timestamp of the last recorded microVM activity."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "RFC-3339 creation timestamp."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 last update timestamp."
+          }
+        },
+        "required": [
+          "vm_id",
+          "bot_id",
+          "region",
+          "runtime",
+          "power_state",
+          "idle_auto_pause_secs",
+          "last_activity_at",
+          "created_at",
+          "updated_at"
+        ],
+        "description": "Response body for POST /v1/cloud-vms (201 Created or 200 OK if already provisioned)."
+      },
       "CreateEmbeddingRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -4447,7 +7002,7 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Public media model identifier (media)."
+            "description": "Public media model identifier (defaults to media)."
           },
           "prompt": {
             "type": "string",
@@ -4455,7 +7010,7 @@
           },
           "size": {
             "type": "string",
-            "description": "Output resolution; currently \"1024x1024\"."
+            "description": "Output resolution: 1024x1024, 768x768, 1024x1792, 1792x1024, 720x1280, or 1280x720 (defaults to 1024x1024)."
           },
           "n": {
             "type": "integer",
@@ -4469,7 +7024,6 @@
           }
         },
         "required": [
-          "model",
           "prompt"
         ],
         "description": "Request body for POST /v1/images/generations."
@@ -4657,31 +7211,47 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "Public media model identifier (media)."
+            "description": "Public media model identifier (defaults to media)."
           },
           "prompt": {
             "type": "string",
-            "description": "Video prompt up to 2000 characters."
+            "description": "Video prompt up to 2000 characters (optional when reference_video_b64 is supplied)."
           },
           "size": {
             "type": "string",
-            "description": "Output resolution; currently \"832x480\"."
+            "description": "Output resolution: 832x480, 480x832, 1280x720, 720x1280, 1024x1024, or 768x768 (defaults to 832x480)."
           },
           "seconds": {
             "type": "integer",
             "format": "int32",
             "minimum": 0,
-            "description": "Clip duration in seconds; currently 1."
+            "description": "Clip duration in seconds (1 to 10; defaults to 3)."
           },
           "response_format": {
             "type": "string",
             "description": "Response encoding format; currently \"b64_json\"."
+          },
+          "reference_image_b64": {
+            "type": "string",
+            "description": "Optional base64-encoded reference image for image-to-video or character reference (up to 8 MB)."
+          },
+          "reference_video_b64": {
+            "type": "string",
+            "description": "Optional base64-encoded driving video (MP4/MOV or WebM/MKV, up to 32 MiB decoded)."
+          },
+          "mode": {
+            "type": "string",
+            "description": "Optional generation mode: auto, t2v, i2v, animate, or replace."
+          },
+          "consent_confirmed": {
+            "type": "boolean",
+            "description": "Explicit performer consent confirmation required for animate, replace, or reference_video_b64 requests."
+          },
+          "keep_audio": {
+            "type": "boolean",
+            "description": "Preserve driving video audio track in animate and replace modes (defaults to true)."
           }
         },
-        "required": [
-          "model",
-          "prompt"
-        ],
         "description": "Request body for POST /v1/videos."
       },
       "CreateVideoGenerationResponse": {
@@ -4698,7 +7268,7 @@
           },
           "status": {
             "type": "string",
-            "description": "Completion status: completed."
+            "description": "Job status: queued, in_progress, or completed."
           },
           "seconds": {
             "type": "integer",
@@ -4708,11 +7278,21 @@
           },
           "size": {
             "type": "string",
-            "description": "Rendered video resolution (832x480)."
+            "description": "Rendered video resolution."
           },
           "b64_json": {
             "type": "string",
-            "description": "Base64-encoded MP4 video bytes."
+            "description": "Base64-encoded MP4 video bytes when status is completed."
+          },
+          "progress": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Completion percentage from 0 to 100 when queued or in progress."
+          },
+          "model": {
+            "type": "string",
+            "description": "Public media model identifier that handled the request."
           }
         },
         "required": [
@@ -4720,10 +7300,47 @@
           "object",
           "status",
           "seconds",
-          "size",
-          "b64_json"
+          "size"
         ],
-        "description": "Response body for POST /v1/videos."
+        "description": "Response body for POST /v1/videos (200 completed or 202 queued/in_progress)."
+      },
+      "DeleteCloudVmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters for DELETE /v1/cloud-vms/{bot_id}."
+      },
+      "DeleteCloudVmResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "description": "True when the Cloud microVM was permanently destroyed."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier whose microVM was deleted."
+          },
+          "vm_id": {
+            "type": "string",
+            "description": "Opaque identifier of the deleted microVM."
+          }
+        },
+        "required": [
+          "deleted",
+          "bot_id",
+          "vm_id"
+        ],
+        "description": "Response body for DELETE /v1/cloud-vms/{bot_id}."
       },
       "DeleteDeviceRequest": {
         "type": "object",
@@ -5017,6 +7634,25 @@
           "pq_relay"
         ],
         "description": "Ordered peer-to-peer or fallback transport available for reaching a device."
+      },
+      "DuplexVoiceMessage": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "role": {
+            "type": "string",
+            "description": "Speaker role: user or assistant."
+          },
+          "content": {
+            "type": "string",
+            "description": "Spoken turn text (1 to 4000 characters)."
+          }
+        },
+        "required": [
+          "role",
+          "content"
+        ],
+        "description": "Conversation message supplied to POST /v1/bots/voice/duplex."
       },
       "EmbeddingItem": {
         "type": "object",
@@ -5362,6 +7998,85 @@
         ],
         "description": "Response body for POST /v1/auto-learning/evaluate."
       },
+      "ExecCloudVmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Command argv tokens to execute inside the isolated microVM (1 to 64 arguments)."
+          },
+          "timeout_secs": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Optional execution timeout in seconds (1 to 30; defaults to 15)."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/exec."
+      },
+      "ExecCloudVmRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Command argv tokens to execute inside the isolated microVM (1 to 64 arguments)."
+          },
+          "timeout_secs": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Optional execution timeout in seconds (1 to 30; defaults to 15)."
+          }
+        },
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/exec."
+      },
+      "ExecCloudVmResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "exit_code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Process exit code."
+          },
+          "stdout": {
+            "type": "string",
+            "description": "Sanitized standard output (bounded UTF-8)."
+          },
+          "stderr": {
+            "type": "string",
+            "description": "Sanitized standard error (bounded UTF-8)."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Execution duration in milliseconds."
+          }
+        },
+        "required": [
+          "exit_code",
+          "stdout",
+          "stderr",
+          "duration_ms"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/exec."
+      },
       "ExpertSummary": {
         "type": "object",
         "additionalProperties": false,
@@ -5406,6 +8121,44 @@
           "dislike"
         ],
         "description": "Binary rating recorded for completion feedback."
+      },
+      "GenerateBotAvatarRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "description": "Visual description of the bot avatar emblem (1 to 300 characters)."
+          }
+        },
+        "required": [
+          "prompt"
+        ],
+        "description": "Request body for POST /v1/bots/avatar."
+      },
+      "GenerateBotAvatarResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "image_b64": {
+            "type": "string",
+            "description": "Base64-encoded square PNG avatar bytes."
+          },
+          "mime_type": {
+            "type": "string",
+            "description": "Output image media type (image/png)."
+          },
+          "model": {
+            "type": "string",
+            "description": "Public Eigna media model identifier that rendered the avatar."
+          }
+        },
+        "required": [
+          "image_b64",
+          "mime_type",
+          "model"
+        ],
+        "description": "Response body for POST /v1/bots/avatar."
       },
       "GeneratedImage": {
         "type": "object",
@@ -5491,6 +8244,34 @@
         ],
         "description": "Response body for GET /v1/auto-learning/status."
       },
+      "GetBrandThemeRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Request for GET /v1/settings/theme."
+      },
+      "GetBrandThemeResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "org_id": {
+            "type": "string",
+            "description": "Verified organization identifier derived from server session authority."
+          },
+          "theme": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandThemePalette"
+              }
+            ],
+            "description": "Saved organization brand palette, or null when unset."
+          }
+        },
+        "required": [
+          "org_id"
+        ],
+        "description": "Response body for GET /v1/settings/theme."
+      },
       "GetCapabilitiesRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -5531,6 +8312,199 @@
           "version"
         ],
         "description": "Organization-scoped capability registry response for GET /v1/capabilities."
+      },
+      "GetCloudBillingCatalogRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Request for GET /v1/billing/cloud/catalog."
+      },
+      "GetCloudBillingCatalogResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "type": "string",
+            "description": "Object discriminator: billing.cloud.catalog."
+          },
+          "currency": {
+            "type": "string",
+            "description": "Settlement currency code (eur)."
+          },
+          "excl_vat": {
+            "type": "boolean",
+            "description": "True when catalog prices exclude VAT."
+          },
+          "billing_interval": {
+            "type": "string",
+            "description": "Recurring billing interval (month)."
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CloudBillingPlan"
+            },
+            "description": "Available Cloud subscription tiers."
+          },
+          "addons": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CloudBillingAddon"
+            },
+            "description": "Available monthly add-ons."
+          }
+        },
+        "required": [
+          "object",
+          "currency",
+          "excl_vat",
+          "billing_interval"
+        ],
+        "description": "Response body for GET /v1/billing/cloud/catalog."
+      },
+      "GetCloudCheckoutStatusRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "description": "Checkout session identifier returned by POST /v1/billing/cloud/checkout."
+          }
+        },
+        "required": [
+          "session_id"
+        ],
+        "description": "Query parameters for GET /v1/billing/cloud/checkout/status."
+      },
+      "GetCloudCheckoutStatusResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "Checkout completion status: paid, pending, or expired."
+          },
+          "plan": {
+            "type": "string",
+            "description": "Subscribed plan slug."
+          },
+          "display_name": {
+            "type": "string",
+            "description": "Human-readable plan display name."
+          },
+          "amount_eur_cents": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Monthly flat-bill amount in EUR cents excluding VAT."
+          },
+          "currency": {
+            "type": "string",
+            "description": "ISO-4217 currency code (eur)."
+          },
+          "email": {
+            "type": "string",
+            "description": "Subscriber email when known from the completed checkout session."
+          },
+          "org_id": {
+            "type": "string",
+            "description": "Provisioned or matched organization identifier once payment is verified."
+          },
+          "waitlist_approved": {
+            "type": "boolean",
+            "description": "True when paid checkout unlocked workspace admission."
+          },
+          "subscription_active": {
+            "type": "boolean",
+            "description": "True when the recurring Cloud subscription is active."
+          }
+        },
+        "required": [
+          "status",
+          "plan",
+          "display_name",
+          "amount_eur_cents",
+          "currency",
+          "waitlist_approved",
+          "subscription_active"
+        ],
+        "description": "Response body for GET /v1/billing/cloud/checkout/status."
+      },
+      "GetCloudVmScreenRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters for GET /v1/cloud-vms/{bot_id}/screen."
+      },
+      "GetCloudVmScreenResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "image_b64": {
+            "type": "string",
+            "description": "Base64-encoded PNG desktop screenshot bytes."
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Viewport width in pixels."
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Viewport height in pixels."
+          },
+          "url": {
+            "type": "string",
+            "description": "Active browser URL when a browser window is open."
+          },
+          "title": {
+            "type": "string",
+            "description": "Active window or page title."
+          },
+          "has_browser": {
+            "type": "boolean",
+            "description": "True when an interactive browser session is running."
+          },
+          "has_terminal": {
+            "type": "boolean",
+            "description": "True when an interactive terminal session is running."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Current workspace directory inside the microVM."
+          },
+          "vm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVm"
+              }
+            ],
+            "description": "Updated public view of the Cloud microVM."
+          }
+        },
+        "required": [
+          "image_b64",
+          "width",
+          "height",
+          "url",
+          "title",
+          "has_browser",
+          "has_terminal",
+          "cwd",
+          "vm"
+        ],
+        "description": "Response body for GET /v1/cloud-vms/{bot_id}/screen."
       },
       "GetCostRequest": {
         "type": "object",
@@ -5957,6 +8931,76 @@
           "updated_at"
         ],
         "description": "Response body for GET /v1/vault/records/{record_id}."
+      },
+      "GetVideoGenerationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Video job identifier returned by POST /v1/videos."
+          },
+          "model": {
+            "type": "string",
+            "description": "Optional public media model identifier (defaults to media)."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "description": "Path and query parameters for GET /v1/videos/{id}."
+      },
+      "GetVideoGenerationResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Generated video identifier."
+          },
+          "object": {
+            "type": "string",
+            "description": "Object discriminator: video."
+          },
+          "status": {
+            "type": "string",
+            "description": "Job status: queued, in_progress, completed, or failed."
+          },
+          "progress": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Completion percentage from 0 to 100 when available."
+          },
+          "seconds": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Rendered clip length in seconds when available."
+          },
+          "size": {
+            "type": "string",
+            "description": "Rendered video resolution when available."
+          },
+          "model": {
+            "type": "string",
+            "description": "Public media model identifier that handled the request."
+          },
+          "b64_json": {
+            "type": "string",
+            "description": "Base64-encoded MP4 video bytes when status is completed."
+          },
+          "error": {
+            "type": "string",
+            "description": "Sanitized error code when status is failed."
+          }
+        },
+        "required": [
+          "id",
+          "object",
+          "status"
+        ],
+        "description": "Response body for GET /v1/videos/{id}."
       },
       "GrantSelector": {
         "type": "object",
@@ -6609,6 +9653,43 @@
         ],
         "description": "Response body for POST /v1/collector/observations."
       },
+      "ListBotVoicesRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Request for GET /v1/bots/voices."
+      },
+      "ListBotVoicesResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "type": "string",
+            "description": "Object discriminator: list."
+          },
+          "model": {
+            "type": "string",
+            "description": "Public duplex voice conversation model identifier."
+          },
+          "voice_engine": {
+            "type": "string",
+            "description": "Public speech synthesis engine identifier."
+          },
+          "voices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BotVoiceSummary"
+            },
+            "description": "Built-in studio voices and cloned voices belonging exclusively to the authenticated organization."
+          }
+        },
+        "required": [
+          "object",
+          "model",
+          "voice_engine"
+        ],
+        "description": "Response body for GET /v1/bots/voices."
+      },
       "ListBucketItemsRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -6649,6 +9730,81 @@
           "revision"
         ],
         "description": "Organization collector bucket page returned by GET /v1/collector/bucket."
+      },
+      "ListCloudVmFilesRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "path": {
+            "type": "string",
+            "description": "Optional relative workspace subdirectory path without traversal segments."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path and query parameters for GET /v1/cloud-vms/{bot_id}/files."
+      },
+      "ListCloudVmFilesResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string",
+            "description": "Listed workspace directory path."
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WorkspaceFileEntry"
+            },
+            "description": "Files and subdirectories inside the requested workspace path."
+          },
+          "vm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVm"
+              }
+            ],
+            "description": "Updated public view of the Cloud microVM."
+          }
+        },
+        "required": [
+          "path",
+          "vm"
+        ],
+        "description": "Response body for GET /v1/cloud-vms/{bot_id}/files."
+      },
+      "ListCloudVmsRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {},
+        "description": "Request for GET /v1/cloud-vms."
+      },
+      "ListCloudVmsResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "type": "string",
+            "description": "Object discriminator: list."
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CloudVm"
+            },
+            "description": "Isolated Cloud microVMs owned by the authenticated organization."
+          }
+        },
+        "required": [
+          "object"
+        ],
+        "description": "Response body for GET /v1/cloud-vms."
       },
       "ListDevicesRequest": {
         "type": "object",
@@ -6924,6 +10080,62 @@
           "audio_transcription": {
             "type": "boolean",
             "description": "True when speech transcription is supported."
+          },
+          "text_input": {
+            "type": "boolean",
+            "description": "True when the model accepts text inputs."
+          },
+          "text_output": {
+            "type": "boolean",
+            "description": "True when the model generates text responses."
+          },
+          "image_input": {
+            "type": "boolean",
+            "description": "True when the model accepts image inputs."
+          },
+          "video_input": {
+            "type": "boolean",
+            "description": "True when the model accepts video inputs."
+          },
+          "video_via_tools": {
+            "type": "boolean",
+            "description": "True when the model invokes video generation through tools."
+          },
+          "audio_input": {
+            "type": "boolean",
+            "description": "True when the model accepts audio inputs."
+          },
+          "audio_duplex": {
+            "type": "boolean",
+            "description": "True when the model supports full duplex audio sessions."
+          },
+          "image_generation": {
+            "type": "boolean",
+            "description": "True when the model generates images."
+          },
+          "video_generation": {
+            "type": "boolean",
+            "description": "True when the model generates videos."
+          },
+          "tool_calling": {
+            "type": "boolean",
+            "description": "True when the model supports structured tool calling."
+          },
+          "video_in": {
+            "type": "boolean",
+            "description": "True when the model accepts reference video inputs."
+          },
+          "video_edit": {
+            "type": "boolean",
+            "description": "True when consented character motion transfer or character replacement is supported."
+          },
+          "motion_transfer": {
+            "type": "boolean",
+            "description": "True when consented character motion transfer is supported."
+          },
+          "character_swap": {
+            "type": "boolean",
+            "description": "True when consented character replacement is supported."
           }
         },
         "required": [
@@ -6932,7 +10144,21 @@
           "video",
           "embedding",
           "rerank",
-          "audio_transcription"
+          "audio_transcription",
+          "text_input",
+          "text_output",
+          "image_input",
+          "video_input",
+          "video_via_tools",
+          "audio_input",
+          "audio_duplex",
+          "image_generation",
+          "video_generation",
+          "tool_calling",
+          "video_in",
+          "video_edit",
+          "motion_transfer",
+          "character_swap"
         ],
         "description": "Supported capability flags for a public model record."
       },
@@ -6992,6 +10218,14 @@
           "can_share": {
             "type": "boolean",
             "description": "Computed eligibility for sharing across organizations."
+          },
+          "capabilities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModelCapabilities"
+              }
+            ],
+            "description": "Dynamic model capability flags."
           }
         },
         "required": [
@@ -7001,6 +10235,79 @@
           "owned_by"
         ],
         "description": "Public model summary entry returned by GET /v1/models."
+      },
+      "PauseCloudVmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters for POST /v1/cloud-vms/{bot_id}/pause."
+      },
+      "PauseCloudVmResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vm_id": {
+            "type": "string",
+            "description": "Opaque Eigna microVM identifier."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier bound to this microVM."
+          },
+          "region": {
+            "type": "string",
+            "description": "Public geography code such as ch or eu."
+          },
+          "runtime": {
+            "type": "string",
+            "description": "Runtime isolation class (isolated_microvm)."
+          },
+          "power_state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVmPowerState"
+              }
+            ],
+            "description": "Updated power lifecycle state after pause."
+          },
+          "idle_auto_pause_secs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Idle timeout in seconds before automatic pause."
+          },
+          "last_activity_at": {
+            "type": "string",
+            "description": "RFC-3339 timestamp of the last recorded microVM activity."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "RFC-3339 creation timestamp."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 last update timestamp."
+          }
+        },
+        "required": [
+          "vm_id",
+          "bot_id",
+          "region",
+          "runtime",
+          "power_state",
+          "idle_auto_pause_secs",
+          "last_activity_at",
+          "created_at",
+          "updated_at"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/pause."
       },
       "PluginPartCount": {
         "type": "object",
@@ -7180,6 +10487,51 @@
           "device_id"
         ],
         "description": "Response body for GET /v1/devices/{device_id}/relay."
+      },
+      "PutBrandThemeRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "theme": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandThemePalette"
+              }
+            ],
+            "description": "New brand palette to save, or null to reset to default styling."
+          },
+          "expected": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandThemePalette"
+              }
+            ],
+            "description": "Previously observed brand palette for optimistic compare-and-swap (null when currently unset)."
+          }
+        },
+        "description": "Request body for PUT /v1/settings/theme using optimistic concurrency via expected."
+      },
+      "PutBrandThemeResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "org_id": {
+            "type": "string",
+            "description": "Verified organization identifier derived from server session authority."
+          },
+          "theme": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/BrandThemePalette"
+              }
+            ],
+            "description": "Persisted organization brand palette, or null when reset."
+          }
+        },
+        "required": [
+          "org_id"
+        ],
+        "description": "Response body for PUT /v1/settings/theme."
       },
       "PutVaultPublicKeyRequest": {
         "type": "object",
@@ -7435,6 +10787,110 @@
         ],
         "description": "Snapshot descriptor pinning the exact authorized document collection view used for a RAG query."
       },
+      "RebuildCloudVmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "bot_name": {
+            "type": "string",
+            "description": "Optional updated human-readable bot name."
+          },
+          "model_kind": {
+            "type": "string",
+            "description": "Optional model vertical kind used for policy validation."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "Optional model identifier used for policy validation."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters and optional body for POST /v1/cloud-vms/{bot_id}/rebuild."
+      },
+      "RebuildCloudVmRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_name": {
+            "type": "string",
+            "description": "Optional updated human-readable bot name."
+          },
+          "model_kind": {
+            "type": "string",
+            "description": "Optional model vertical kind used for policy validation."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "Optional model identifier used for policy validation."
+          }
+        },
+        "description": "Path parameters and optional body for POST /v1/cloud-vms/{bot_id}/rebuild."
+      },
+      "RebuildCloudVmResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vm_id": {
+            "type": "string",
+            "description": "Opaque Eigna microVM identifier."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier bound to this microVM."
+          },
+          "region": {
+            "type": "string",
+            "description": "Public geography code such as ch or eu."
+          },
+          "runtime": {
+            "type": "string",
+            "description": "Runtime isolation class (isolated_microvm)."
+          },
+          "power_state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVmPowerState"
+              }
+            ],
+            "description": "Current power lifecycle state of the rebuilt microVM."
+          },
+          "idle_auto_pause_secs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Idle timeout in seconds before automatic pause."
+          },
+          "last_activity_at": {
+            "type": "string",
+            "description": "RFC-3339 timestamp of the last recorded microVM activity."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "RFC-3339 creation timestamp."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 last update timestamp."
+          }
+        },
+        "required": [
+          "vm_id",
+          "bot_id",
+          "region",
+          "runtime",
+          "power_state",
+          "idle_auto_pause_secs",
+          "last_activity_at",
+          "created_at",
+          "updated_at"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/rebuild."
+      },
       "RegisterMachineRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -7681,6 +11137,182 @@
         ],
         "description": "Token usage reported on POST /v1/responses."
       },
+      "RunBotDuplexVoiceRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_name": {
+            "type": "string",
+            "description": "Optional bot display name included in the spoken persona prompt (up to 80 characters)."
+          },
+          "instructions": {
+            "type": "string",
+            "description": "Optional behavioral instructions for the bot (up to 1000 characters)."
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "Optional authorized voice identifier (defaults to eigna-aria)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Optional language hint (up to 32 characters)."
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DuplexVoiceMessage"
+            },
+            "description": "Ordered conversation turns (1 to 20 messages)."
+          }
+        },
+        "description": "Request body for POST /v1/bots/voice/duplex."
+      },
+      "RunBotDuplexVoiceResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Generated spoken reply text."
+          },
+          "audio_b64": {
+            "type": "string",
+            "description": "Base64-encoded WAV audio rendering of the reply."
+          },
+          "mime_type": {
+            "type": "string",
+            "description": "Audio media type (audio/wav)."
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "Authorized voice identifier used to synthesize the reply."
+          },
+          "model": {
+            "type": "string",
+            "description": "Public duplex voice conversation model identifier."
+          },
+          "voice_engine": {
+            "type": "string",
+            "description": "Public speech synthesis engine identifier."
+          }
+        },
+        "required": [
+          "text",
+          "audio_b64",
+          "mime_type",
+          "voice_id",
+          "model",
+          "voice_engine"
+        ],
+        "description": "Response body for POST /v1/bots/voice/duplex."
+      },
+      "RunCloudVmTerminalRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "command": {
+            "type": "string",
+            "description": "Shell command string to execute inside the interactive workspace terminal."
+          },
+          "timeout_secs": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Optional execution timeout in seconds (1 to 30)."
+          },
+          "model_kind": {
+            "type": "string",
+            "description": "Optional model vertical kind used for policy validation."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "Optional model identifier used for policy validation."
+          }
+        },
+        "required": [
+          "bot_id",
+          "command"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/terminal."
+      },
+      "RunCloudVmTerminalRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Shell command string to execute inside the interactive workspace terminal."
+          },
+          "timeout_secs": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Optional execution timeout in seconds (1 to 30)."
+          },
+          "model_kind": {
+            "type": "string",
+            "description": "Optional model vertical kind used for policy validation."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "Optional model identifier used for policy validation."
+          }
+        },
+        "required": [
+          "command"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/terminal."
+      },
+      "RunCloudVmTerminalResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "stdout": {
+            "type": "string",
+            "description": "Sanitized terminal standard output."
+          },
+          "stderr": {
+            "type": "string",
+            "description": "Sanitized terminal standard error."
+          },
+          "exit_code": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Command exit code."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Current working directory after command completion."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Execution duration in milliseconds."
+          },
+          "vm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVm"
+              }
+            ],
+            "description": "Updated public view of the Cloud microVM."
+          }
+        },
+        "required": [
+          "stdout",
+          "stderr",
+          "exit_code",
+          "cwd",
+          "duration_ms",
+          "vm"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/terminal."
+      },
       "SealedBenchmarkReport": {
         "type": "object",
         "additionalProperties": false,
@@ -7709,6 +11341,183 @@
           "secret_refusal_rate"
         ],
         "description": "Sealed benchmark evaluation metrics supplied to POST /v1/auto-learning/evaluate."
+      },
+      "SendCloudVmInputRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "action": {
+            "type": "string",
+            "description": "Input action: navigate, click, double_click, type, key, scroll, open_browser, or open_terminal."
+          },
+          "url": {
+            "type": "string",
+            "description": "Target HTTP or HTTPS URL for navigate actions."
+          },
+          "x": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Pointer X coordinate for click, double_click, or scroll actions."
+          },
+          "y": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Pointer Y coordinate for click, double_click, or scroll actions."
+          },
+          "button": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Mouse button index (1 to 3) for click actions."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text string to type for type actions."
+          },
+          "key": {
+            "type": "string",
+            "description": "Allowlisted symbolic key name for key actions."
+          },
+          "delta_y": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Vertical scroll delta (-100 to 100, non-zero) for scroll actions."
+          },
+          "model_kind": {
+            "type": "string",
+            "description": "Optional model vertical kind used for policy validation."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "Optional model identifier used for policy validation."
+          }
+        },
+        "required": [
+          "bot_id",
+          "action"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/input."
+      },
+      "SendCloudVmInputRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Input action: navigate, click, double_click, type, key, scroll, open_browser, or open_terminal."
+          },
+          "url": {
+            "type": "string",
+            "description": "Target HTTP or HTTPS URL for navigate actions."
+          },
+          "x": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Pointer X coordinate for click, double_click, or scroll actions."
+          },
+          "y": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Pointer Y coordinate for click, double_click, or scroll actions."
+          },
+          "button": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Mouse button index (1 to 3) for click actions."
+          },
+          "text": {
+            "type": "string",
+            "description": "Text string to type for type actions."
+          },
+          "key": {
+            "type": "string",
+            "description": "Allowlisted symbolic key name for key actions."
+          },
+          "delta_y": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Vertical scroll delta (-100 to 100, non-zero) for scroll actions."
+          },
+          "model_kind": {
+            "type": "string",
+            "description": "Optional model vertical kind used for policy validation."
+          },
+          "model_id": {
+            "type": "string",
+            "description": "Optional model identifier used for policy validation."
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/input."
+      },
+      "SendCloudVmInputResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "image_b64": {
+            "type": "string",
+            "description": "Base64-encoded PNG desktop screenshot captured after applying input."
+          },
+          "width": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Viewport width in pixels."
+          },
+          "height": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Viewport height in pixels."
+          },
+          "url": {
+            "type": "string",
+            "description": "Active browser URL when a browser window is open."
+          },
+          "title": {
+            "type": "string",
+            "description": "Active window or page title."
+          },
+          "has_browser": {
+            "type": "boolean",
+            "description": "True when an interactive browser session is running."
+          },
+          "has_terminal": {
+            "type": "boolean",
+            "description": "True when an interactive terminal session is running."
+          },
+          "cwd": {
+            "type": "string",
+            "description": "Current workspace directory inside the microVM."
+          },
+          "vm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVm"
+              }
+            ],
+            "description": "Updated public view of the Cloud microVM."
+          }
+        },
+        "required": [
+          "image_b64",
+          "width",
+          "height",
+          "url",
+          "title",
+          "has_browser",
+          "has_terminal",
+          "cwd",
+          "vm"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/input."
       },
       "SharingDisposition": {
         "type": "string",
@@ -7903,6 +11712,126 @@
           "training_consent"
         ],
         "description": "Response body for POST /v1/feedback."
+      },
+      "SyncCloudVmVaultRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "secrets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Map of uppercase POSIX environment variable names to secret values synced into the microVM."
+          }
+        },
+        "required": [
+          "bot_id",
+          "secrets"
+        ],
+        "description": "Path parameters and body for PUT /v1/cloud-vms/{bot_id}/vault."
+      },
+      "SyncCloudVmVaultRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "secrets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Map of uppercase POSIX environment variable names to secret values synced into the microVM."
+          }
+        },
+        "required": [
+          "secrets"
+        ],
+        "description": "Path parameters and body for PUT /v1/cloud-vms/{bot_id}/vault."
+      },
+      "SyncCloudVmVaultResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "description": "True when vault secrets were synced into the Cloud microVM."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier whose Cloud microVM vault was updated."
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Number of secret entries written into the microVM environment."
+          }
+        },
+        "required": [
+          "ok",
+          "bot_id",
+          "count"
+        ],
+        "description": "Response body for PUT /v1/cloud-vms/{bot_id}/vault."
+      },
+      "SynthesizeBotSpeechRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Plain text to synthesize into spoken audio (1 to 1200 characters)."
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "Optional authorized voice identifier (defaults to eigna-aria)."
+          },
+          "language": {
+            "type": "string",
+            "description": "Optional language hint (up to 32 characters)."
+          },
+          "speed": {
+            "type": "number",
+            "description": "Optional speaking rate multiplier between 0.5 and 1.5."
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "description": "Request body for POST /v1/bots/voice/speech."
+      },
+      "SynthesizeBotSpeechResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "audio_b64": {
+            "type": "string",
+            "description": "Base64-encoded WAV audio payload."
+          },
+          "mime_type": {
+            "type": "string",
+            "description": "Audio media type (audio/wav)."
+          },
+          "voice_id": {
+            "type": "string",
+            "description": "Authorized voice identifier used for synthesis."
+          },
+          "voice_engine": {
+            "type": "string",
+            "description": "Public speech synthesis engine identifier."
+          }
+        },
+        "required": [
+          "audio_b64",
+          "mime_type",
+          "voice_id",
+          "voice_engine"
+        ],
+        "description": "Response body for POST /v1/bots/voice/speech."
       },
       "TokenUsage": {
         "type": "object",
@@ -8286,6 +12215,105 @@
           "updated_at"
         ],
         "description": "Metadata summary for a stored zero-knowledge vault record."
+      },
+      "WakeCloudVmRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters for POST /v1/cloud-vms/{bot_id}/wake."
+      },
+      "WakeCloudVmResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "vm_id": {
+            "type": "string",
+            "description": "Opaque Eigna microVM identifier."
+          },
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier bound to this microVM."
+          },
+          "region": {
+            "type": "string",
+            "description": "Public geography code such as ch or eu."
+          },
+          "runtime": {
+            "type": "string",
+            "description": "Runtime isolation class (isolated_microvm)."
+          },
+          "power_state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CloudVmPowerState"
+              }
+            ],
+            "description": "Updated power lifecycle state after wake."
+          },
+          "idle_auto_pause_secs": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Idle timeout in seconds before automatic pause."
+          },
+          "last_activity_at": {
+            "type": "string",
+            "description": "RFC-3339 timestamp of the last recorded microVM activity."
+          },
+          "created_at": {
+            "type": "string",
+            "description": "RFC-3339 creation timestamp."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 last update timestamp."
+          }
+        },
+        "required": [
+          "vm_id",
+          "bot_id",
+          "region",
+          "runtime",
+          "power_state",
+          "idle_auto_pause_secs",
+          "last_activity_at",
+          "created_at",
+          "updated_at"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/wake."
+      },
+      "WorkspaceFileEntry": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "File or directory entry name."
+          },
+          "is_dir": {
+            "type": "boolean",
+            "description": "True when the entry is a directory."
+          },
+          "size": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "Entry size in bytes."
+          }
+        },
+        "required": [
+          "name",
+          "is_dir",
+          "size"
+        ],
+        "description": "Directory or file entry inside a Cloud microVM workspace."
       }
     }
   }
