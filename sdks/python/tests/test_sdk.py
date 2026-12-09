@@ -137,6 +137,32 @@ class TestEignaSdk(unittest.TestCase):
         self.assertEqual(frame["channels"], ["organization.events.token"])
         self.assertEqual(frame["last_sequence"], 7)
 
+    def test_create_cloud_vm_request_preserves_optional_parent_bot_id(self) -> None:
+        legacy_rest = rest_models.CreateCloudVmRequest.from_dict({"bot_id": "cw-general"})
+        self.assertEqual(legacy_rest.bot_id, "cw-general")
+        self.assertIsNone(legacy_rest.parent_bot_id)
+        self.assertNotIn("parent_bot_id", legacy_rest.to_dict())
+
+        sub_rest = rest_models.CreateCloudVmRequest.from_dict(
+            {"bot_id": "subbot-audit-1", "parent_bot_id": "cw-general"}
+        )
+        self.assertEqual(sub_rest.bot_id, "subbot-audit-1")
+        self.assertEqual(sub_rest.parent_bot_id, "cw-general")
+        self.assertEqual(
+            sub_rest.to_dict(),
+            {"bot_id": "subbot-audit-1", "parent_bot_id": "cw-general"},
+        )
+
+        sub_proto = proto_models.CreateCloudVmRequest.from_dict(
+            {"bot_id": "subbot-audit-1", "parent_bot_id": "cw-general", "bot_name": "Audit"}
+        )
+        self.assertEqual(sub_proto.parent_bot_id, "cw-general")
+        self.assertEqual(sub_proto.to_dict()["parent_bot_id"], "cw-general")
+
+        legacy_proto = proto_models.CreateCloudVmRequest(bot_id="cw-general")
+        self.assertIsNone(legacy_proto.parent_bot_id)
+        self.assertNotIn("parent_bot_id", legacy_proto.to_dict())
+
 
 if __name__ == "__main__":
     unittest.main()

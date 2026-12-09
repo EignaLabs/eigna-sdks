@@ -711,3 +711,36 @@ fn parity_onboarding_base_models_and_creation_start() {
         start_req
     );
 }
+
+#[test]
+fn parity_create_cloud_vm_request_parent_bot_id() {
+    let sub_req = proto::CreateCloudVmRequest {
+        bot_id: "subbot-audit-1".into(),
+        bot_name: Some("Audit Sub-Bot".into()),
+        idle_auto_pause_secs: Some(300),
+        parent_bot_id: Some("cw-general".into()),
+        ..Default::default()
+    };
+    let wire = roundtrip_binary_and_json(&sub_req);
+    let sub_view =
+        view::CreateCloudVmRequestView::decode_view(&wire).expect("create cloud vm view");
+    assert_borrowed_from_wire(sub_view.bot_id, &wire, "cloud_vm.bot_id");
+    assert_eq!(sub_view.parent_bot_id, Some("cw-general"));
+    assert_eq!(
+        sub_view.to_owned_message().expect("to_owned_message"),
+        sub_req
+    );
+
+    let legacy_req = proto::CreateCloudVmRequest {
+        bot_id: "cw-general".into(),
+        ..Default::default()
+    };
+    let legacy_wire = roundtrip_binary_and_json(&legacy_req);
+    let legacy_view = view::CreateCloudVmRequestView::decode_view(&legacy_wire)
+        .expect("legacy create cloud vm view");
+    assert_eq!(legacy_view.parent_bot_id, None);
+    assert_eq!(
+        legacy_view.to_owned_message().expect("to_owned_message"),
+        legacy_req
+    );
+}

@@ -1868,7 +1868,7 @@
       "post": {
         "operationId": "createCloudVm",
         "summary": "Create Cloud microVM",
-        "description": "Provisions one dedicated isolated Cloud microVM for a bot (idempotent if already provisioned) subject to plan quotas.",
+        "description": "Provisions one dedicated isolated Cloud microVM for a top-level Bot (idempotent if already provisioned) subject to plan quotas. Groups never own microVMs, and Sub-Bots pass parent_bot_id to share their root parent Bot's single microVM.",
         "tags": [
           "Cloud VMs"
         ],
@@ -9034,6 +9034,10 @@
           "model_id": {
             "type": "string",
             "description": "Optional model identifier used for policy validation."
+          },
+          "parent_bot_id": {
+            "type": "string",
+            "description": "Optional root parent Bot identifier for a Sub-Bot; resolves to and shares the parent Bot's single microVM."
           }
         },
         "required": [

@@ -741,6 +741,8 @@ export interface CreateCloudVmRequest {
   model_kind?: string;
   /** Optional model identifier used for policy validation. */
   model_id?: string;
+  /** Optional root parent Bot identifier for a Sub-Bot; resolves to and shares the parent Bot's single microVM. */
+  parent_bot_id?: string;
 }
 
 /** Response body for POST /v1/cloud-vms (201 Created or 200 OK if already provisioned). */

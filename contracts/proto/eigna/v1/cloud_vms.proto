@@ -103,6 +103,8 @@ message CreateCloudVmRequest {
   optional string model_kind = 4 [json_name = "model_kind"];
   // Optional model identifier used for policy validation.
   optional string model_id = 5 [json_name = "model_id"];
+  // Optional root parent Bot identifier for a Sub-Bot; resolves to and shares the parent Bot's single microVM.
+  optional string parent_bot_id = 6 [json_name = "parent_bot_id"];
 }
 
 // Response body for POST /v1/cloud-vms (201 Created or 200 OK if already provisioned).
@@ -555,14 +557,14 @@ service CloudVmsService {
     };
   }
 
-  // Provision an isolated Cloud microVM for a specific bot.
+  // Provision an isolated Cloud microVM for a top-level Bot (or share the parent Bot's microVM for a Sub-Bot).
   rpc CreateCloudVm(CreateCloudVmRequest) returns (CreateCloudVmResponse) {
     option (http) = {
       method: "POST"
       path: "/v1/cloud-vms"
       operation_id: "createCloudVm"
       summary: "Create Cloud microVM"
-      description: "Provisions one dedicated isolated Cloud microVM for a bot (idempotent if already provisioned) subject to plan quotas."
+      description: "Provisions one dedicated isolated Cloud microVM for a top-level Bot (idempotent if already provisioned) subject to plan quotas. Groups never own microVMs, and Sub-Bots pass parent_bot_id to share their root parent Bot's single microVM."
       tag: "Cloud VMs"
       auth: "bearer_or_pq"
       content_type: "application/json"

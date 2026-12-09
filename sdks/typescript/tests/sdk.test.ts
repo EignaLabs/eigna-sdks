@@ -154,6 +154,51 @@ describe("EignaClient core behavior", () => {
     const uuidV4Pattern = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
     assert.match(generateUuidV4(), uuidV4Pattern);
   });
+
+  test("createCloudVm serializes optional parent_bot_id for Sub-Bots and stays backward-compatible without it", async () => {
+    const sentBodies: Array<Record<string, unknown>> = [];
+    const fakeFetch: typeof fetch = (async (_input, init) => {
+      const parsed = JSON.parse(String(init?.body ?? "{}")) as Record<string, unknown>;
+      sentBodies.push(parsed);
+      const ownerBotId =
+        typeof parsed.parent_bot_id === "string" && parsed.parent_bot_id.length > 0
+          ? parsed.parent_bot_id
+          : String(parsed.bot_id);
+      return mockJsonResponse(
+        {
+          vm_id: "vm-shared-1",
+          bot_id: ownerBotId,
+          region: "ch",
+          runtime: "isolated_microvm",
+          power_state: "awake",
+          idle_auto_pause_secs: 300,
+          last_activity_at: "2026-12-09T20:00:00Z",
+          created_at: "2026-12-09T20:00:00Z",
+          updated_at: "2026-12-09T20:00:00Z",
+        },
+        200,
+      );
+    }) as typeof fetch;
+
+    const client = new EignaClient({ apiKey: "eigna_ts_secret", fetchImpl: fakeFetch });
+
+    const topLevel = await client.operations.createCloudVm({
+      body: { bot_id: "cw-general", bot_name: "General" },
+    });
+    assert.equal(topLevel.bot_id, "cw-general");
+    assert.equal(sentBodies[0].parent_bot_id, undefined);
+
+    const subBot = await client.operations.createCloudVm({
+      body: {
+        bot_id: "subbot-audit-1",
+        parent_bot_id: "cw-general",
+        bot_name: "Audit Sub-Bot",
+      },
+    });
+    assert.equal(subBot.bot_id, "cw-general");
+    assert.equal(sentBodies[1].bot_id, "subbot-audit-1");
+    assert.equal(sentBodies[1].parent_bot_id, "cw-general");
+  });
 });
 
 describe("EignaRealtimeClient", () => {

@@ -1406,6 +1406,7 @@ class CreateCloudVmRequest:
     idle_auto_pause_secs: int | None = None
     model_kind: str | None = None
     model_id: str | None = None
+    parent_bot_id: str | None = None
 
     _WIRE_MAP = {}
 
@@ -1425,6 +1426,8 @@ class CreateCloudVmRequest:
             kwargs['model_kind'] = data['model_kind']
         if 'model_id' in data:
             kwargs['model_id'] = data['model_id']
+        if 'parent_bot_id' in data:
+            kwargs['parent_bot_id'] = data['parent_bot_id']
         return cls(**kwargs)
 
 @dataclass
