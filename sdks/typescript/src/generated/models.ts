@@ -2300,7 +2300,7 @@ export interface OnboardingBaseModel {
   recommended: boolean;
   /** Optional short explanation when highlighted for the selected kinds. */
   recommendation_reason?: string;
-  /** Relative dedicated GPU cost tier: economy, standard, or performance. */
+  /** Relative dedicated GPU cost tier: economy, standard, performance, or flagship. */
   cost_tier: string;
   /** Concise description of the base model strengths and GPU sizing profile. */
   summary: string;

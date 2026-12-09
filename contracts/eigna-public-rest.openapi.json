@@ -12961,7 +12961,7 @@
           },
           "cost_tier": {
             "type": "string",
-            "description": "Relative dedicated GPU cost tier: economy, standard, or performance."
+            "description": "Relative dedicated GPU cost tier: economy, standard, performance, or flagship."
           },
           "summary": {
             "type": "string",

@@ -32,7 +32,7 @@ message OnboardingBaseModel {
   bool recommended = 12 [json_name = "recommended"];
   // Optional short explanation when highlighted for the selected kinds.
   optional string recommendation_reason = 13 [json_name = "recommendation_reason"];
-  // Relative dedicated GPU cost tier: economy, standard, or performance.
+  // Relative dedicated GPU cost tier: economy, standard, performance, or flagship.
   string cost_tier = 14 [json_name = "cost_tier"];
   // Concise description of the base model strengths and GPU sizing profile.
   string summary = 15 [json_name = "summary"];
