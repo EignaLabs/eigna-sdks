@@ -577,8 +577,12 @@ fn parity_plugin_oauth_broker() {
     );
 
     let refresh_req = proto::RefreshPluginOauthTokenRequest {
-        provider: EnumValue::Known(proto::PluginOauthProvider::PLUGIN_OAUTH_PROVIDER_STRIPE),
+        provider: EnumValue::Known(
+            proto::PluginOauthProvider::PLUGIN_OAUTH_PROVIDER_GOOGLE_WORKSPACE,
+        ),
         refresh_token: "rt_synthetic_token".into(),
+        account_email: Some("ops@acme.example".into()),
+        account_label: Some("eigna".into()),
         ..Default::default()
     };
     let refresh_wire = roundtrip_binary_and_json(&refresh_req);
@@ -589,8 +593,61 @@ fn parity_plugin_oauth_broker() {
         &refresh_wire,
         "refresh.refresh_token",
     );
+    assert_eq!(refresh_view.account_email, Some("ops@acme.example"));
+    assert_eq!(refresh_view.account_label, Some("eigna"));
     assert_eq!(
         refresh_view.to_owned_message().expect("to_owned_message"),
         refresh_req
+    );
+}
+
+#[test]
+fn parity_bot_routines_and_runs() {
+    let upsert_req = proto::UpsertBotRoutineRequest {
+        routine_id: "morning-briefing".into(),
+        bot_id: "bot-exec".into(),
+        bot_name: Some("Executive Assistant".into()),
+        title: "Morning briefing".into(),
+        instruction: "Summarize overnight inbox and calendar.".into(),
+        cron: Some("0 6 * * *".into()),
+        timezone: Some("Europe/Madrid".into()),
+        enabled: Some(true),
+        run_when_offline: Some(true),
+        model: Some("eigna-base".into()),
+        ..Default::default()
+    };
+    let upsert_wire = roundtrip_binary_and_json(&upsert_req);
+    let upsert_view =
+        view::UpsertBotRoutineRequestView::decode_view(&upsert_wire).expect("upsert routine view");
+    assert_borrowed_from_wire(upsert_view.routine_id, &upsert_wire, "upsert.routine_id");
+    assert_eq!(upsert_view.timezone, Some("Europe/Madrid"));
+    assert_eq!(
+        upsert_view.to_owned_message().expect("to_owned_message"),
+        upsert_req
+    );
+
+    let run_resp = proto::RunBotRoutineResponse {
+        run_id: "run-00000001".into(),
+        routine_id: "morning-briefing".into(),
+        bot_id: "bot-exec".into(),
+        bot_name: "Executive Assistant".into(),
+        title: "Morning briefing".into(),
+        trigger: "manual".into(),
+        status: "succeeded".into(),
+        model: "eigna-base".into(),
+        output: "Inbox triaged.".into(),
+        output_preview: "Inbox triaged.".into(),
+        duration_ms: 412,
+        ran_at: "2026-12-09T05:00:02Z".into(),
+        ..Default::default()
+    };
+    let run_wire = roundtrip_binary_and_json(&run_resp);
+    let run_view =
+        view::RunBotRoutineResponseView::decode_view(&run_wire).expect("run routine view");
+    assert_borrowed_from_wire(run_view.run_id, &run_wire, "run.run_id");
+    assert_eq!(run_view.status, "succeeded");
+    assert_eq!(
+        run_view.to_owned_message().expect("to_owned_message"),
+        run_resp
     );
 }

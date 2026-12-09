@@ -10,11 +10,11 @@ EignaLabs/eigna-backend
         |
         v  (backend contract compiler)
   api/generated/
-    ├── eigna-public-rest.openapi.json   (72 public REST operations, 224 schemas)
+    ├── eigna-public-rest.openapi.json   (78 public REST operations, 240 schemas)
     ├── eigna-realtime.asyncapi.json     (15 WebSocket channels on /v1/ws)
     ├── eigna-realtime-contract.json
     ├── eigna-v1.binpb
-    ├── proto/eigna/v1/*.proto           (15 canonical proto3 files)
+    ├── proto/eigna/v1/*.proto           (16 canonical proto3 files)
     └── manifest.json                    (SHA-256 digests)
         |
         v  (automated repository_dispatch -> sync-contracts.yml)
@@ -39,7 +39,7 @@ Every SDK supports:
 
 ### Rust (`eigna-sdk`, powered by `buffa`)
 
-`sdks/rust/build.rs` compiles all 15 `.proto` files natively using `buffa-build` and `protoc-bin-vendored` (producing owned structs, zero-copy `View` types, and canonical proto3 JSON) alongside typed wrappers for every REST operation and AsyncAPI WebSocket channel.
+`sdks/rust/build.rs` compiles all 16 `.proto` files natively using `buffa-build` and `protoc-bin-vendored` (producing owned structs, zero-copy `View` types, and canonical proto3 JSON) alongside typed wrappers for every REST operation and AsyncAPI WebSocket channel.
 
 ```rust
 use buffa::{Message, MessageView};

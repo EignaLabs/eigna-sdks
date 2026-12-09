@@ -105,6 +105,128 @@ class BillingTier(str, Enum):
     PAID_SUBSCRIPTION = 'paid_subscription'
 
 @dataclass
+class BotRoutine:
+    id: str
+    bot_id: str
+    bot_name: str
+    title: str
+    instruction: str
+    timezone: str
+    enabled: bool
+    run_when_offline: bool
+    model: str
+    updated_at: str
+    group_id: str | None = None
+    cron: str | None = None
+    interval_minutes: int | None = None
+    target_vm_id: str | None = None
+    last_run_at: str | None = None
+    last_run_status: str | None = None
+    last_output_preview: str | None = None
+    next_run_at: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> BotRoutine:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'instruction' in data:
+            kwargs['instruction'] = data['instruction']
+        if 'timezone' in data:
+            kwargs['timezone'] = data['timezone']
+        if 'enabled' in data:
+            kwargs['enabled'] = data['enabled']
+        if 'run_when_offline' in data:
+            kwargs['run_when_offline'] = data['run_when_offline']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'group_id' in data:
+            kwargs['group_id'] = data['group_id']
+        if 'cron' in data:
+            kwargs['cron'] = data['cron']
+        if 'interval_minutes' in data:
+            kwargs['interval_minutes'] = data['interval_minutes']
+        if 'target_vm_id' in data:
+            kwargs['target_vm_id'] = data['target_vm_id']
+        if 'last_run_at' in data:
+            kwargs['last_run_at'] = data['last_run_at']
+        if 'last_run_status' in data:
+            kwargs['last_run_status'] = data['last_run_status']
+        if 'last_output_preview' in data:
+            kwargs['last_output_preview'] = data['last_output_preview']
+        if 'next_run_at' in data:
+            kwargs['next_run_at'] = data['next_run_at']
+        return cls(**kwargs)
+
+@dataclass
+class BotRoutineRun:
+    run_id: str
+    routine_id: str
+    bot_id: str
+    bot_name: str
+    title: str
+    trigger: str
+    status: str
+    model: str
+    output: str
+    output_preview: str
+    duration_ms: int
+    ran_at: str
+    group_id: str | None = None
+    error_code: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> BotRoutineRun:
+        kwargs: dict[str, Any] = {}
+        if 'run_id' in data:
+            kwargs['run_id'] = data['run_id']
+        if 'routine_id' in data:
+            kwargs['routine_id'] = data['routine_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'trigger' in data:
+            kwargs['trigger'] = data['trigger']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'output' in data:
+            kwargs['output'] = data['output']
+        if 'output_preview' in data:
+            kwargs['output_preview'] = data['output_preview']
+        if 'duration_ms' in data:
+            kwargs['duration_ms'] = data['duration_ms']
+        if 'ran_at' in data:
+            kwargs['ran_at'] = data['ran_at']
+        if 'group_id' in data:
+            kwargs['group_id'] = data['group_id']
+        if 'error_code' in data:
+            kwargs['error_code'] = data['error_code']
+        return cls(**kwargs)
+
+@dataclass
 class BotVoiceSummary:
     id: str
     name: str
@@ -1471,6 +1593,41 @@ class CreateVideoGenerationResponse:
         return cls(**kwargs)
 
 @dataclass
+class DeleteBotRoutineRequest:
+    routine_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteBotRoutineRequest:
+        kwargs: dict[str, Any] = {}
+        if 'routine_id' in data:
+            kwargs['routine_id'] = data['routine_id']
+        return cls(**kwargs)
+
+@dataclass
+class DeleteBotRoutineResponse:
+    deleted: bool
+    id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> DeleteBotRoutineResponse:
+        kwargs: dict[str, Any] = {}
+        if 'deleted' in data:
+            kwargs['deleted'] = data['deleted']
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        return cls(**kwargs)
+
+@dataclass
 class DeleteCloudVmRequest:
     bot_id: str
 
@@ -2053,6 +2210,7 @@ class ExchangePluginOauthHandoffResponse:
     refresh_token: str | None = None
     expires_in_secs: int | None = None
     scope: str | None = None
+    account_email: str | None = None
 
     _WIRE_MAP = {}
 
@@ -2074,6 +2232,77 @@ class ExchangePluginOauthHandoffResponse:
             kwargs['expires_in_secs'] = data['expires_in_secs']
         if 'scope' in data:
             kwargs['scope'] = data['scope']
+        if 'account_email' in data:
+            kwargs['account_email'] = data['account_email']
+        return cls(**kwargs)
+
+@dataclass
+class ExchangePluginOauthProviderHandoffRequest:
+    provider: Any
+    handoff_code: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExchangePluginOauthProviderHandoffRequest:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'handoff_code' in data:
+            kwargs['handoff_code'] = data['handoff_code']
+        return cls(**kwargs)
+
+@dataclass
+class ExchangePluginOauthProviderHandoffRequestBody:
+    handoff_code: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExchangePluginOauthProviderHandoffRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'handoff_code' in data:
+            kwargs['handoff_code'] = data['handoff_code']
+        return cls(**kwargs)
+
+@dataclass
+class ExchangePluginOauthProviderHandoffResponse:
+    provider: Any
+    access_token: str
+    account_label: str
+    refresh_token: str | None = None
+    expires_in_secs: int | None = None
+    scope: str | None = None
+    account_email: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ExchangePluginOauthProviderHandoffResponse:
+        kwargs: dict[str, Any] = {}
+        if 'provider' in data:
+            kwargs['provider'] = data['provider']
+        if 'access_token' in data:
+            kwargs['access_token'] = data['access_token']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
+        if 'refresh_token' in data:
+            kwargs['refresh_token'] = data['refresh_token']
+        if 'expires_in_secs' in data:
+            kwargs['expires_in_secs'] = data['expires_in_secs']
+        if 'scope' in data:
+            kwargs['scope'] = data['scope']
+        if 'account_email' in data:
+            kwargs['account_email'] = data['account_email']
         return cls(**kwargs)
 
 @dataclass
@@ -3043,6 +3272,7 @@ class HandlePluginOauthCallbackResponse:
     handoff_code: str | None = None
     account: str | None = None
     error: str | None = None
+    account_email: str | None = None
 
     _WIRE_MAP = {}
 
@@ -3062,6 +3292,8 @@ class HandlePluginOauthCallbackResponse:
             kwargs['account'] = data['account']
         if 'error' in data:
             kwargs['error'] = data['error']
+        if 'account_email' in data:
+            kwargs['account_email'] = data['account_email']
         return cls(**kwargs)
 
 @dataclass
@@ -3492,6 +3724,72 @@ class IngestObservationResponse:
             kwargs['status'] = data['status']
         if 'observation' in data:
             kwargs['observation'] = data['observation']
+        return cls(**kwargs)
+
+@dataclass
+class ListBotRoutineRunsRequest:
+    routine_id: str | None = None
+    limit: int | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBotRoutineRunsRequest:
+        kwargs: dict[str, Any] = {}
+        if 'routine_id' in data:
+            kwargs['routine_id'] = data['routine_id']
+        if 'limit' in data:
+            kwargs['limit'] = data['limit']
+        return cls(**kwargs)
+
+@dataclass
+class ListBotRoutineRunsResponse:
+    object: str
+    data: list[BotRoutineRun] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBotRoutineRunsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'data' in data:
+            kwargs['data'] = data['data']
+        return cls(**kwargs)
+
+@dataclass
+class ListBotRoutinesRequest:
+    def to_dict(self) -> dict[str, Any]:
+        return {}
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBotRoutinesRequest:
+        return cls()
+
+@dataclass
+class ListBotRoutinesResponse:
+    object: str
+    data: list[BotRoutine] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListBotRoutinesResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'data' in data:
+            kwargs['data'] = data['data']
         return cls(**kwargs)
 
 @dataclass
@@ -4078,6 +4376,10 @@ class PluginOauthProvider(str, Enum):
     SLACK = 'slack'
     LINEAR = 'linear'
     STRIPE = 'stripe'
+    GOOGLE_CALENDAR = 'google_calendar'
+    GOOGLE_DRIVE = 'google_drive'
+    GOOGLE_SHEETS = 'google_sheets'
+    GOOGLE_WORKSPACE = 'google_workspace'
 
 @dataclass
 class PluginOauthProviderInfo:
@@ -4572,6 +4874,8 @@ class RebuildCloudVmResponse:
 class RefreshPluginOauthTokenRequest:
     provider: Any
     refresh_token: str
+    account_email: str | None = None
+    account_label: str | None = None
 
     _WIRE_MAP = {}
 
@@ -4585,11 +4889,17 @@ class RefreshPluginOauthTokenRequest:
             kwargs['provider'] = data['provider']
         if 'refresh_token' in data:
             kwargs['refresh_token'] = data['refresh_token']
+        if 'account_email' in data:
+            kwargs['account_email'] = data['account_email']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
         return cls(**kwargs)
 
 @dataclass
 class RefreshPluginOauthTokenRequestBody:
     refresh_token: str
+    account_email: str | None = None
+    account_label: str | None = None
 
     _WIRE_MAP = {}
 
@@ -4601,6 +4911,10 @@ class RefreshPluginOauthTokenRequestBody:
         kwargs: dict[str, Any] = {}
         if 'refresh_token' in data:
             kwargs['refresh_token'] = data['refresh_token']
+        if 'account_email' in data:
+            kwargs['account_email'] = data['account_email']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
         return cls(**kwargs)
 
 @dataclass
@@ -4609,6 +4923,8 @@ class RefreshPluginOauthTokenResponse:
     refresh_token: str | None = None
     expires_in_secs: int | None = None
     scope: str | None = None
+    account_email: str | None = None
+    account_label: str | None = None
 
     _WIRE_MAP = {}
 
@@ -4626,6 +4942,10 @@ class RefreshPluginOauthTokenResponse:
             kwargs['expires_in_secs'] = data['expires_in_secs']
         if 'scope' in data:
             kwargs['scope'] = data['scope']
+        if 'account_email' in data:
+            kwargs['account_email'] = data['account_email']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
         return cls(**kwargs)
 
 @dataclass
@@ -4886,6 +5206,77 @@ class RunBotDuplexVoiceResponse:
             kwargs['model'] = data['model']
         if 'voice_engine' in data:
             kwargs['voice_engine'] = data['voice_engine']
+        return cls(**kwargs)
+
+@dataclass
+class RunBotRoutineRequest:
+    routine_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RunBotRoutineRequest:
+        kwargs: dict[str, Any] = {}
+        if 'routine_id' in data:
+            kwargs['routine_id'] = data['routine_id']
+        return cls(**kwargs)
+
+@dataclass
+class RunBotRoutineResponse:
+    run_id: str
+    routine_id: str
+    bot_id: str
+    bot_name: str
+    title: str
+    trigger: str
+    status: str
+    model: str
+    output: str
+    output_preview: str
+    duration_ms: int
+    ran_at: str
+    group_id: str | None = None
+    error_code: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> RunBotRoutineResponse:
+        kwargs: dict[str, Any] = {}
+        if 'run_id' in data:
+            kwargs['run_id'] = data['run_id']
+        if 'routine_id' in data:
+            kwargs['routine_id'] = data['routine_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'trigger' in data:
+            kwargs['trigger'] = data['trigger']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'output' in data:
+            kwargs['output'] = data['output']
+        if 'output_preview' in data:
+            kwargs['output_preview'] = data['output_preview']
+        if 'duration_ms' in data:
+            kwargs['duration_ms'] = data['duration_ms']
+        if 'ran_at' in data:
+            kwargs['ran_at'] = data['ran_at']
+        if 'group_id' in data:
+            kwargs['group_id'] = data['group_id']
+        if 'error_code' in data:
+            kwargs['error_code'] = data['error_code']
         return cls(**kwargs)
 
 @dataclass
@@ -5156,6 +5547,7 @@ class SharingLabel:
 class StartPluginOauthRequest:
     provider: Any
     redirect_uri: str
+    account_label: str | None = None
 
     _WIRE_MAP = {}
 
@@ -5169,11 +5561,14 @@ class StartPluginOauthRequest:
             kwargs['provider'] = data['provider']
         if 'redirect_uri' in data:
             kwargs['redirect_uri'] = data['redirect_uri']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
         return cls(**kwargs)
 
 @dataclass
 class StartPluginOauthRequestBody:
     redirect_uri: str
+    account_label: str | None = None
 
     _WIRE_MAP = {}
 
@@ -5185,6 +5580,8 @@ class StartPluginOauthRequestBody:
         kwargs: dict[str, Any] = {}
         if 'redirect_uri' in data:
             kwargs['redirect_uri'] = data['redirect_uri']
+        if 'account_label' in data:
+            kwargs['account_label'] = data['account_label']
         return cls(**kwargs)
 
 @dataclass
@@ -5571,6 +5968,174 @@ class UploadDocumentResponse:
         return cls(**kwargs)
 
 @dataclass
+class UpsertBotRoutineRequest:
+    routine_id: str
+    bot_id: str
+    title: str
+    instruction: str
+    bot_name: str | None = None
+    group_id: str | None = None
+    cron: str | None = None
+    interval_minutes: int | None = None
+    timezone: str | None = None
+    enabled: bool | None = None
+    run_when_offline: bool | None = None
+    model: str | None = None
+    target_vm_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> UpsertBotRoutineRequest:
+        kwargs: dict[str, Any] = {}
+        if 'routine_id' in data:
+            kwargs['routine_id'] = data['routine_id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'instruction' in data:
+            kwargs['instruction'] = data['instruction']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'group_id' in data:
+            kwargs['group_id'] = data['group_id']
+        if 'cron' in data:
+            kwargs['cron'] = data['cron']
+        if 'interval_minutes' in data:
+            kwargs['interval_minutes'] = data['interval_minutes']
+        if 'timezone' in data:
+            kwargs['timezone'] = data['timezone']
+        if 'enabled' in data:
+            kwargs['enabled'] = data['enabled']
+        if 'run_when_offline' in data:
+            kwargs['run_when_offline'] = data['run_when_offline']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'target_vm_id' in data:
+            kwargs['target_vm_id'] = data['target_vm_id']
+        return cls(**kwargs)
+
+@dataclass
+class UpsertBotRoutineRequestBody:
+    bot_id: str
+    title: str
+    instruction: str
+    bot_name: str | None = None
+    group_id: str | None = None
+    cron: str | None = None
+    interval_minutes: int | None = None
+    timezone: str | None = None
+    enabled: bool | None = None
+    run_when_offline: bool | None = None
+    model: str | None = None
+    target_vm_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> UpsertBotRoutineRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'instruction' in data:
+            kwargs['instruction'] = data['instruction']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'group_id' in data:
+            kwargs['group_id'] = data['group_id']
+        if 'cron' in data:
+            kwargs['cron'] = data['cron']
+        if 'interval_minutes' in data:
+            kwargs['interval_minutes'] = data['interval_minutes']
+        if 'timezone' in data:
+            kwargs['timezone'] = data['timezone']
+        if 'enabled' in data:
+            kwargs['enabled'] = data['enabled']
+        if 'run_when_offline' in data:
+            kwargs['run_when_offline'] = data['run_when_offline']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'target_vm_id' in data:
+            kwargs['target_vm_id'] = data['target_vm_id']
+        return cls(**kwargs)
+
+@dataclass
+class UpsertBotRoutineResponse:
+    id: str
+    bot_id: str
+    bot_name: str
+    title: str
+    instruction: str
+    timezone: str
+    enabled: bool
+    run_when_offline: bool
+    model: str
+    updated_at: str
+    group_id: str | None = None
+    cron: str | None = None
+    interval_minutes: int | None = None
+    target_vm_id: str | None = None
+    last_run_at: str | None = None
+    last_run_status: str | None = None
+    last_output_preview: str | None = None
+    next_run_at: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> UpsertBotRoutineResponse:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'bot_name' in data:
+            kwargs['bot_name'] = data['bot_name']
+        if 'title' in data:
+            kwargs['title'] = data['title']
+        if 'instruction' in data:
+            kwargs['instruction'] = data['instruction']
+        if 'timezone' in data:
+            kwargs['timezone'] = data['timezone']
+        if 'enabled' in data:
+            kwargs['enabled'] = data['enabled']
+        if 'run_when_offline' in data:
+            kwargs['run_when_offline'] = data['run_when_offline']
+        if 'model' in data:
+            kwargs['model'] = data['model']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'group_id' in data:
+            kwargs['group_id'] = data['group_id']
+        if 'cron' in data:
+            kwargs['cron'] = data['cron']
+        if 'interval_minutes' in data:
+            kwargs['interval_minutes'] = data['interval_minutes']
+        if 'target_vm_id' in data:
+            kwargs['target_vm_id'] = data['target_vm_id']
+        if 'last_run_at' in data:
+            kwargs['last_run_at'] = data['last_run_at']
+        if 'last_run_status' in data:
+            kwargs['last_run_status'] = data['last_run_status']
+        if 'last_output_preview' in data:
+            kwargs['last_output_preview'] = data['last_output_preview']
+        if 'next_run_at' in data:
+            kwargs['next_run_at'] = data['next_run_at']
+        return cls(**kwargs)
+
+@dataclass
 class VaultEnvelope:
     schema: str
     suite: str
@@ -5806,6 +6371,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'AutoLearningCycle',
     'AutoLearningCycleStatus',
     'BillingTier',
+    'BotRoutine',
+    'BotRoutineRun',
     'BotVoiceSummary',
     'BrandThemePalette',
     'BucketItem',
@@ -5852,6 +6419,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'CreateTranscriptionResponse',
     'CreateVideoGenerationRequest',
     'CreateVideoGenerationResponse',
+    'DeleteBotRoutineRequest',
+    'DeleteBotRoutineResponse',
     'DeleteCloudVmRequest',
     'DeleteCloudVmResponse',
     'DeleteDeviceRequest',
@@ -5877,6 +6446,9 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'EvaluateAutoLearningResponse',
     'ExchangePluginOauthHandoffRequest',
     'ExchangePluginOauthHandoffResponse',
+    'ExchangePluginOauthProviderHandoffRequest',
+    'ExchangePluginOauthProviderHandoffRequestBody',
+    'ExchangePluginOauthProviderHandoffResponse',
     'ExecCloudVmRequest',
     'ExecCloudVmRequestBody',
     'ExecCloudVmResponse',
@@ -5933,6 +6505,10 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'IngestBucketItemResponse',
     'IngestObservationRequest',
     'IngestObservationResponse',
+    'ListBotRoutineRunsRequest',
+    'ListBotRoutineRunsResponse',
+    'ListBotRoutinesRequest',
+    'ListBotRoutinesResponse',
     'ListBotVoicesRequest',
     'ListBotVoicesResponse',
     'ListBucketItemsRequest',
@@ -5995,6 +6571,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ResponseUsage',
     'RunBotDuplexVoiceRequest',
     'RunBotDuplexVoiceResponse',
+    'RunBotRoutineRequest',
+    'RunBotRoutineResponse',
     'RunCloudVmTerminalRequest',
     'RunCloudVmTerminalRequestBody',
     'RunCloudVmTerminalResponse',
@@ -6020,6 +6598,9 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'UnitVersionRef',
     'UploadDocumentRequest',
     'UploadDocumentResponse',
+    'UpsertBotRoutineRequest',
+    'UpsertBotRoutineRequestBody',
+    'UpsertBotRoutineResponse',
     'VaultEnvelope',
     'VaultPublicIdentity',
     'VaultRecord',
@@ -6041,6 +6622,11 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "createCloudBillingPortalSession": ("POST", "/v1/billing/cloud/portal"),
     "getCloudBillingStatus": ("GET", "/v1/billing/cloud/status"),
     "generateBotAvatar": ("POST", "/v1/bots/avatar"),
+    "listBotRoutines": ("GET", "/v1/bots/routines"),
+    "listBotRoutineRuns": ("GET", "/v1/bots/routines/runs"),
+    "upsertBotRoutine": ("PUT", "/v1/bots/routines/{routine_id}"),
+    "deleteBotRoutine": ("DELETE", "/v1/bots/routines/{routine_id}"),
+    "runBotRoutine": ("POST", "/v1/bots/routines/{routine_id}/run"),
     "runBotDuplexVoice": ("POST", "/v1/bots/voice/duplex"),
     "synthesizeBotSpeech": ("POST", "/v1/bots/voice/speech"),
     "listBotVoices": ("GET", "/v1/bots/voices"),
@@ -6085,6 +6671,7 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "exchangePluginOauthHandoff": ("POST", "/v1/plugins/oauth/exchange"),
     "listPluginOauthProviders": ("GET", "/v1/plugins/oauth/providers"),
     "handlePluginOauthCallback": ("GET", "/v1/plugins/oauth/{provider}/callback"),
+    "exchangePluginOauthProviderHandoff": ("POST", "/v1/plugins/oauth/{provider}/exchange"),
     "refreshPluginOauthToken": ("POST", "/v1/plugins/oauth/{provider}/refresh"),
     "startPluginOauth": ("POST", "/v1/plugins/oauth/{provider}/start"),
     "getPlugin": ("GET", "/v1/plugins/{plugin_id}"),

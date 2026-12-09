@@ -32,23 +32,23 @@ def _to_snake(name: str) -> str:
 
 
 class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
-    def test_covers_all_224_schemas_and_15_proto_files(self) -> None:
+    def test_covers_all_240_schemas_and_16_proto_files(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
             )
         )
         spec_schemas = tuple(sorted(openapi["components"]["schemas"].keys()))
-        self.assertEqual(len(spec_schemas), 224)
+        self.assertEqual(len(spec_schemas), 240)
         self.assertEqual(rest_models.OPENAPI_SCHEMA_NAMES, spec_schemas)
 
         proto_files = sorted(
             f"eigna/v1/{p.name}"
             for p in (CONTRACTS_DIR / "proto" / "eigna" / "v1").glob("*.proto")
         )
-        self.assertEqual(len(proto_files), 15)
+        self.assertEqual(len(proto_files), 16)
         self.assertEqual(list(proto_models.PROTO_FILES), proto_files)
-        self.assertGreater(len(proto_models.PROTO_MESSAGE_NAMES), 200)
+        self.assertGreater(len(proto_models.PROTO_MESSAGE_NAMES), 220)
         self.assertGreater(len(proto_models.PROTO_ENUM_NAMES), 17)
 
         vault_sync = proto_models.SyncCloudVmVaultRequest(
@@ -61,18 +61,30 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
         )
 
         oauth_start = proto_models.StartPluginOauthRequest(
-            provider=proto_models.PluginOauthProvider.PLUGIN_OAUTH_PROVIDER_GITHUB,
+            provider=proto_models.PluginOauthProvider.PLUGIN_OAUTH_PROVIDER_GOOGLE_WORKSPACE,
             redirect_uri="http://127.0.0.1:43123/oauth/callback",
+            account_label="eigna",
         )
         self.assertEqual(
             oauth_start.to_dict(),
             {
                 "provider": int(
-                    proto_models.PluginOauthProvider.PLUGIN_OAUTH_PROVIDER_GITHUB
+                    proto_models.PluginOauthProvider.PLUGIN_OAUTH_PROVIDER_GOOGLE_WORKSPACE
                 ),
                 "redirect_uri": "http://127.0.0.1:43123/oauth/callback",
+                "account_label": "eigna",
             },
         )
+
+        routine_req = proto_models.UpsertBotRoutineRequest(
+            routine_id="morning-briefing",
+            bot_id="bot-exec",
+            title="Morning briefing",
+            instruction="Summarize inbox and calendar.",
+            cron="0 6 * * *",
+            timezone="Europe/Madrid",
+        )
+        self.assertEqual(routine_req.to_dict()["timezone"], "Europe/Madrid")
 
         portal_req = proto_models.CreateCloudBillingPortalSessionRequest(
             return_url="https://app.eigna.ai/billing/cloud",
@@ -98,7 +110,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(vm_quota.to_dict()["is_trial"], True)
         self.assertEqual(vm_quota.to_dict()["trial_days_remaining"], 30)
 
-    def test_covers_and_mock_invokes_all_72_rest_operations_sync(self) -> None:
+    def test_covers_and_mock_invokes_all_78_rest_operations_sync(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
@@ -118,8 +130,8 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                         )
                     )
 
-        self.assertEqual(len(spec_ops), 72)
-        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 72)
+        self.assertEqual(len(spec_ops), 78)
+        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 78)
         for required_op in (
             "generateBotAvatar",
             "listBotVoices",
@@ -150,7 +162,13 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             "startPluginOauth",
             "handlePluginOauthCallback",
             "exchangePluginOauthHandoff",
+            "exchangePluginOauthProviderHandoff",
             "refreshPluginOauthToken",
+            "listBotRoutines",
+            "upsertBotRoutine",
+            "deleteBotRoutine",
+            "runBotRoutine",
+            "listBotRoutineRuns",
         ):
             self.assertIn(required_op, OPENAPI_OPERATION_SPECS)
         missing = [op_id for op_id, _, _, _ in spec_ops if op_id not in OPENAPI_OPERATION_SPECS]
@@ -201,9 +219,9 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             if has_body:
                 self.assertEqual(json.loads(req_body.decode("utf-8")), {"sample": op_id})
 
-        self.assertEqual(len(recorded), 72)
+        self.assertEqual(len(recorded), 78)
 
-    async def test_covers_and_mock_invokes_all_72_rest_operations_async(self) -> None:
+    async def test_covers_and_mock_invokes_all_78_rest_operations_async(self) -> None:
         recorded: list[str] = []
 
         async def fake_async_transport(
@@ -226,7 +244,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertTrue(res["ok"])
 
-        self.assertEqual(len(recorded), 72)
+        self.assertEqual(len(recorded), 78)
 
     async def test_covers_and_mock_subscribes_all_15_asyncapi_channels(self) -> None:
         asyncapi = json.loads(

@@ -17,7 +17,7 @@ fn contracts_dir() -> PathBuf {
 }
 
 #[tokio::test]
-async fn covers_and_mock_invokes_all_72_openapi_operations() {
+async fn covers_and_mock_invokes_all_78_openapi_operations() {
     let raw = fs::read_to_string(contracts_dir().join("eigna-public-rest.openapi.json"))
         .expect("read eigna-public-rest.openapi.json");
     let spec: Value = serde_json::from_str(&raw).expect("parse OpenAPI spec");
@@ -43,8 +43,8 @@ async fn covers_and_mock_invokes_all_72_openapi_operations() {
 
     assert_eq!(
         spec_ops.len(),
-        72,
-        "expected 72 public REST operations in eigna-public-rest.openapi.json"
+        78,
+        "expected 78 public REST operations in eigna-public-rest.openapi.json"
     );
     assert_eq!(OPENAPI_OPERATIONS.len(), spec_ops.len());
 
@@ -82,7 +82,13 @@ async fn covers_and_mock_invokes_all_72_openapi_operations() {
         "startPluginOauth",
         "handlePluginOauthCallback",
         "exchangePluginOauthHandoff",
+        "exchangePluginOauthProviderHandoff",
         "refreshPluginOauthToken",
+        "listBotRoutines",
+        "upsertBotRoutine",
+        "deleteBotRoutine",
+        "runBotRoutine",
+        "listBotRoutineRuns",
     ] {
         assert!(
             sdk_op_ids.contains(required_op),
@@ -101,7 +107,7 @@ async fn covers_and_mock_invokes_all_72_openapi_operations() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
     let addr = listener.local_addr().expect("local_addr");
-    let total_expected = spec_ops.len() + 15;
+    let total_expected = spec_ops.len() + 21;
 
     let server = tokio::spawn(async move {
         let mut handled = 0usize;
@@ -327,6 +333,71 @@ async fn covers_and_mock_invokes_all_72_openapi_operations() {
         .await
         .expect("create_cloud_billing_portal_session")["path"],
         "/v1/billing/cloud/portal"
+    );
+    assert_eq!(
+        ops.exchange_plugin_oauth_provider_handoff(OperationCallParams {
+            path_params: BTreeMap::from([("provider".to_string(), "google-workspace".to_string())]),
+            body: Some(json!({ "handoff_code": "handoff-token-0123456789abcdef" })),
+            ..Default::default()
+        })
+        .await
+        .expect("exchange_plugin_oauth_provider_handoff")["path"],
+        "/v1/plugins/oauth/google-workspace/exchange"
+    );
+    assert_eq!(
+        ops.list_bot_routines(OperationCallParams::default())
+            .await
+            .expect("list_bot_routines")["path"],
+        "/v1/bots/routines"
+    );
+    assert_eq!(
+        ops.upsert_bot_routine(OperationCallParams {
+            path_params: BTreeMap::from([(
+                "routine_id".to_string(),
+                "morning-briefing".to_string()
+            )]),
+            body: Some(json!({
+                "bot_id": "bot-exec",
+                "title": "Morning briefing",
+                "instruction": "Summarize inbox",
+                "cron": "0 6 * * *",
+                "timezone": "Europe/Madrid"
+            })),
+            ..Default::default()
+        })
+        .await
+        .expect("upsert_bot_routine")["path"],
+        "/v1/bots/routines/morning-briefing"
+    );
+    assert_eq!(
+        ops.run_bot_routine(OperationCallParams {
+            path_params: BTreeMap::from([(
+                "routine_id".to_string(),
+                "morning-briefing".to_string()
+            )]),
+            ..Default::default()
+        })
+        .await
+        .expect("run_bot_routine")["path"],
+        "/v1/bots/routines/morning-briefing/run"
+    );
+    assert_eq!(
+        ops.list_bot_routine_runs(OperationCallParams::default())
+            .await
+            .expect("list_bot_routine_runs")["path"],
+        "/v1/bots/routines/runs"
+    );
+    assert_eq!(
+        ops.delete_bot_routine(OperationCallParams {
+            path_params: BTreeMap::from([(
+                "routine_id".to_string(),
+                "morning-briefing".to_string()
+            )]),
+            ..Default::default()
+        })
+        .await
+        .expect("delete_bot_routine")["path"],
+        "/v1/bots/routines/morning-briefing"
     );
 
     server.await.expect("server join");

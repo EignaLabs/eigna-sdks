@@ -15,6 +15,7 @@ import type {
   CreateResponseResponse,
   CreateTranscriptionResponse,
   CreateVideoGenerationResponse,
+  DeleteBotRoutineResponse,
   DeleteCloudVmResponse,
   DeleteDeviceResponse,
   DeleteDocumentResponse,
@@ -22,6 +23,7 @@ import type {
   EnqueueDeviceRelayResponse,
   EvaluateAutoLearningResponse,
   ExchangePluginOauthHandoffResponse,
+  ExchangePluginOauthProviderHandoffResponse,
   ExecCloudVmResponse,
   GenerateBotAvatarResponse,
   GetAutoLearningStatusResponse,
@@ -44,6 +46,8 @@ import type {
   IndexDocumentResponse,
   IngestBucketItemResponse,
   IngestObservationResponse,
+  ListBotRoutineRunsResponse,
+  ListBotRoutinesResponse,
   ListBotVoicesResponse,
   ListBucketItemsResponse,
   ListCloudVmFilesResponse,
@@ -66,6 +70,7 @@ import type {
   RegisterMachineResponse,
   RerankResponse,
   RunBotDuplexVoiceResponse,
+  RunBotRoutineResponse,
   RunCloudVmTerminalResponse,
   SendCloudVmInputResponse,
   StartPluginOauthResponse,
@@ -73,6 +78,7 @@ import type {
   SyncCloudVmVaultResponse,
   SynthesizeBotSpeechResponse,
   UploadDocumentResponse,
+  UpsertBotRoutineResponse,
   WakeCloudVmResponse,
 } from "./models.js";
 
@@ -109,6 +115,11 @@ export const OPENAPI_OPERATIONS = {
   createCloudBillingPortalSession: { operationId: "createCloudBillingPortalSession", method: "POST", path: "/v1/billing/cloud/portal", pathParams: [], hasBody: true },
   getCloudBillingStatus: { operationId: "getCloudBillingStatus", method: "GET", path: "/v1/billing/cloud/status", pathParams: [], hasBody: false },
   generateBotAvatar: { operationId: "generateBotAvatar", method: "POST", path: "/v1/bots/avatar", pathParams: [], hasBody: true },
+  listBotRoutines: { operationId: "listBotRoutines", method: "GET", path: "/v1/bots/routines", pathParams: [], hasBody: false },
+  listBotRoutineRuns: { operationId: "listBotRoutineRuns", method: "GET", path: "/v1/bots/routines/runs", pathParams: [], hasBody: false },
+  upsertBotRoutine: { operationId: "upsertBotRoutine", method: "PUT", path: "/v1/bots/routines/{routine_id}", pathParams: ["routine_id"], hasBody: true },
+  deleteBotRoutine: { operationId: "deleteBotRoutine", method: "DELETE", path: "/v1/bots/routines/{routine_id}", pathParams: ["routine_id"], hasBody: false },
+  runBotRoutine: { operationId: "runBotRoutine", method: "POST", path: "/v1/bots/routines/{routine_id}/run", pathParams: ["routine_id"], hasBody: false },
   runBotDuplexVoice: { operationId: "runBotDuplexVoice", method: "POST", path: "/v1/bots/voice/duplex", pathParams: [], hasBody: true },
   synthesizeBotSpeech: { operationId: "synthesizeBotSpeech", method: "POST", path: "/v1/bots/voice/speech", pathParams: [], hasBody: true },
   listBotVoices: { operationId: "listBotVoices", method: "GET", path: "/v1/bots/voices", pathParams: [], hasBody: false },
@@ -153,6 +164,7 @@ export const OPENAPI_OPERATIONS = {
   exchangePluginOauthHandoff: { operationId: "exchangePluginOauthHandoff", method: "POST", path: "/v1/plugins/oauth/exchange", pathParams: [], hasBody: true },
   listPluginOauthProviders: { operationId: "listPluginOauthProviders", method: "GET", path: "/v1/plugins/oauth/providers", pathParams: [], hasBody: false },
   handlePluginOauthCallback: { operationId: "handlePluginOauthCallback", method: "GET", path: "/v1/plugins/oauth/{provider}/callback", pathParams: ["provider"], hasBody: false },
+  exchangePluginOauthProviderHandoff: { operationId: "exchangePluginOauthProviderHandoff", method: "POST", path: "/v1/plugins/oauth/{provider}/exchange", pathParams: ["provider"], hasBody: true },
   refreshPluginOauthToken: { operationId: "refreshPluginOauthToken", method: "POST", path: "/v1/plugins/oauth/{provider}/refresh", pathParams: ["provider"], hasBody: true },
   startPluginOauth: { operationId: "startPluginOauth", method: "POST", path: "/v1/plugins/oauth/{provider}/start", pathParams: ["provider"], hasBody: true },
   getPlugin: { operationId: "getPlugin", method: "GET", path: "/v1/plugins/{plugin_id}", pathParams: ["plugin_id"], hasBody: false },
@@ -256,6 +268,26 @@ export class EignaOperations {
 
   generateBotAvatar<T = GenerateBotAvatarResponse>(params: OperationCallParams = {}): Promise<T> {
     return this.call<T>("generateBotAvatar", params);
+  }
+
+  listBotRoutines<T = ListBotRoutinesResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("listBotRoutines", params);
+  }
+
+  listBotRoutineRuns<T = ListBotRoutineRunsResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("listBotRoutineRuns", params);
+  }
+
+  upsertBotRoutine<T = UpsertBotRoutineResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("upsertBotRoutine", params);
+  }
+
+  deleteBotRoutine<T = DeleteBotRoutineResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("deleteBotRoutine", params);
+  }
+
+  runBotRoutine<T = RunBotRoutineResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("runBotRoutine", params);
   }
 
   runBotDuplexVoice<T = RunBotDuplexVoiceResponse>(params: OperationCallParams = {}): Promise<T> {
@@ -432,6 +464,10 @@ export class EignaOperations {
 
   handlePluginOauthCallback<T = unknown>(params: OperationCallParams = {}): Promise<T> {
     return this.call<T>("handlePluginOauthCallback", params);
+  }
+
+  exchangePluginOauthProviderHandoff<T = ExchangePluginOauthProviderHandoffResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("exchangePluginOauthProviderHandoff", params);
   }
 
   refreshPluginOauthToken<T = RefreshPluginOauthTokenResponse>(params: OperationCallParams = {}): Promise<T> {

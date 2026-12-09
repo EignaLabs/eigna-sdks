@@ -33,6 +33,11 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "createCloudBillingPortalSession": OpenApiOperationSpec(operation_id="createCloudBillingPortalSession", method_name="create_cloud_billing_portal_session", method="POST", path="/v1/billing/cloud/portal", path_params=(), has_body=True),
     "getCloudBillingStatus": OpenApiOperationSpec(operation_id="getCloudBillingStatus", method_name="get_cloud_billing_status", method="GET", path="/v1/billing/cloud/status", path_params=(), has_body=False),
     "generateBotAvatar": OpenApiOperationSpec(operation_id="generateBotAvatar", method_name="generate_bot_avatar", method="POST", path="/v1/bots/avatar", path_params=(), has_body=True),
+    "listBotRoutines": OpenApiOperationSpec(operation_id="listBotRoutines", method_name="list_bot_routines", method="GET", path="/v1/bots/routines", path_params=(), has_body=False),
+    "listBotRoutineRuns": OpenApiOperationSpec(operation_id="listBotRoutineRuns", method_name="list_bot_routine_runs", method="GET", path="/v1/bots/routines/runs", path_params=(), has_body=False),
+    "upsertBotRoutine": OpenApiOperationSpec(operation_id="upsertBotRoutine", method_name="upsert_bot_routine", method="PUT", path="/v1/bots/routines/{routine_id}", path_params=('routine_id',), has_body=True),
+    "deleteBotRoutine": OpenApiOperationSpec(operation_id="deleteBotRoutine", method_name="delete_bot_routine", method="DELETE", path="/v1/bots/routines/{routine_id}", path_params=('routine_id',), has_body=False),
+    "runBotRoutine": OpenApiOperationSpec(operation_id="runBotRoutine", method_name="run_bot_routine", method="POST", path="/v1/bots/routines/{routine_id}/run", path_params=('routine_id',), has_body=False),
     "runBotDuplexVoice": OpenApiOperationSpec(operation_id="runBotDuplexVoice", method_name="run_bot_duplex_voice", method="POST", path="/v1/bots/voice/duplex", path_params=(), has_body=True),
     "synthesizeBotSpeech": OpenApiOperationSpec(operation_id="synthesizeBotSpeech", method_name="synthesize_bot_speech", method="POST", path="/v1/bots/voice/speech", path_params=(), has_body=True),
     "listBotVoices": OpenApiOperationSpec(operation_id="listBotVoices", method_name="list_bot_voices", method="GET", path="/v1/bots/voices", path_params=(), has_body=False),
@@ -77,6 +82,7 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "exchangePluginOauthHandoff": OpenApiOperationSpec(operation_id="exchangePluginOauthHandoff", method_name="exchange_plugin_oauth_handoff", method="POST", path="/v1/plugins/oauth/exchange", path_params=(), has_body=True),
     "listPluginOauthProviders": OpenApiOperationSpec(operation_id="listPluginOauthProviders", method_name="list_plugin_oauth_providers", method="GET", path="/v1/plugins/oauth/providers", path_params=(), has_body=False),
     "handlePluginOauthCallback": OpenApiOperationSpec(operation_id="handlePluginOauthCallback", method_name="handle_plugin_oauth_callback", method="GET", path="/v1/plugins/oauth/{provider}/callback", path_params=('provider',), has_body=False),
+    "exchangePluginOauthProviderHandoff": OpenApiOperationSpec(operation_id="exchangePluginOauthProviderHandoff", method_name="exchange_plugin_oauth_provider_handoff", method="POST", path="/v1/plugins/oauth/{provider}/exchange", path_params=('provider',), has_body=True),
     "refreshPluginOauthToken": OpenApiOperationSpec(operation_id="refreshPluginOauthToken", method_name="refresh_plugin_oauth_token", method="POST", path="/v1/plugins/oauth/{provider}/refresh", path_params=('provider',), has_body=True),
     "startPluginOauth": OpenApiOperationSpec(operation_id="startPluginOauth", method_name="start_plugin_oauth", method="POST", path="/v1/plugins/oauth/{provider}/start", path_params=('provider',), has_body=True),
     "getPlugin": OpenApiOperationSpec(operation_id="getPlugin", method_name="get_plugin", method="GET", path="/v1/plugins/{plugin_id}", path_params=('plugin_id',), has_body=False),
@@ -332,6 +338,96 @@ class SyncOperationsApi:
     ) -> Any:
         return self.call(
             "generateBotAvatar",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_bot_routines(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listBotRoutines",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_bot_routine_runs(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listBotRoutineRuns",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def upsert_bot_routine(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "upsertBotRoutine",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def delete_bot_routine(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "deleteBotRoutine",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def run_bot_routine(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "runBotRoutine",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -1131,6 +1227,24 @@ class SyncOperationsApi:
             idempotency_key=idempotency_key,
         )
 
+    def exchange_plugin_oauth_provider_handoff(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "exchangePluginOauthProviderHandoff",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
     def refresh_plugin_oauth_token(
         self,
         *,
@@ -1655,6 +1769,96 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "generateBotAvatar",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_bot_routines(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listBotRoutines",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_bot_routine_runs(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listBotRoutineRuns",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def upsert_bot_routine(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "upsertBotRoutine",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def delete_bot_routine(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "deleteBotRoutine",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def run_bot_routine(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "runBotRoutine",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -2447,6 +2651,24 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "handlePluginOauthCallback",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def exchange_plugin_oauth_provider_handoff(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "exchangePluginOauthProviderHandoff",
             path_params=path_params,
             params=params,
             json_body=json_body,
