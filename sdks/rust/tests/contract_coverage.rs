@@ -17,7 +17,7 @@ fn contracts_dir() -> PathBuf {
 }
 
 #[tokio::test]
-async fn covers_and_mock_invokes_all_78_openapi_operations() {
+async fn covers_and_mock_invokes_all_81_openapi_operations() {
     let raw = fs::read_to_string(contracts_dir().join("eigna-public-rest.openapi.json"))
         .expect("read eigna-public-rest.openapi.json");
     let spec: Value = serde_json::from_str(&raw).expect("parse OpenAPI spec");
@@ -43,8 +43,8 @@ async fn covers_and_mock_invokes_all_78_openapi_operations() {
 
     assert_eq!(
         spec_ops.len(),
-        78,
-        "expected 78 public REST operations in eigna-public-rest.openapi.json"
+        81,
+        "expected 81 public REST operations in eigna-public-rest.openapi.json"
     );
     assert_eq!(OPENAPI_OPERATIONS.len(), spec_ops.len());
 
@@ -71,6 +71,9 @@ async fn covers_and_mock_invokes_all_78_openapi_operations() {
         "syncCloudVmVault",
         "rebuildCloudVm",
         "deleteCloudVm",
+        "listCloudVmChannels",
+        "pairCloudVmChannel",
+        "actOnCloudVmChannel",
         "getBrandTheme",
         "putBrandTheme",
         "getCloudBillingCatalog",
@@ -107,7 +110,7 @@ async fn covers_and_mock_invokes_all_78_openapi_operations() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
     let addr = listener.local_addr().expect("local_addr");
-    let total_expected = spec_ops.len() + 21;
+    let total_expected = spec_ops.len() + 24;
 
     let server = tokio::spawn(async move {
         let mut handled = 0usize;
@@ -267,6 +270,41 @@ async fn covers_and_mock_invokes_all_78_openapi_operations() {
         .await
         .expect("sync_cloud_vm_vault")["path"],
         "/v1/cloud-vms/bot-ops/vault"
+    );
+    assert_eq!(
+        ops.list_cloud_vm_channels(OperationCallParams {
+            path_params: BTreeMap::from([("bot_id".to_string(), "bot-ops".to_string())]),
+            ..Default::default()
+        })
+        .await
+        .expect("list_cloud_vm_channels")["path"],
+        "/v1/cloud-vms/bot-ops/channels"
+    );
+    assert_eq!(
+        ops.pair_cloud_vm_channel(OperationCallParams {
+            path_params: BTreeMap::from([
+                ("bot_id".to_string(), "bot-ops".to_string()),
+                ("channel".to_string(), "whatsapp".to_string()),
+            ]),
+            body: Some(json!({ "force_refresh": true })),
+            ..Default::default()
+        })
+        .await
+        .expect("pair_cloud_vm_channel")["path"],
+        "/v1/cloud-vms/bot-ops/channels/whatsapp/pair"
+    );
+    assert_eq!(
+        ops.act_on_cloud_vm_channel(OperationCallParams {
+            path_params: BTreeMap::from([
+                ("bot_id".to_string(), "bot-ops".to_string()),
+                ("channel".to_string(), "whatsapp".to_string()),
+            ]),
+            body: Some(json!({ "action": "approve", "code": "ABC123" })),
+            ..Default::default()
+        })
+        .await
+        .expect("act_on_cloud_vm_channel")["path"],
+        "/v1/cloud-vms/bot-ops/channels/whatsapp/action"
     );
     assert_eq!(
         ops.list_plugin_oauth_providers(OperationCallParams::default())

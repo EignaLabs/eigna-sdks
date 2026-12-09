@@ -2032,6 +2032,317 @@
         ]
       }
     },
+    "/v1/cloud-vms/{bot_id}/channels": {
+      "get": {
+        "operationId": "listCloudVmChannels",
+        "summary": "List Cloud microVM messaging channels",
+        "description": "Lists WhatsApp, Signal, and Telegram QR pairing and direct-message policy states inside a bot's Cloud microVM.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListCloudVmChannelsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          }
+        ]
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/channels/{channel}/action": {
+      "post": {
+        "operationId": "actOnCloudVmChannel",
+        "summary": "Act on Cloud microVM messaging channel",
+        "description": "Executes approve, dismiss, set_policy, or logout actions for a messaging channel inside a bot's Cloud microVM.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ActOnCloudVmChannelResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          },
+          {
+            "name": "channel",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Messaging channel path parameter: whatsapp, signal, or telegram."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActOnCloudVmChannelRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/cloud-vms/{bot_id}/channels/{channel}/pair": {
+      "post": {
+        "operationId": "pairCloudVmChannel",
+        "summary": "Pair Cloud microVM messaging channel",
+        "description": "Starts or refreshes companion QR pairing for whatsapp, signal, or telegram inside a bot's isolated Cloud microVM.",
+        "tags": [
+          "Cloud VMs"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PairCloudVmChannelResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Requested resource was not found in the authenticated organization.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "bot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Bot identifier path parameter."
+          },
+          {
+            "name": "channel",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Messaging channel path parameter: whatsapp, signal, or telegram."
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PairCloudVmChannelRequestBody"
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/cloud-vms/{bot_id}/exec": {
       "post": {
         "operationId": "execCloudVm",
@@ -6692,6 +7003,136 @@
       }
     },
     "schemas": {
+      "ActOnCloudVmChannelRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Messaging channel path parameter: whatsapp, signal, or telegram."
+          },
+          "action": {
+            "type": "string",
+            "description": "Channel action: approve, dismiss, set_policy, or logout."
+          },
+          "code": {
+            "type": "string",
+            "description": "Uppercase alphanumeric pairing code required for approve and dismiss actions."
+          },
+          "dm_policy": {
+            "type": "string",
+            "description": "Target direct-message policy for set_policy actions: pairing, allowlist, or disabled."
+          },
+          "allow_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Approved sender identifiers for set_policy actions."
+          }
+        },
+        "required": [
+          "bot_id",
+          "channel",
+          "action"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action."
+      },
+      "ActOnCloudVmChannelRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "Channel action: approve, dismiss, set_policy, or logout."
+          },
+          "code": {
+            "type": "string",
+            "description": "Uppercase alphanumeric pairing code required for approve and dismiss actions."
+          },
+          "dm_policy": {
+            "type": "string",
+            "description": "Target direct-message policy for set_policy actions: pairing, allowlist, or disabled."
+          },
+          "allow_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Approved sender identifiers for set_policy actions."
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action."
+      },
+      "ActOnCloudVmChannelResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Messaging channel identifier: whatsapp, signal, or telegram."
+          },
+          "status": {
+            "type": "string",
+            "description": "Current lifecycle status: disconnected, awaiting_scan, connected, or error."
+          },
+          "qr": {
+            "type": "string",
+            "description": "Active QR pairing payload string when awaiting scan, or null when absent."
+          },
+          "qr_version": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Monotonically increasing QR rotation counter."
+          },
+          "linked_identity": {
+            "type": "string",
+            "description": "Linked account identity when connected, or null when unlinked."
+          },
+          "dm_policy": {
+            "type": "string",
+            "description": "Direct-message policy: pairing, allowlist, or disabled."
+          },
+          "allow_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Approved sender identifiers permitted to reach the bot directly."
+          },
+          "pairing_requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CloudVmChannelPairingRequest"
+            },
+            "description": "Pending inbound pairing requests awaiting approval or dismissal."
+          },
+          "last_error": {
+            "type": "string",
+            "description": "Sanitized actionable status detail when present, or null."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 UTC timestamp of the last state update."
+          }
+        },
+        "required": [
+          "channel",
+          "status",
+          "qr_version",
+          "dm_policy",
+          "updated_at"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action."
+      },
       "AutoLearningCycle": {
         "type": "object",
         "additionalProperties": false,
@@ -7752,6 +8193,97 @@
           "updated_at"
         ],
         "description": "Sanitized public view of an isolated per-bot Cloud microVM."
+      },
+      "CloudVmChannelPairingRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "Uppercase alphanumeric pairing approval code (4 to 16 characters)."
+          },
+          "sender_id": {
+            "type": "string",
+            "description": "Sanitized sender identifier such as phone number or handle."
+          },
+          "sender_label": {
+            "type": "string",
+            "description": "Human-readable sender display label."
+          },
+          "requested_at": {
+            "type": "string",
+            "description": "RFC-3339 UTC timestamp when the sender requested pairing."
+          }
+        },
+        "required": [
+          "code",
+          "sender_id",
+          "sender_label",
+          "requested_at"
+        ],
+        "description": "Pending inbound sender pairing request for a Cloud microVM messaging channel."
+      },
+      "CloudVmChannelState": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Messaging channel identifier: whatsapp, signal, or telegram."
+          },
+          "status": {
+            "type": "string",
+            "description": "Current lifecycle status: disconnected, awaiting_scan, connected, or error."
+          },
+          "qr": {
+            "type": "string",
+            "description": "Active QR pairing payload string when awaiting scan, or null when absent."
+          },
+          "qr_version": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Monotonically increasing QR rotation counter."
+          },
+          "linked_identity": {
+            "type": "string",
+            "description": "Linked account identity when connected, or null when unlinked."
+          },
+          "dm_policy": {
+            "type": "string",
+            "description": "Direct-message policy: pairing, allowlist, or disabled."
+          },
+          "allow_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Approved sender identifiers permitted to reach the bot directly."
+          },
+          "pairing_requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CloudVmChannelPairingRequest"
+            },
+            "description": "Pending inbound pairing requests awaiting approval or dismissal."
+          },
+          "last_error": {
+            "type": "string",
+            "description": "Sanitized actionable status detail when present, or null."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 UTC timestamp of the last state update."
+          }
+        },
+        "required": [
+          "channel",
+          "status",
+          "qr_version",
+          "dm_policy",
+          "updated_at"
+        ],
+        "description": "Pairing status, QR code, and direct-message policy for a Cloud microVM messaging channel."
       },
       "CloudVmPowerState": {
         "type": "string",
@@ -11581,6 +12113,41 @@
         ],
         "description": "Organization collector bucket page returned by GET /v1/collector/bucket."
       },
+      "ListCloudVmChannelsRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Path parameters for GET /v1/cloud-vms/{bot_id}/channels."
+      },
+      "ListCloudVmChannelsResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier whose Cloud microVM channels were queried."
+          },
+          "channels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CloudVmChannelState"
+            },
+            "description": "Pairing and policy states for all supported messaging channels on the microVM."
+          }
+        },
+        "required": [
+          "bot_id"
+        ],
+        "description": "Response body for GET /v1/cloud-vms/{bot_id}/channels."
+      },
       "ListCloudVmFilesRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -12113,6 +12680,110 @@
           "owned_by"
         ],
         "description": "Public model summary entry returned by GET /v1/models."
+      },
+      "PairCloudVmChannelRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "bot_id": {
+            "type": "string",
+            "description": "Bot identifier path parameter."
+          },
+          "channel": {
+            "type": "string",
+            "description": "Messaging channel path parameter: whatsapp, signal, or telegram."
+          },
+          "force_refresh": {
+            "type": "boolean",
+            "description": "When true, refreshes any active login session and emits a fresh QR payload."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Optional device label presented during companion linking (up to 64 characters)."
+          }
+        },
+        "required": [
+          "bot_id",
+          "channel"
+        ],
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair."
+      },
+      "PairCloudVmChannelRequestBody": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "force_refresh": {
+            "type": "boolean",
+            "description": "When true, refreshes any active login session and emits a fresh QR payload."
+          },
+          "device_name": {
+            "type": "string",
+            "description": "Optional device label presented during companion linking (up to 64 characters)."
+          }
+        },
+        "description": "Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair."
+      },
+      "PairCloudVmChannelResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "channel": {
+            "type": "string",
+            "description": "Messaging channel identifier: whatsapp, signal, or telegram."
+          },
+          "status": {
+            "type": "string",
+            "description": "Current lifecycle status: disconnected, awaiting_scan, connected, or error."
+          },
+          "qr": {
+            "type": "string",
+            "description": "Active QR pairing payload string when awaiting scan, or null when absent."
+          },
+          "qr_version": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Monotonically increasing QR rotation counter."
+          },
+          "linked_identity": {
+            "type": "string",
+            "description": "Linked account identity when connected, or null when unlinked."
+          },
+          "dm_policy": {
+            "type": "string",
+            "description": "Direct-message policy: pairing, allowlist, or disabled."
+          },
+          "allow_from": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Approved sender identifiers permitted to reach the bot directly."
+          },
+          "pairing_requests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CloudVmChannelPairingRequest"
+            },
+            "description": "Pending inbound pairing requests awaiting approval or dismissal."
+          },
+          "last_error": {
+            "type": "string",
+            "description": "Sanitized actionable status detail when present, or null."
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "RFC-3339 UTC timestamp of the last state update."
+          }
+        },
+        "required": [
+          "channel",
+          "status",
+          "qr_version",
+          "dm_policy",
+          "updated_at"
+        ],
+        "description": "Response body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair."
       },
       "PauseCloudVmRequest": {
         "type": "object",

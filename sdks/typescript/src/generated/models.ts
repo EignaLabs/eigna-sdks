@@ -1,6 +1,58 @@
 // Auto-generated from contracts/eigna-public-rest.openapi.json.
 // Do not edit by hand. Regenerate with `node scripts/generate-ts-contracts.mjs`.
 
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action. */
+export interface ActOnCloudVmChannelRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Messaging channel path parameter: whatsapp, signal, or telegram. */
+  channel: string;
+  /** Channel action: approve, dismiss, set_policy, or logout. */
+  action: string;
+  /** Uppercase alphanumeric pairing code required for approve and dismiss actions. */
+  code?: string;
+  /** Target direct-message policy for set_policy actions: pairing, allowlist, or disabled. */
+  dm_policy?: string;
+  /** Approved sender identifiers for set_policy actions. */
+  allow_from?: string[];
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action. */
+export interface ActOnCloudVmChannelRequestBody {
+  /** Channel action: approve, dismiss, set_policy, or logout. */
+  action: string;
+  /** Uppercase alphanumeric pairing code required for approve and dismiss actions. */
+  code?: string;
+  /** Target direct-message policy for set_policy actions: pairing, allowlist, or disabled. */
+  dm_policy?: string;
+  /** Approved sender identifiers for set_policy actions. */
+  allow_from?: string[];
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action. */
+export interface ActOnCloudVmChannelResponse {
+  /** Messaging channel identifier: whatsapp, signal, or telegram. */
+  channel: string;
+  /** Current lifecycle status: disconnected, awaiting_scan, connected, or error. */
+  status: string;
+  /** Active QR pairing payload string when awaiting scan, or null when absent. */
+  qr?: string;
+  /** Monotonically increasing QR rotation counter. */
+  qr_version: number;
+  /** Linked account identity when connected, or null when unlinked. */
+  linked_identity?: string;
+  /** Direct-message policy: pairing, allowlist, or disabled. */
+  dm_policy: string;
+  /** Approved sender identifiers permitted to reach the bot directly. */
+  allow_from?: string[];
+  /** Pending inbound pairing requests awaiting approval or dismissal. */
+  pairing_requests?: CloudVmChannelPairingRequest[];
+  /** Sanitized actionable status detail when present, or null. */
+  last_error?: string;
+  /** RFC-3339 UTC timestamp of the last state update. */
+  updated_at: string;
+}
+
 /** Recorded own-weight auto-learning cycle gated by sealed evaluations. */
 export interface AutoLearningCycle {
   /** Unique cycle identifier. */
@@ -420,6 +472,42 @@ export interface CloudVm {
   /** RFC-3339 creation timestamp. */
   created_at: string;
   /** RFC-3339 last update timestamp. */
+  updated_at: string;
+}
+
+/** Pending inbound sender pairing request for a Cloud microVM messaging channel. */
+export interface CloudVmChannelPairingRequest {
+  /** Uppercase alphanumeric pairing approval code (4 to 16 characters). */
+  code: string;
+  /** Sanitized sender identifier such as phone number or handle. */
+  sender_id: string;
+  /** Human-readable sender display label. */
+  sender_label: string;
+  /** RFC-3339 UTC timestamp when the sender requested pairing. */
+  requested_at: string;
+}
+
+/** Pairing status, QR code, and direct-message policy for a Cloud microVM messaging channel. */
+export interface CloudVmChannelState {
+  /** Messaging channel identifier: whatsapp, signal, or telegram. */
+  channel: string;
+  /** Current lifecycle status: disconnected, awaiting_scan, connected, or error. */
+  status: string;
+  /** Active QR pairing payload string when awaiting scan, or null when absent. */
+  qr?: string;
+  /** Monotonically increasing QR rotation counter. */
+  qr_version: number;
+  /** Linked account identity when connected, or null when unlinked. */
+  linked_identity?: string;
+  /** Direct-message policy: pairing, allowlist, or disabled. */
+  dm_policy: string;
+  /** Approved sender identifiers permitted to reach the bot directly. */
+  allow_from?: string[];
+  /** Pending inbound pairing requests awaiting approval or dismissal. */
+  pairing_requests?: CloudVmChannelPairingRequest[];
+  /** Sanitized actionable status detail when present, or null. */
+  last_error?: string;
+  /** RFC-3339 UTC timestamp of the last state update. */
   updated_at: string;
 }
 
@@ -1937,6 +2025,20 @@ export interface ListBucketItemsResponse {
   jobs?: CollectionJobStatus[];
 }
 
+/** Path parameters for GET /v1/cloud-vms/{bot_id}/channels. */
+export interface ListCloudVmChannelsRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+}
+
+/** Response body for GET /v1/cloud-vms/{bot_id}/channels. */
+export interface ListCloudVmChannelsResponse {
+  /** Bot identifier whose Cloud microVM channels were queried. */
+  bot_id: string;
+  /** Pairing and policy states for all supported messaging channels on the microVM. */
+  channels?: CloudVmChannelState[];
+}
+
 /** Path and query parameters for GET /v1/cloud-vms/{bot_id}/files. */
 export interface ListCloudVmFilesRequest {
   /** Bot identifier path parameter. */
@@ -2148,6 +2250,50 @@ export interface ModelSummary {
   can_share?: boolean;
   /** Dynamic model capability flags. */
   capabilities?: ModelCapabilities;
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair. */
+export interface PairCloudVmChannelRequest {
+  /** Bot identifier path parameter. */
+  bot_id: string;
+  /** Messaging channel path parameter: whatsapp, signal, or telegram. */
+  channel: string;
+  /** When true, refreshes any active login session and emits a fresh QR payload. */
+  force_refresh?: boolean;
+  /** Optional device label presented during companion linking (up to 64 characters). */
+  device_name?: string;
+}
+
+/** Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair. */
+export interface PairCloudVmChannelRequestBody {
+  /** When true, refreshes any active login session and emits a fresh QR payload. */
+  force_refresh?: boolean;
+  /** Optional device label presented during companion linking (up to 64 characters). */
+  device_name?: string;
+}
+
+/** Response body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair. */
+export interface PairCloudVmChannelResponse {
+  /** Messaging channel identifier: whatsapp, signal, or telegram. */
+  channel: string;
+  /** Current lifecycle status: disconnected, awaiting_scan, connected, or error. */
+  status: string;
+  /** Active QR pairing payload string when awaiting scan, or null when absent. */
+  qr?: string;
+  /** Monotonically increasing QR rotation counter. */
+  qr_version: number;
+  /** Linked account identity when connected, or null when unlinked. */
+  linked_identity?: string;
+  /** Direct-message policy: pairing, allowlist, or disabled. */
+  dm_policy: string;
+  /** Approved sender identifiers permitted to reach the bot directly. */
+  allow_from?: string[];
+  /** Pending inbound pairing requests awaiting approval or dismissal. */
+  pairing_requests?: CloudVmChannelPairingRequest[];
+  /** Sanitized actionable status detail when present, or null. */
+  last_error?: string;
+  /** RFC-3339 UTC timestamp of the last state update. */
+  updated_at: string;
 }
 
 /** Path parameters for POST /v1/cloud-vms/{bot_id}/pause. */
@@ -3187,6 +3333,9 @@ export interface WorkspaceFileEntry {
 }
 
 export const OPENAPI_SCHEMA_NAMES = [
+  "ActOnCloudVmChannelRequest",
+  "ActOnCloudVmChannelRequestBody",
+  "ActOnCloudVmChannelResponse",
   "AutoLearningCycle",
   "AutoLearningCycleStatus",
   "BillingTier",
@@ -3213,6 +3362,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "CloudBillingPlan",
   "CloudPlanLimits",
   "CloudVm",
+  "CloudVmChannelPairingRequest",
+  "CloudVmChannelState",
   "CloudVmPowerState",
   "CloudVmQuota",
   "CollectedUnit",
@@ -3332,6 +3483,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ListBotVoicesResponse",
   "ListBucketItemsRequest",
   "ListBucketItemsResponse",
+  "ListCloudVmChannelsRequest",
+  "ListCloudVmChannelsResponse",
   "ListCloudVmFilesRequest",
   "ListCloudVmFilesResponse",
   "ListCloudVmsRequest",
@@ -3353,6 +3506,9 @@ export const OPENAPI_SCHEMA_NAMES = [
   "McpJsonRpcError",
   "ModelCapabilities",
   "ModelSummary",
+  "PairCloudVmChannelRequest",
+  "PairCloudVmChannelRequestBody",
+  "PairCloudVmChannelResponse",
   "PauseCloudVmRequest",
   "PauseCloudVmResponse",
   "PluginOauthProvider",

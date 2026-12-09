@@ -413,6 +413,132 @@ message DeleteCloudVmResponse {
   string vm_id = 3 [json_name = "vm_id"];
 }
 
+// Pending inbound sender pairing request for a Cloud microVM messaging channel.
+message CloudVmChannelPairingRequest {
+  // Uppercase alphanumeric pairing approval code (4 to 16 characters).
+  string code = 1 [json_name = "code"];
+  // Sanitized sender identifier such as phone number or handle.
+  string sender_id = 2 [json_name = "sender_id"];
+  // Human-readable sender display label.
+  string sender_label = 3 [json_name = "sender_label"];
+  // RFC-3339 UTC timestamp when the sender requested pairing.
+  string requested_at = 4 [json_name = "requested_at"];
+}
+
+// Pairing status, QR code, and direct-message policy for a Cloud microVM messaging channel.
+message CloudVmChannelState {
+  // Messaging channel identifier: whatsapp, signal, or telegram.
+  string channel = 1 [json_name = "channel"];
+  // Current lifecycle status: disconnected, awaiting_scan, connected, or error.
+  string status = 2 [json_name = "status"];
+  // Active QR pairing payload string when awaiting scan, or null when absent.
+  optional string qr = 3 [json_name = "qr"];
+  // Monotonically increasing QR rotation counter.
+  uint32 qr_version = 4 [json_name = "qr_version"];
+  // Linked account identity when connected, or null when unlinked.
+  optional string linked_identity = 5 [json_name = "linked_identity"];
+  // Direct-message policy: pairing, allowlist, or disabled.
+  string dm_policy = 6 [json_name = "dm_policy"];
+  // Approved sender identifiers permitted to reach the bot directly.
+  repeated string allow_from = 7 [json_name = "allow_from"];
+  // Pending inbound pairing requests awaiting approval or dismissal.
+  repeated CloudVmChannelPairingRequest pairing_requests = 8 [json_name = "pairing_requests"];
+  // Sanitized actionable status detail when present, or null.
+  optional string last_error = 9 [json_name = "last_error"];
+  // RFC-3339 UTC timestamp of the last state update.
+  string updated_at = 10 [json_name = "updated_at"];
+}
+
+// Path parameters for GET /v1/cloud-vms/{bot_id}/channels.
+message ListCloudVmChannelsRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+}
+
+// Response body for GET /v1/cloud-vms/{bot_id}/channels.
+message ListCloudVmChannelsResponse {
+  // Bot identifier whose Cloud microVM channels were queried.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Pairing and policy states for all supported messaging channels on the microVM.
+  repeated CloudVmChannelState channels = 2 [json_name = "channels"];
+}
+
+// Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair.
+message PairCloudVmChannelRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Messaging channel path parameter: whatsapp, signal, or telegram.
+  string channel = 2 [json_name = "channel"];
+  // When true, refreshes any active login session and emits a fresh QR payload.
+  optional bool force_refresh = 3 [json_name = "force_refresh"];
+  // Optional device label presented during companion linking (up to 64 characters).
+  optional string device_name = 4 [json_name = "device_name"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair.
+message PairCloudVmChannelResponse {
+  // Messaging channel identifier: whatsapp, signal, or telegram.
+  string channel = 1 [json_name = "channel"];
+  // Current lifecycle status: disconnected, awaiting_scan, connected, or error.
+  string status = 2 [json_name = "status"];
+  // Active QR pairing payload string when awaiting scan, or null when absent.
+  optional string qr = 3 [json_name = "qr"];
+  // Monotonically increasing QR rotation counter.
+  uint32 qr_version = 4 [json_name = "qr_version"];
+  // Linked account identity when connected, or null when unlinked.
+  optional string linked_identity = 5 [json_name = "linked_identity"];
+  // Direct-message policy: pairing, allowlist, or disabled.
+  string dm_policy = 6 [json_name = "dm_policy"];
+  // Approved sender identifiers permitted to reach the bot directly.
+  repeated string allow_from = 7 [json_name = "allow_from"];
+  // Pending inbound pairing requests awaiting approval or dismissal.
+  repeated CloudVmChannelPairingRequest pairing_requests = 8 [json_name = "pairing_requests"];
+  // Sanitized actionable status detail when present, or null.
+  optional string last_error = 9 [json_name = "last_error"];
+  // RFC-3339 UTC timestamp of the last state update.
+  string updated_at = 10 [json_name = "updated_at"];
+}
+
+// Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action.
+message ActOnCloudVmChannelRequest {
+  // Bot identifier path parameter.
+  string bot_id = 1 [json_name = "bot_id"];
+  // Messaging channel path parameter: whatsapp, signal, or telegram.
+  string channel = 2 [json_name = "channel"];
+  // Channel action: approve, dismiss, set_policy, or logout.
+  string action = 3 [json_name = "action"];
+  // Uppercase alphanumeric pairing code required for approve and dismiss actions.
+  optional string code = 4 [json_name = "code"];
+  // Target direct-message policy for set_policy actions: pairing, allowlist, or disabled.
+  optional string dm_policy = 5 [json_name = "dm_policy"];
+  // Approved sender identifiers for set_policy actions.
+  repeated string allow_from = 6 [json_name = "allow_from"];
+}
+
+// Response body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/action.
+message ActOnCloudVmChannelResponse {
+  // Messaging channel identifier: whatsapp, signal, or telegram.
+  string channel = 1 [json_name = "channel"];
+  // Current lifecycle status: disconnected, awaiting_scan, connected, or error.
+  string status = 2 [json_name = "status"];
+  // Active QR pairing payload string when awaiting scan, or null when absent.
+  optional string qr = 3 [json_name = "qr"];
+  // Monotonically increasing QR rotation counter.
+  uint32 qr_version = 4 [json_name = "qr_version"];
+  // Linked account identity when connected, or null when unlinked.
+  optional string linked_identity = 5 [json_name = "linked_identity"];
+  // Direct-message policy: pairing, allowlist, or disabled.
+  string dm_policy = 6 [json_name = "dm_policy"];
+  // Approved sender identifiers permitted to reach the bot directly.
+  repeated string allow_from = 7 [json_name = "allow_from"];
+  // Pending inbound pairing requests awaiting approval or dismissal.
+  repeated CloudVmChannelPairingRequest pairing_requests = 8 [json_name = "pairing_requests"];
+  // Sanitized actionable status detail when present, or null.
+  optional string last_error = 9 [json_name = "last_error"];
+  // RFC-3339 UTC timestamp of the last state update.
+  string updated_at = 10 [json_name = "updated_at"];
+}
+
 // Per-bot isolated Cloud microVM lifecycle, desktop screen, terminal, files, and vault service.
 service CloudVmsService {
   // List all isolated Cloud microVMs owned by the authenticated organization.
@@ -599,6 +725,50 @@ service CloudVmsService {
       description: "Destroys a bot's isolated Cloud microVM and removes its allocation record."
       tag: "Cloud VMs"
       auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // List pairing and direct-message policy states for all messaging channels on a Cloud microVM.
+  rpc ListCloudVmChannels(ListCloudVmChannelsRequest) returns (ListCloudVmChannelsResponse) {
+    option (http) = {
+      method: "GET"
+      path: "/v1/cloud-vms/{bot_id}/channels"
+      operation_id: "listCloudVmChannels"
+      summary: "List Cloud microVM messaging channels"
+      description: "Lists WhatsApp, Signal, and Telegram QR pairing and direct-message policy states inside a bot's Cloud microVM."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      success_status: 200
+    };
+  }
+
+  // Initiate or refresh QR pairing for a messaging channel inside a Cloud microVM.
+  rpc PairCloudVmChannel(PairCloudVmChannelRequest) returns (PairCloudVmChannelResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/channels/{channel}/pair"
+      operation_id: "pairCloudVmChannel"
+      summary: "Pair Cloud microVM messaging channel"
+      description: "Starts or refreshes companion QR pairing for whatsapp, signal, or telegram inside a bot's isolated Cloud microVM."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
+      success_status: 200
+    };
+  }
+
+  // Approve or dismiss a pending pairing request, update direct-message policy, or log out a Cloud microVM channel.
+  rpc ActOnCloudVmChannel(ActOnCloudVmChannelRequest) returns (ActOnCloudVmChannelResponse) {
+    option (http) = {
+      method: "POST"
+      path: "/v1/cloud-vms/{bot_id}/channels/{channel}/action"
+      operation_id: "actOnCloudVmChannel"
+      summary: "Act on Cloud microVM messaging channel"
+      description: "Executes approve, dismiss, set_policy, or logout actions for a messaging channel inside a bot's Cloud microVM."
+      tag: "Cloud VMs"
+      auth: "bearer_or_pq"
+      content_type: "application/json"
       success_status: 200
     };
   }

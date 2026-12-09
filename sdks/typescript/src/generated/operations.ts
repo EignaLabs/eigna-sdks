@@ -3,6 +3,7 @@
 
 import type { RequestOptions } from "../index.js";
 import type {
+  ActOnCloudVmChannelResponse,
   CallMcpResponse,
   ClearCloudVmFilesResponse,
   CloneBotVoiceResponse,
@@ -50,6 +51,7 @@ import type {
   ListBotRoutinesResponse,
   ListBotVoicesResponse,
   ListBucketItemsResponse,
+  ListCloudVmChannelsResponse,
   ListCloudVmFilesResponse,
   ListCloudVmsResponse,
   ListDevicesResponse,
@@ -59,6 +61,7 @@ import type {
   ListPluginOauthProvidersResponse,
   ListPluginsResponse,
   ListVaultRecordsResponse,
+  PairCloudVmChannelResponse,
   PauseCloudVmResponse,
   PollDeviceRelayResponse,
   PutBrandThemeResponse,
@@ -129,6 +132,9 @@ export const OPENAPI_OPERATIONS = {
   listCloudVms: { operationId: "listCloudVms", method: "GET", path: "/v1/cloud-vms", pathParams: [], hasBody: false },
   createCloudVm: { operationId: "createCloudVm", method: "POST", path: "/v1/cloud-vms", pathParams: [], hasBody: true },
   deleteCloudVm: { operationId: "deleteCloudVm", method: "DELETE", path: "/v1/cloud-vms/{bot_id}", pathParams: ["bot_id"], hasBody: false },
+  listCloudVmChannels: { operationId: "listCloudVmChannels", method: "GET", path: "/v1/cloud-vms/{bot_id}/channels", pathParams: ["bot_id"], hasBody: false },
+  actOnCloudVmChannel: { operationId: "actOnCloudVmChannel", method: "POST", path: "/v1/cloud-vms/{bot_id}/channels/{channel}/action", pathParams: ["bot_id", "channel"], hasBody: true },
+  pairCloudVmChannel: { operationId: "pairCloudVmChannel", method: "POST", path: "/v1/cloud-vms/{bot_id}/channels/{channel}/pair", pathParams: ["bot_id", "channel"], hasBody: true },
   execCloudVm: { operationId: "execCloudVm", method: "POST", path: "/v1/cloud-vms/{bot_id}/exec", pathParams: ["bot_id"], hasBody: true },
   listCloudVmFiles: { operationId: "listCloudVmFiles", method: "GET", path: "/v1/cloud-vms/{bot_id}/files", pathParams: ["bot_id"], hasBody: false },
   clearCloudVmFiles: { operationId: "clearCloudVmFiles", method: "DELETE", path: "/v1/cloud-vms/{bot_id}/files", pathParams: ["bot_id"], hasBody: false },
@@ -324,6 +330,18 @@ export class EignaOperations {
 
   deleteCloudVm<T = DeleteCloudVmResponse>(params: OperationCallParams = {}): Promise<T> {
     return this.call<T>("deleteCloudVm", params);
+  }
+
+  listCloudVmChannels<T = ListCloudVmChannelsResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("listCloudVmChannels", params);
+  }
+
+  actOnCloudVmChannel<T = ActOnCloudVmChannelResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("actOnCloudVmChannel", params);
+  }
+
+  pairCloudVmChannel<T = PairCloudVmChannelResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("pairCloudVmChannel", params);
   }
 
   execCloudVm<T = ExecCloudVmResponse>(params: OperationCallParams = {}): Promise<T> {

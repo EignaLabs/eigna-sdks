@@ -31,6 +31,105 @@ def _model_to_dict(instance: Any, wire_map: dict[str, str]) -> dict[str, Any]:
     return out
 
 @dataclass
+class ActOnCloudVmChannelRequest:
+    bot_id: str
+    channel: str
+    action: str
+    code: str | None = None
+    dm_policy: str | None = None
+    allow_from: list[str] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ActOnCloudVmChannelRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'channel' in data:
+            kwargs['channel'] = data['channel']
+        if 'action' in data:
+            kwargs['action'] = data['action']
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'dm_policy' in data:
+            kwargs['dm_policy'] = data['dm_policy']
+        if 'allow_from' in data:
+            kwargs['allow_from'] = data['allow_from']
+        return cls(**kwargs)
+
+@dataclass
+class ActOnCloudVmChannelRequestBody:
+    action: str
+    code: str | None = None
+    dm_policy: str | None = None
+    allow_from: list[str] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ActOnCloudVmChannelRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'action' in data:
+            kwargs['action'] = data['action']
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'dm_policy' in data:
+            kwargs['dm_policy'] = data['dm_policy']
+        if 'allow_from' in data:
+            kwargs['allow_from'] = data['allow_from']
+        return cls(**kwargs)
+
+@dataclass
+class ActOnCloudVmChannelResponse:
+    channel: str
+    status: str
+    qr_version: int
+    dm_policy: str
+    updated_at: str
+    qr: str | None = None
+    linked_identity: str | None = None
+    allow_from: list[str] | None = None
+    pairing_requests: list[CloudVmChannelPairingRequest] | None = None
+    last_error: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ActOnCloudVmChannelResponse:
+        kwargs: dict[str, Any] = {}
+        if 'channel' in data:
+            kwargs['channel'] = data['channel']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'qr_version' in data:
+            kwargs['qr_version'] = data['qr_version']
+        if 'dm_policy' in data:
+            kwargs['dm_policy'] = data['dm_policy']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'qr' in data:
+            kwargs['qr'] = data['qr']
+        if 'linked_identity' in data:
+            kwargs['linked_identity'] = data['linked_identity']
+        if 'allow_from' in data:
+            kwargs['allow_from'] = data['allow_from']
+        if 'pairing_requests' in data:
+            kwargs['pairing_requests'] = data['pairing_requests']
+        if 'last_error' in data:
+            kwargs['last_error'] = data['last_error']
+        return cls(**kwargs)
+
+@dataclass
 class AutoLearningCycle:
     cycle_id: str
     org_id: str
@@ -827,6 +926,74 @@ class CloudVm:
             kwargs['created_at'] = data['created_at']
         if 'updated_at' in data:
             kwargs['updated_at'] = data['updated_at']
+        return cls(**kwargs)
+
+@dataclass
+class CloudVmChannelPairingRequest:
+    code: str
+    sender_id: str
+    sender_label: str
+    requested_at: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloudVmChannelPairingRequest:
+        kwargs: dict[str, Any] = {}
+        if 'code' in data:
+            kwargs['code'] = data['code']
+        if 'sender_id' in data:
+            kwargs['sender_id'] = data['sender_id']
+        if 'sender_label' in data:
+            kwargs['sender_label'] = data['sender_label']
+        if 'requested_at' in data:
+            kwargs['requested_at'] = data['requested_at']
+        return cls(**kwargs)
+
+@dataclass
+class CloudVmChannelState:
+    channel: str
+    status: str
+    qr_version: int
+    dm_policy: str
+    updated_at: str
+    qr: str | None = None
+    linked_identity: str | None = None
+    allow_from: list[str] | None = None
+    pairing_requests: list[CloudVmChannelPairingRequest] | None = None
+    last_error: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> CloudVmChannelState:
+        kwargs: dict[str, Any] = {}
+        if 'channel' in data:
+            kwargs['channel'] = data['channel']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'qr_version' in data:
+            kwargs['qr_version'] = data['qr_version']
+        if 'dm_policy' in data:
+            kwargs['dm_policy'] = data['dm_policy']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'qr' in data:
+            kwargs['qr'] = data['qr']
+        if 'linked_identity' in data:
+            kwargs['linked_identity'] = data['linked_identity']
+        if 'allow_from' in data:
+            kwargs['allow_from'] = data['allow_from']
+        if 'pairing_requests' in data:
+            kwargs['pairing_requests'] = data['pairing_requests']
+        if 'last_error' in data:
+            kwargs['last_error'] = data['last_error']
         return cls(**kwargs)
 
 class CloudVmPowerState(str, Enum):
@@ -3861,6 +4028,41 @@ class ListBucketItemsResponse:
         return cls(**kwargs)
 
 @dataclass
+class ListCloudVmChannelsRequest:
+    bot_id: str
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListCloudVmChannelsRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        return cls(**kwargs)
+
+@dataclass
+class ListCloudVmChannelsResponse:
+    bot_id: str
+    channels: list[CloudVmChannelState] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListCloudVmChannelsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'channels' in data:
+            kwargs['channels'] = data['channels']
+        return cls(**kwargs)
+
+@dataclass
 class ListCloudVmFilesRequest:
     bot_id: str
     path: str | None = None
@@ -4312,6 +4514,93 @@ class ModelSummary:
             kwargs['can_share'] = data['can_share']
         if 'capabilities' in data:
             kwargs['capabilities'] = data['capabilities']
+        return cls(**kwargs)
+
+@dataclass
+class PairCloudVmChannelRequest:
+    bot_id: str
+    channel: str
+    force_refresh: bool | None = None
+    device_name: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PairCloudVmChannelRequest:
+        kwargs: dict[str, Any] = {}
+        if 'bot_id' in data:
+            kwargs['bot_id'] = data['bot_id']
+        if 'channel' in data:
+            kwargs['channel'] = data['channel']
+        if 'force_refresh' in data:
+            kwargs['force_refresh'] = data['force_refresh']
+        if 'device_name' in data:
+            kwargs['device_name'] = data['device_name']
+        return cls(**kwargs)
+
+@dataclass
+class PairCloudVmChannelRequestBody:
+    force_refresh: bool | None = None
+    device_name: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PairCloudVmChannelRequestBody:
+        kwargs: dict[str, Any] = {}
+        if 'force_refresh' in data:
+            kwargs['force_refresh'] = data['force_refresh']
+        if 'device_name' in data:
+            kwargs['device_name'] = data['device_name']
+        return cls(**kwargs)
+
+@dataclass
+class PairCloudVmChannelResponse:
+    channel: str
+    status: str
+    qr_version: int
+    dm_policy: str
+    updated_at: str
+    qr: str | None = None
+    linked_identity: str | None = None
+    allow_from: list[str] | None = None
+    pairing_requests: list[CloudVmChannelPairingRequest] | None = None
+    last_error: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> PairCloudVmChannelResponse:
+        kwargs: dict[str, Any] = {}
+        if 'channel' in data:
+            kwargs['channel'] = data['channel']
+        if 'status' in data:
+            kwargs['status'] = data['status']
+        if 'qr_version' in data:
+            kwargs['qr_version'] = data['qr_version']
+        if 'dm_policy' in data:
+            kwargs['dm_policy'] = data['dm_policy']
+        if 'updated_at' in data:
+            kwargs['updated_at'] = data['updated_at']
+        if 'qr' in data:
+            kwargs['qr'] = data['qr']
+        if 'linked_identity' in data:
+            kwargs['linked_identity'] = data['linked_identity']
+        if 'allow_from' in data:
+            kwargs['allow_from'] = data['allow_from']
+        if 'pairing_requests' in data:
+            kwargs['pairing_requests'] = data['pairing_requests']
+        if 'last_error' in data:
+            kwargs['last_error'] = data['last_error']
         return cls(**kwargs)
 
 @dataclass
@@ -6368,6 +6657,9 @@ class WorkspaceFileEntry:
         return cls(**kwargs)
 
 OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
+    'ActOnCloudVmChannelRequest',
+    'ActOnCloudVmChannelRequestBody',
+    'ActOnCloudVmChannelResponse',
     'AutoLearningCycle',
     'AutoLearningCycleStatus',
     'BillingTier',
@@ -6394,6 +6686,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'CloudBillingPlan',
     'CloudPlanLimits',
     'CloudVm',
+    'CloudVmChannelPairingRequest',
+    'CloudVmChannelState',
     'CloudVmPowerState',
     'CloudVmQuota',
     'CollectedUnit',
@@ -6513,6 +6807,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ListBotVoicesResponse',
     'ListBucketItemsRequest',
     'ListBucketItemsResponse',
+    'ListCloudVmChannelsRequest',
+    'ListCloudVmChannelsResponse',
     'ListCloudVmFilesRequest',
     'ListCloudVmFilesResponse',
     'ListCloudVmsRequest',
@@ -6534,6 +6830,9 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'McpJsonRpcError',
     'ModelCapabilities',
     'ModelSummary',
+    'PairCloudVmChannelRequest',
+    'PairCloudVmChannelRequestBody',
+    'PairCloudVmChannelResponse',
     'PauseCloudVmRequest',
     'PauseCloudVmResponse',
     'PluginOauthProvider',
@@ -6636,6 +6935,9 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "listCloudVms": ("GET", "/v1/cloud-vms"),
     "createCloudVm": ("POST", "/v1/cloud-vms"),
     "deleteCloudVm": ("DELETE", "/v1/cloud-vms/{bot_id}"),
+    "listCloudVmChannels": ("GET", "/v1/cloud-vms/{bot_id}/channels"),
+    "actOnCloudVmChannel": ("POST", "/v1/cloud-vms/{bot_id}/channels/{channel}/action"),
+    "pairCloudVmChannel": ("POST", "/v1/cloud-vms/{bot_id}/channels/{channel}/pair"),
     "execCloudVm": ("POST", "/v1/cloud-vms/{bot_id}/exec"),
     "listCloudVmFiles": ("GET", "/v1/cloud-vms/{bot_id}/files"),
     "clearCloudVmFiles": ("DELETE", "/v1/cloud-vms/{bot_id}/files"),

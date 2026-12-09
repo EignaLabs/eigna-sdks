@@ -10,7 +10,7 @@ EignaLabs/eigna-backend
         |
         v  (backend contract compiler)
   api/generated/
-    ├── eigna-public-rest.openapi.json   (78 public REST operations, 240 schemas)
+    ├── eigna-public-rest.openapi.json   (81 public REST operations, 250 schemas)
     ├── eigna-realtime.asyncapi.json     (15 WebSocket channels on /v1/ws)
     ├── eigna-realtime-contract.json
     ├── eigna-v1.binpb

@@ -32,14 +32,14 @@ def _to_snake(name: str) -> str:
 
 
 class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
-    def test_covers_all_240_schemas_and_16_proto_files(self) -> None:
+    def test_covers_all_250_schemas_and_16_proto_files(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
             )
         )
         spec_schemas = tuple(sorted(openapi["components"]["schemas"].keys()))
-        self.assertEqual(len(spec_schemas), 240)
+        self.assertEqual(len(spec_schemas), 250)
         self.assertEqual(rest_models.OPENAPI_SCHEMA_NAMES, spec_schemas)
 
         proto_files = sorted(
@@ -110,7 +110,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(vm_quota.to_dict()["is_trial"], True)
         self.assertEqual(vm_quota.to_dict()["trial_days_remaining"], 30)
 
-    def test_covers_and_mock_invokes_all_78_rest_operations_sync(self) -> None:
+    def test_covers_and_mock_invokes_all_81_rest_operations_sync(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
@@ -130,8 +130,8 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                         )
                     )
 
-        self.assertEqual(len(spec_ops), 78)
-        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 78)
+        self.assertEqual(len(spec_ops), 81)
+        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 81)
         for required_op in (
             "generateBotAvatar",
             "listBotVoices",
@@ -151,6 +151,9 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             "syncCloudVmVault",
             "rebuildCloudVm",
             "deleteCloudVm",
+            "listCloudVmChannels",
+            "pairCloudVmChannel",
+            "actOnCloudVmChannel",
             "getBrandTheme",
             "putBrandTheme",
             "getCloudBillingCatalog",
@@ -219,9 +222,9 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             if has_body:
                 self.assertEqual(json.loads(req_body.decode("utf-8")), {"sample": op_id})
 
-        self.assertEqual(len(recorded), 78)
+        self.assertEqual(len(recorded), 81)
 
-    async def test_covers_and_mock_invokes_all_78_rest_operations_async(self) -> None:
+    async def test_covers_and_mock_invokes_all_81_rest_operations_async(self) -> None:
         recorded: list[str] = []
 
         async def fake_async_transport(
@@ -244,7 +247,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertTrue(res["ok"])
 
-        self.assertEqual(len(recorded), 78)
+        self.assertEqual(len(recorded), 81)
 
     async def test_covers_and_mock_subscribes_all_15_asyncapi_channels(self) -> None:
         asyncapi = json.loads(

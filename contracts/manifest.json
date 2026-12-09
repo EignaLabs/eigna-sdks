@@ -3,14 +3,14 @@
   "protoSchemaVersion": "eigna.v1",
   "source": {
     "repository": "EignaLabs/eigna-backend",
-    "basePath": "api/generated",
-    "releaseTag": "v0.1.0-alpha.280",
-    "commitSha": "9aa92ddaacf8d5c552fc4fda397e93342b83d863"
+    "releaseTag": "9b35ea14c228",
+    "commitSha": "9b35ea14c228ff9b0cbd0f279347771d8d056398",
+    "basePath": "api/generated"
   },
   "files": {
     "eigna-public-rest.openapi.json": {
       "format": "openapi-3.1",
-      "sha256": "467f722571556945ec90a17b47913504e405c6534caec34fc9885bc4d48000c1"
+      "sha256": "556c06bddba2f0bb7eb4564ad529e9160eb36a87a6523efc3dafed21e6b40f56"
     },
     "eigna-realtime-contract.json": {
       "format": "eigna-realtime-contract-v1",
@@ -22,7 +22,7 @@
     },
     "eigna-v1.binpb": {
       "format": "protobuf-file-descriptor-set",
-      "sha256": "23c34c83c4caf57fa36c717144f3e797604d6e69cadaacb9e0e12818f12a7bb7"
+      "sha256": "697af3262c958c7158b326fd73323ce7e628ce255058f8d76c82d52306be125e"
     },
     "proto/eigna/v1/annotations.proto": {
       "format": "proto3",
@@ -42,7 +42,7 @@
     },
     "proto/eigna/v1/cloud_vms.proto": {
       "format": "proto3",
-      "sha256": "d4aa9468765cb81658fc635cb0c8042ff952876f60736312f123e2fb1ae68c77"
+      "sha256": "5bc5ee6b1181e2fec51801c8d9f6a809d40a476d5d1a3429b6baf0f56b80abcb"
     },
     "proto/eigna/v1/collector.proto": {
       "format": "proto3",

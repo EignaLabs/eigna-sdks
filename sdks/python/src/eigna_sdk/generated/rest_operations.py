@@ -47,6 +47,9 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "listCloudVms": OpenApiOperationSpec(operation_id="listCloudVms", method_name="list_cloud_vms", method="GET", path="/v1/cloud-vms", path_params=(), has_body=False),
     "createCloudVm": OpenApiOperationSpec(operation_id="createCloudVm", method_name="create_cloud_vm", method="POST", path="/v1/cloud-vms", path_params=(), has_body=True),
     "deleteCloudVm": OpenApiOperationSpec(operation_id="deleteCloudVm", method_name="delete_cloud_vm", method="DELETE", path="/v1/cloud-vms/{bot_id}", path_params=('bot_id',), has_body=False),
+    "listCloudVmChannels": OpenApiOperationSpec(operation_id="listCloudVmChannels", method_name="list_cloud_vm_channels", method="GET", path="/v1/cloud-vms/{bot_id}/channels", path_params=('bot_id',), has_body=False),
+    "actOnCloudVmChannel": OpenApiOperationSpec(operation_id="actOnCloudVmChannel", method_name="act_on_cloud_vm_channel", method="POST", path="/v1/cloud-vms/{bot_id}/channels/{channel}/action", path_params=('bot_id', 'channel'), has_body=True),
+    "pairCloudVmChannel": OpenApiOperationSpec(operation_id="pairCloudVmChannel", method_name="pair_cloud_vm_channel", method="POST", path="/v1/cloud-vms/{bot_id}/channels/{channel}/pair", path_params=('bot_id', 'channel'), has_body=True),
     "execCloudVm": OpenApiOperationSpec(operation_id="execCloudVm", method_name="exec_cloud_vm", method="POST", path="/v1/cloud-vms/{bot_id}/exec", path_params=('bot_id',), has_body=True),
     "listCloudVmFiles": OpenApiOperationSpec(operation_id="listCloudVmFiles", method_name="list_cloud_vm_files", method="GET", path="/v1/cloud-vms/{bot_id}/files", path_params=('bot_id',), has_body=False),
     "clearCloudVmFiles": OpenApiOperationSpec(operation_id="clearCloudVmFiles", method_name="clear_cloud_vm_files", method="DELETE", path="/v1/cloud-vms/{bot_id}/files", path_params=('bot_id',), has_body=False),
@@ -590,6 +593,60 @@ class SyncOperationsApi:
     ) -> Any:
         return self.call(
             "deleteCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_cloud_vm_channels(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listCloudVmChannels",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def act_on_cloud_vm_channel(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "actOnCloudVmChannel",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def pair_cloud_vm_channel(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "pairCloudVmChannel",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -2021,6 +2078,60 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "deleteCloudVm",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_cloud_vm_channels(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listCloudVmChannels",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def act_on_cloud_vm_channel(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "actOnCloudVmChannel",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def pair_cloud_vm_channel(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "pairCloudVmChannel",
             path_params=path_params,
             params=params,
             json_body=json_body,
