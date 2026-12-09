@@ -17,7 +17,7 @@ fn contracts_dir() -> PathBuf {
 }
 
 #[tokio::test]
-async fn covers_and_mock_invokes_all_81_openapi_operations() {
+async fn covers_and_mock_invokes_all_83_openapi_operations() {
     let raw = fs::read_to_string(contracts_dir().join("eigna-public-rest.openapi.json"))
         .expect("read eigna-public-rest.openapi.json");
     let spec: Value = serde_json::from_str(&raw).expect("parse OpenAPI spec");
@@ -43,8 +43,8 @@ async fn covers_and_mock_invokes_all_81_openapi_operations() {
 
     assert_eq!(
         spec_ops.len(),
-        81,
-        "expected 81 public REST operations in eigna-public-rest.openapi.json"
+        83,
+        "expected 83 public REST operations in eigna-public-rest.openapi.json"
     );
     assert_eq!(OPENAPI_OPERATIONS.len(), spec_ops.len());
 
@@ -92,6 +92,8 @@ async fn covers_and_mock_invokes_all_81_openapi_operations() {
         "deleteBotRoutine",
         "runBotRoutine",
         "listBotRoutineRuns",
+        "listOnboardingBaseModels",
+        "startOnboardingModelCreation",
     ] {
         assert!(
             sdk_op_ids.contains(required_op),
@@ -110,7 +112,7 @@ async fn covers_and_mock_invokes_all_81_openapi_operations() {
 
     let listener = TcpListener::bind("127.0.0.1:0").await.expect("bind");
     let addr = listener.local_addr().expect("local_addr");
-    let total_expected = spec_ops.len() + 24;
+    let total_expected = spec_ops.len() + 26;
 
     let server = tokio::spawn(async move {
         let mut handled = 0usize;
@@ -436,6 +438,30 @@ async fn covers_and_mock_invokes_all_81_openapi_operations() {
         .await
         .expect("delete_bot_routine")["path"],
         "/v1/bots/routines/morning-briefing"
+    );
+    assert_eq!(
+        ops.list_onboarding_base_models(OperationCallParams {
+            query: vec![("kinds".to_string(), "coding,finance".to_string())],
+            ..Default::default()
+        })
+        .await
+        .expect("list_onboarding_base_models")["path"],
+        "/v1/onboarding/base-models"
+    );
+    assert_eq!(
+        ops.start_onboarding_model_creation(OperationCallParams {
+            body: Some(json!({
+                "request_id": "22222222-2222-4222-8222-222222222222",
+                "expected_first_visit_revision": 2,
+                "expected_quote_id": "b".repeat(64),
+                "model_name": "Blue team",
+                "base_model_id": "Qwen/Qwen4-35B-A3B"
+            })),
+            ..Default::default()
+        })
+        .await
+        .expect("start_onboarding_model_creation")["path"],
+        "/v1/onboarding/model-creations"
     );
 
     server.await.expect("server join");

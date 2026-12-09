@@ -2125,6 +2125,26 @@ export interface ListObservationsResponse {
   data?: StoredObservation[];
 }
 
+/** Request parameters for GET /v1/onboarding/base-models. */
+export interface ListOnboardingBaseModelsRequest {
+  /** Optional comma-separated list of up to 12 onboarding pack kinds used to rank recommendations. */
+  kinds?: string;
+}
+
+/** Response body for GET /v1/onboarding/base-models. */
+export interface ListOnboardingBaseModelsResponse {
+  /** Object discriminator: onboarding_base_models. */
+  object: string;
+  /** Validated onboarding pack kinds used to compute the ranking. */
+  selected_kinds?: string[];
+  /** Canonical identifier of the primary recommended base model. */
+  recommended_model_id: string;
+  /** Short summary explaining the primary recommendation for the selected kinds. */
+  recommendation_summary: string;
+  /** Commercial-safe open-weight base models ordered by relevance to selected_kinds. */
+  models?: OnboardingBaseModel[];
+}
+
 /** Request for GET /v1/plugins/oauth/providers. */
 export type ListPluginOauthProvidersRequest = Record<string, never>;
 
@@ -2250,6 +2270,40 @@ export interface ModelSummary {
   can_share?: boolean;
   /** Dynamic model capability flags. */
   capabilities?: ModelCapabilities;
+}
+
+/** Commercial-safe open-weight base model option available during authenticated onboarding. */
+export interface OnboardingBaseModel {
+  /** Canonical open-weight repository identifier. */
+  id: string;
+  /** Human-readable display name. */
+  name: string;
+  /** Model family label. */
+  family: string;
+  /** Icon key used for UI badge rendering. */
+  icon_key: string;
+  /** Approximate total parameter count in billions. */
+  param_billions: number;
+  /** Supported context window length in tokens. */
+  context_tokens: number;
+  /** Commercial-safe license identifier. */
+  license: string;
+  /** Primary capability modality such as text, multimodal, image, video, audio, 3d, or time_series. */
+  modality: string;
+  /** Onboarding pack kinds supported by this base model. */
+  supported_kinds?: string[];
+  /** Minimum dedicated GPU memory in GB required for serving. */
+  min_run_vram_gb: number;
+  /** Minimum dedicated GPU memory in GB required for training. */
+  min_train_vram_gb: number;
+  /** True when this base model is the primary recommendation for the selected kinds. */
+  recommended: boolean;
+  /** Optional short explanation when highlighted for the selected kinds. */
+  recommendation_reason?: string;
+  /** Relative dedicated GPU cost tier: economy, standard, or performance. */
+  cost_tier: string;
+  /** Concise description of the base model strengths and GPU sizing profile. */
+  summary: string;
 }
 
 /** Path parameters and body for POST /v1/cloud-vms/{bot_id}/channels/{channel}/pair. */
@@ -2904,6 +2958,48 @@ export interface SharingLabel {
   sharing_reason: string;
 }
 
+/** Request body for POST /v1/onboarding/model-creations. */
+export interface StartOnboardingModelCreationRequest {
+  /** Client-generated UUIDv4 idempotency key for this start operation. */
+  request_id: string;
+  /** Expected saved onboarding first-visit revision for optimistic concurrency. */
+  expected_first_visit_revision: number;
+  /** Expected priced quote digest returned by onboarding run options. */
+  expected_quote_id: string;
+  /** Optional human-readable name for the new organization model. */
+  model_name?: string;
+  /** Optional commercial-safe base model identifier from GET /v1/onboarding/base-models. Defaults to the kind-aware recommendation when omitted. */
+  base_model_id?: string;
+}
+
+/** Response body for POST /v1/onboarding/model-creations. */
+export interface StartOnboardingModelCreationResponse {
+  /** Object discriminator: model_creation.accepted. */
+  object: string;
+  /** Accepted model creation UUID. */
+  creation_id: string;
+  /** Owning organization identifier. */
+  org_id: string;
+  /** Echoed client idempotency request UUID. */
+  request_id: string;
+  /** Accepted operation name (start or retry). */
+  operation: string;
+  /** Prior creation revision for retries; absent on initial start. */
+  prior_revision?: number;
+  /** Saved onboarding first-visit revision bound at admission. */
+  first_visit_revision: number;
+  /** Priced quote digest bound at admission. */
+  quote_id: string;
+  /** Accepted creation revision. */
+  revision: number;
+  /** Accepted creation attempt number. */
+  attempt: number;
+  /** Unix timestamp in milliseconds when admission was recorded. */
+  recorded_at: number;
+  /** Resolved commercial-safe open-weight base model identifier bound to this creation. */
+  base_model_id?: string;
+}
+
 /** Request for POST /v1/plugins/oauth/{provider}/start. */
 export interface StartPluginOauthRequest {
   /** Target OAuth plugin provider path parameter. */
@@ -3497,6 +3593,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ListModelsResponse",
   "ListObservationsRequest",
   "ListObservationsResponse",
+  "ListOnboardingBaseModelsRequest",
+  "ListOnboardingBaseModelsResponse",
   "ListPluginOauthProvidersRequest",
   "ListPluginOauthProvidersResponse",
   "ListPluginsRequest",
@@ -3506,6 +3604,7 @@ export const OPENAPI_SCHEMA_NAMES = [
   "McpJsonRpcError",
   "ModelCapabilities",
   "ModelSummary",
+  "OnboardingBaseModel",
   "PairCloudVmChannelRequest",
   "PairCloudVmChannelRequestBody",
   "PairCloudVmChannelResponse",
@@ -3557,6 +3656,8 @@ export const OPENAPI_SCHEMA_NAMES = [
   "SendCloudVmInputResponse",
   "SharingDisposition",
   "SharingLabel",
+  "StartOnboardingModelCreationRequest",
+  "StartOnboardingModelCreationResponse",
   "StartPluginOauthRequest",
   "StartPluginOauthRequestBody",
   "StartPluginOauthResponse",

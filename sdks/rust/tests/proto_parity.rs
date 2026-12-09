@@ -651,3 +651,63 @@ fn parity_bot_routines_and_runs() {
         run_resp
     );
 }
+
+#[test]
+fn parity_onboarding_base_models_and_creation_start() {
+    let catalog = proto::ListOnboardingBaseModelsResponse {
+        object: "onboarding_base_models".into(),
+        selected_kinds: vec!["coding".into(), "finance".into()],
+        recommended_model_id: "org/sample-35b-a3b".into(),
+        recommendation_summary: "Best balance of accuracy and single-GPU hourly cost.".into(),
+        models: vec![proto::OnboardingBaseModel {
+            id: "org/sample-35b-a3b".into(),
+            name: "Sample 35B-A3B".into(),
+            family: "Sample".into(),
+            icon_key: "sample".into(),
+            param_billions: 35.0,
+            context_tokens: 262_144,
+            license: "Apache-2.0".into(),
+            modality: "multimodal".into(),
+            supported_kinds: vec!["coding".into(), "finance".into()],
+            min_run_vram_gb: 24,
+            min_train_vram_gb: 80,
+            recommended: true,
+            recommendation_reason: Some("Best balance on one 80 GB GPU.".into()),
+            cost_tier: "standard".into(),
+            summary: "Commercial-safe open-weight base model.".into(),
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    let catalog_wire = roundtrip_binary_and_json(&catalog);
+    let catalog_view = view::ListOnboardingBaseModelsResponseView::decode_view(&catalog_wire)
+        .expect("onboarding base models view");
+    assert_borrowed_from_wire(
+        catalog_view.recommended_model_id,
+        &catalog_wire,
+        "catalog.recommended_model_id",
+    );
+    assert_eq!(catalog_view.models.len(), 1);
+    assert!(catalog_view.models[0].recommended);
+    assert_eq!(
+        catalog_view.to_owned_message().expect("to_owned_message"),
+        catalog
+    );
+
+    let start_req = proto::StartOnboardingModelCreationRequest {
+        request_id: "22222222-2222-4222-8222-222222222222".into(),
+        expected_first_visit_revision: 2,
+        expected_quote_id: "b".repeat(64),
+        model_name: Some("Blue team".into()),
+        base_model_id: Some("org/sample-35b-a3b".into()),
+        ..Default::default()
+    };
+    let start_wire = roundtrip_binary_and_json(&start_req);
+    let start_view = view::StartOnboardingModelCreationRequestView::decode_view(&start_wire)
+        .expect("start creation view");
+    assert_eq!(start_view.base_model_id, Some("org/sample-35b-a3b"));
+    assert_eq!(
+        start_view.to_owned_message().expect("to_owned_message"),
+        start_req
+    );
+}

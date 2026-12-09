@@ -32,21 +32,21 @@ def _to_snake(name: str) -> str:
 
 
 class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
-    def test_covers_all_250_schemas_and_16_proto_files(self) -> None:
+    def test_covers_all_255_schemas_and_17_proto_files(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
             )
         )
         spec_schemas = tuple(sorted(openapi["components"]["schemas"].keys()))
-        self.assertEqual(len(spec_schemas), 250)
+        self.assertEqual(len(spec_schemas), 255)
         self.assertEqual(rest_models.OPENAPI_SCHEMA_NAMES, spec_schemas)
 
         proto_files = sorted(
             f"eigna/v1/{p.name}"
             for p in (CONTRACTS_DIR / "proto" / "eigna" / "v1").glob("*.proto")
         )
-        self.assertEqual(len(proto_files), 16)
+        self.assertEqual(len(proto_files), 17)
         self.assertEqual(list(proto_models.PROTO_FILES), proto_files)
         self.assertGreater(len(proto_models.PROTO_MESSAGE_NAMES), 220)
         self.assertGreater(len(proto_models.PROTO_ENUM_NAMES), 17)
@@ -110,7 +110,18 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(vm_quota.to_dict()["is_trial"], True)
         self.assertEqual(vm_quota.to_dict()["trial_days_remaining"], 30)
 
-    def test_covers_and_mock_invokes_all_81_rest_operations_sync(self) -> None:
+        onboarding_start = proto_models.StartOnboardingModelCreationRequest(
+            request_id="22222222-2222-4222-8222-222222222222",
+            expected_first_visit_revision=2,
+            expected_quote_id="b" * 64,
+            model_name="Blue team",
+            base_model_id="Qwen/Qwen4-35B-A3B",
+        )
+        self.assertEqual(
+            onboarding_start.to_dict()["base_model_id"], "Qwen/Qwen4-35B-A3B"
+        )
+
+    def test_covers_and_mock_invokes_all_83_rest_operations_sync(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(
                 encoding="utf-8"
@@ -130,8 +141,8 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                         )
                     )
 
-        self.assertEqual(len(spec_ops), 81)
-        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 81)
+        self.assertEqual(len(spec_ops), 83)
+        self.assertEqual(len(OPENAPI_OPERATION_SPECS), 83)
         for required_op in (
             "generateBotAvatar",
             "listBotVoices",
@@ -172,6 +183,8 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             "deleteBotRoutine",
             "runBotRoutine",
             "listBotRoutineRuns",
+            "listOnboardingBaseModels",
+            "startOnboardingModelCreation",
         ):
             self.assertIn(required_op, OPENAPI_OPERATION_SPECS)
         missing = [op_id for op_id, _, _, _ in spec_ops if op_id not in OPENAPI_OPERATION_SPECS]
@@ -222,9 +235,9 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             if has_body:
                 self.assertEqual(json.loads(req_body.decode("utf-8")), {"sample": op_id})
 
-        self.assertEqual(len(recorded), 81)
+        self.assertEqual(len(recorded), 83)
 
-    async def test_covers_and_mock_invokes_all_81_rest_operations_async(self) -> None:
+    async def test_covers_and_mock_invokes_all_83_rest_operations_async(self) -> None:
         recorded: list[str] = []
 
         async def fake_async_transport(
@@ -247,7 +260,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
                 )
                 self.assertTrue(res["ok"])
 
-        self.assertEqual(len(recorded), 81)
+        self.assertEqual(len(recorded), 83)
 
     async def test_covers_and_mock_subscribes_all_15_asyncapi_channels(self) -> None:
         asyncapi = json.loads(

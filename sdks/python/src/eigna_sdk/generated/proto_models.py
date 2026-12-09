@@ -5282,6 +5282,185 @@ class GetPluginResponse:
         return cls(**kwargs)
 
 @dataclass
+class OnboardingBaseModel:
+    id: str = ""
+    name: str = ""
+    family: str = ""
+    icon_key: str = ""
+    param_billions: float = 0.0
+    context_tokens: int = 0
+    license: str = ""
+    modality: str = ""
+    supported_kinds: list[str] = field(default_factory=list)
+    min_run_vram_gb: int = 0
+    min_train_vram_gb: int = 0
+    recommended: bool = False
+    recommendation_reason: str | None = None
+    cost_tier: str = ""
+    summary: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> OnboardingBaseModel:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'family' in data:
+            kwargs['family'] = data['family']
+        if 'icon_key' in data:
+            kwargs['icon_key'] = data['icon_key']
+        if 'param_billions' in data:
+            kwargs['param_billions'] = data['param_billions']
+        if 'context_tokens' in data:
+            kwargs['context_tokens'] = data['context_tokens']
+        if 'license' in data:
+            kwargs['license'] = data['license']
+        if 'modality' in data:
+            kwargs['modality'] = data['modality']
+        if 'supported_kinds' in data:
+            kwargs['supported_kinds'] = data['supported_kinds']
+        if 'min_run_vram_gb' in data:
+            kwargs['min_run_vram_gb'] = data['min_run_vram_gb']
+        if 'min_train_vram_gb' in data:
+            kwargs['min_train_vram_gb'] = data['min_train_vram_gb']
+        if 'recommended' in data:
+            kwargs['recommended'] = data['recommended']
+        if 'recommendation_reason' in data:
+            kwargs['recommendation_reason'] = data['recommendation_reason']
+        if 'cost_tier' in data:
+            kwargs['cost_tier'] = data['cost_tier']
+        if 'summary' in data:
+            kwargs['summary'] = data['summary']
+        return cls(**kwargs)
+
+@dataclass
+class ListOnboardingBaseModelsRequest:
+    kinds: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListOnboardingBaseModelsRequest:
+        kwargs: dict[str, Any] = {}
+        if 'kinds' in data:
+            kwargs['kinds'] = data['kinds']
+        return cls(**kwargs)
+
+@dataclass
+class ListOnboardingBaseModelsResponse:
+    object: str = ""
+    selected_kinds: list[str] = field(default_factory=list)
+    recommended_model_id: str = ""
+    recommendation_summary: str = ""
+    models: list[OnboardingBaseModel] = field(default_factory=list)
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListOnboardingBaseModelsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'selected_kinds' in data:
+            kwargs['selected_kinds'] = data['selected_kinds']
+        if 'recommended_model_id' in data:
+            kwargs['recommended_model_id'] = data['recommended_model_id']
+        if 'recommendation_summary' in data:
+            kwargs['recommendation_summary'] = data['recommendation_summary']
+        if 'models' in data:
+            kwargs['models'] = data['models']
+        return cls(**kwargs)
+
+@dataclass
+class StartOnboardingModelCreationRequest:
+    request_id: str = ""
+    expected_first_visit_revision: int = 0
+    expected_quote_id: str = ""
+    model_name: str | None = None
+    base_model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartOnboardingModelCreationRequest:
+        kwargs: dict[str, Any] = {}
+        if 'request_id' in data:
+            kwargs['request_id'] = data['request_id']
+        if 'expected_first_visit_revision' in data:
+            kwargs['expected_first_visit_revision'] = data['expected_first_visit_revision']
+        if 'expected_quote_id' in data:
+            kwargs['expected_quote_id'] = data['expected_quote_id']
+        if 'model_name' in data:
+            kwargs['model_name'] = data['model_name']
+        if 'base_model_id' in data:
+            kwargs['base_model_id'] = data['base_model_id']
+        return cls(**kwargs)
+
+@dataclass
+class StartOnboardingModelCreationResponse:
+    object: str = ""
+    creation_id: str = ""
+    org_id: str = ""
+    request_id: str = ""
+    operation: str = ""
+    prior_revision: int | None = None
+    first_visit_revision: int = 0
+    quote_id: str = ""
+    revision: int = 0
+    attempt: int = 0
+    recorded_at: int = 0
+    base_model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartOnboardingModelCreationResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'creation_id' in data:
+            kwargs['creation_id'] = data['creation_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'request_id' in data:
+            kwargs['request_id'] = data['request_id']
+        if 'operation' in data:
+            kwargs['operation'] = data['operation']
+        if 'prior_revision' in data:
+            kwargs['prior_revision'] = data['prior_revision']
+        if 'first_visit_revision' in data:
+            kwargs['first_visit_revision'] = data['first_visit_revision']
+        if 'quote_id' in data:
+            kwargs['quote_id'] = data['quote_id']
+        if 'revision' in data:
+            kwargs['revision'] = data['revision']
+        if 'attempt' in data:
+            kwargs['attempt'] = data['attempt']
+        if 'recorded_at' in data:
+            kwargs['recorded_at'] = data['recorded_at']
+        if 'base_model_id' in data:
+            kwargs['base_model_id'] = data['base_model_id']
+        return cls(**kwargs)
+
+@dataclass
 class PluginOauthProviderInfo:
     slug: PluginOauthProvider = PluginOauthProvider(0)
     name: str = ""
@@ -6940,6 +7119,7 @@ PROTO_FILES: tuple[str, ...] = (
     "eigna/v1/devices.proto",
     "eigna/v1/inference.proto",
     "eigna/v1/mcp.proto",
+    "eigna/v1/onboarding.proto",
     "eigna/v1/plugin_oauth.proto",
     "eigna/v1/rag.proto",
     "eigna/v1/realtime.proto",
@@ -7148,6 +7328,11 @@ PROTO_MESSAGE_NAMES: tuple[str, ...] = (
     'ListPluginsResponse',
     'GetPluginRequest',
     'GetPluginResponse',
+    'OnboardingBaseModel',
+    'ListOnboardingBaseModelsRequest',
+    'ListOnboardingBaseModelsResponse',
+    'StartOnboardingModelCreationRequest',
+    'StartOnboardingModelCreationResponse',
     'PluginOauthProviderInfo',
     'ListPluginOauthProvidersRequest',
     'ListPluginOauthProvidersResponse',

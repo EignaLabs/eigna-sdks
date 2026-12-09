@@ -81,6 +81,8 @@ OPENAPI_OPERATION_SPECS: dict[str, OpenApiOperationSpec] = {
     "submitFeedback": OpenApiOperationSpec(operation_id="submitFeedback", method_name="submit_feedback", method="POST", path="/v1/feedback", path_params=(), has_body=True),
     "createImageGeneration": OpenApiOperationSpec(operation_id="createImageGeneration", method_name="create_image_generation", method="POST", path="/v1/images/generations", path_params=(), has_body=True),
     "listModels": OpenApiOperationSpec(operation_id="listModels", method_name="list_models", method="GET", path="/v1/models", path_params=(), has_body=False),
+    "listOnboardingBaseModels": OpenApiOperationSpec(operation_id="listOnboardingBaseModels", method_name="list_onboarding_base_models", method="GET", path="/v1/onboarding/base-models", path_params=(), has_body=False),
+    "startOnboardingModelCreation": OpenApiOperationSpec(operation_id="startOnboardingModelCreation", method_name="start_onboarding_model_creation", method="POST", path="/v1/onboarding/model-creations", path_params=(), has_body=True),
     "listPlugins": OpenApiOperationSpec(operation_id="listPlugins", method_name="list_plugins", method="GET", path="/v1/plugins", path_params=(), has_body=False),
     "exchangePluginOauthHandoff": OpenApiOperationSpec(operation_id="exchangePluginOauthHandoff", method_name="exchange_plugin_oauth_handoff", method="POST", path="/v1/plugins/oauth/exchange", path_params=(), has_body=True),
     "listPluginOauthProviders": OpenApiOperationSpec(operation_id="listPluginOauthProviders", method_name="list_plugin_oauth_providers", method="GET", path="/v1/plugins/oauth/providers", path_params=(), has_body=False),
@@ -1205,6 +1207,42 @@ class SyncOperationsApi:
     ) -> Any:
         return self.call(
             "listModels",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def list_onboarding_base_models(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "listOnboardingBaseModels",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    def start_onboarding_model_creation(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return self.call(
+            "startOnboardingModelCreation",
             path_params=path_params,
             params=params,
             json_body=json_body,
@@ -2690,6 +2728,42 @@ class AsyncOperationsApi:
     ) -> Any:
         return await self.call(
             "listModels",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def list_onboarding_base_models(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "listOnboardingBaseModels",
+            path_params=path_params,
+            params=params,
+            json_body=json_body,
+            headers=headers,
+            idempotency_key=idempotency_key,
+        )
+
+    async def start_onboarding_model_creation(
+        self,
+        *,
+        path_params: dict[str, Any] | None = None,
+        params: dict[str, Any] | None = None,
+        json_body: Any = None,
+        headers: dict[str, str] | None = None,
+        idempotency_key: str | None = None,
+    ) -> Any:
+        return await self.call(
+            "startOnboardingModelCreation",
             path_params=path_params,
             params=params,
             json_body=json_body,

@@ -58,6 +58,7 @@ import type {
   ListMachinesResponse,
   ListModelsResponse,
   ListObservationsResponse,
+  ListOnboardingBaseModelsResponse,
   ListPluginOauthProvidersResponse,
   ListPluginsResponse,
   ListVaultRecordsResponse,
@@ -76,6 +77,7 @@ import type {
   RunBotRoutineResponse,
   RunCloudVmTerminalResponse,
   SendCloudVmInputResponse,
+  StartOnboardingModelCreationResponse,
   StartPluginOauthResponse,
   SubmitFeedbackResponse,
   SyncCloudVmVaultResponse,
@@ -166,6 +168,8 @@ export const OPENAPI_OPERATIONS = {
   submitFeedback: { operationId: "submitFeedback", method: "POST", path: "/v1/feedback", pathParams: [], hasBody: true },
   createImageGeneration: { operationId: "createImageGeneration", method: "POST", path: "/v1/images/generations", pathParams: [], hasBody: true },
   listModels: { operationId: "listModels", method: "GET", path: "/v1/models", pathParams: [], hasBody: false },
+  listOnboardingBaseModels: { operationId: "listOnboardingBaseModels", method: "GET", path: "/v1/onboarding/base-models", pathParams: [], hasBody: false },
+  startOnboardingModelCreation: { operationId: "startOnboardingModelCreation", method: "POST", path: "/v1/onboarding/model-creations", pathParams: [], hasBody: true },
   listPlugins: { operationId: "listPlugins", method: "GET", path: "/v1/plugins", pathParams: [], hasBody: false },
   exchangePluginOauthHandoff: { operationId: "exchangePluginOauthHandoff", method: "POST", path: "/v1/plugins/oauth/exchange", pathParams: [], hasBody: true },
   listPluginOauthProviders: { operationId: "listPluginOauthProviders", method: "GET", path: "/v1/plugins/oauth/providers", pathParams: [], hasBody: false },
@@ -466,6 +470,14 @@ export class EignaOperations {
 
   listModels<T = ListModelsResponse>(params: OperationCallParams = {}): Promise<T> {
     return this.call<T>("listModels", params);
+  }
+
+  listOnboardingBaseModels<T = ListOnboardingBaseModelsResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("listOnboardingBaseModels", params);
+  }
+
+  startOnboardingModelCreation<T = StartOnboardingModelCreationResponse>(params: OperationCallParams = {}): Promise<T> {
+    return this.call<T>("startOnboardingModelCreation", params);
   }
 
   listPlugins<T = ListPluginsResponse>(params: OperationCallParams = {}): Promise<T> {

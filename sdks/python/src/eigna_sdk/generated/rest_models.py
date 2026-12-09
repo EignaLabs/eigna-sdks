@@ -4266,6 +4266,50 @@ class ListObservationsResponse:
         return cls(**kwargs)
 
 @dataclass
+class ListOnboardingBaseModelsRequest:
+    kinds: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListOnboardingBaseModelsRequest:
+        kwargs: dict[str, Any] = {}
+        if 'kinds' in data:
+            kwargs['kinds'] = data['kinds']
+        return cls(**kwargs)
+
+@dataclass
+class ListOnboardingBaseModelsResponse:
+    object: str
+    recommended_model_id: str
+    recommendation_summary: str
+    selected_kinds: list[str] | None = None
+    models: list[OnboardingBaseModel] | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ListOnboardingBaseModelsResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'recommended_model_id' in data:
+            kwargs['recommended_model_id'] = data['recommended_model_id']
+        if 'recommendation_summary' in data:
+            kwargs['recommendation_summary'] = data['recommendation_summary']
+        if 'selected_kinds' in data:
+            kwargs['selected_kinds'] = data['selected_kinds']
+        if 'models' in data:
+            kwargs['models'] = data['models']
+        return cls(**kwargs)
+
+@dataclass
 class ListPluginOauthProvidersRequest:
     def to_dict(self) -> dict[str, Any]:
         return {}
@@ -4514,6 +4558,64 @@ class ModelSummary:
             kwargs['can_share'] = data['can_share']
         if 'capabilities' in data:
             kwargs['capabilities'] = data['capabilities']
+        return cls(**kwargs)
+
+@dataclass
+class OnboardingBaseModel:
+    id: str
+    name: str
+    family: str
+    icon_key: str
+    param_billions: float
+    context_tokens: int
+    license: str
+    modality: str
+    min_run_vram_gb: int
+    min_train_vram_gb: int
+    recommended: bool
+    cost_tier: str
+    summary: str
+    supported_kinds: list[str] | None = None
+    recommendation_reason: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> OnboardingBaseModel:
+        kwargs: dict[str, Any] = {}
+        if 'id' in data:
+            kwargs['id'] = data['id']
+        if 'name' in data:
+            kwargs['name'] = data['name']
+        if 'family' in data:
+            kwargs['family'] = data['family']
+        if 'icon_key' in data:
+            kwargs['icon_key'] = data['icon_key']
+        if 'param_billions' in data:
+            kwargs['param_billions'] = data['param_billions']
+        if 'context_tokens' in data:
+            kwargs['context_tokens'] = data['context_tokens']
+        if 'license' in data:
+            kwargs['license'] = data['license']
+        if 'modality' in data:
+            kwargs['modality'] = data['modality']
+        if 'min_run_vram_gb' in data:
+            kwargs['min_run_vram_gb'] = data['min_run_vram_gb']
+        if 'min_train_vram_gb' in data:
+            kwargs['min_train_vram_gb'] = data['min_train_vram_gb']
+        if 'recommended' in data:
+            kwargs['recommended'] = data['recommended']
+        if 'cost_tier' in data:
+            kwargs['cost_tier'] = data['cost_tier']
+        if 'summary' in data:
+            kwargs['summary'] = data['summary']
+        if 'supported_kinds' in data:
+            kwargs['supported_kinds'] = data['supported_kinds']
+        if 'recommendation_reason' in data:
+            kwargs['recommendation_reason'] = data['recommendation_reason']
         return cls(**kwargs)
 
 @dataclass
@@ -5833,6 +5935,83 @@ class SharingLabel:
         return cls(**kwargs)
 
 @dataclass
+class StartOnboardingModelCreationRequest:
+    request_id: str
+    expected_first_visit_revision: int
+    expected_quote_id: str
+    model_name: str | None = None
+    base_model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartOnboardingModelCreationRequest:
+        kwargs: dict[str, Any] = {}
+        if 'request_id' in data:
+            kwargs['request_id'] = data['request_id']
+        if 'expected_first_visit_revision' in data:
+            kwargs['expected_first_visit_revision'] = data['expected_first_visit_revision']
+        if 'expected_quote_id' in data:
+            kwargs['expected_quote_id'] = data['expected_quote_id']
+        if 'model_name' in data:
+            kwargs['model_name'] = data['model_name']
+        if 'base_model_id' in data:
+            kwargs['base_model_id'] = data['base_model_id']
+        return cls(**kwargs)
+
+@dataclass
+class StartOnboardingModelCreationResponse:
+    object: str
+    creation_id: str
+    org_id: str
+    request_id: str
+    operation: str
+    first_visit_revision: int
+    quote_id: str
+    revision: int
+    attempt: int
+    recorded_at: int
+    prior_revision: int | None = None
+    base_model_id: str | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> StartOnboardingModelCreationResponse:
+        kwargs: dict[str, Any] = {}
+        if 'object' in data:
+            kwargs['object'] = data['object']
+        if 'creation_id' in data:
+            kwargs['creation_id'] = data['creation_id']
+        if 'org_id' in data:
+            kwargs['org_id'] = data['org_id']
+        if 'request_id' in data:
+            kwargs['request_id'] = data['request_id']
+        if 'operation' in data:
+            kwargs['operation'] = data['operation']
+        if 'first_visit_revision' in data:
+            kwargs['first_visit_revision'] = data['first_visit_revision']
+        if 'quote_id' in data:
+            kwargs['quote_id'] = data['quote_id']
+        if 'revision' in data:
+            kwargs['revision'] = data['revision']
+        if 'attempt' in data:
+            kwargs['attempt'] = data['attempt']
+        if 'recorded_at' in data:
+            kwargs['recorded_at'] = data['recorded_at']
+        if 'prior_revision' in data:
+            kwargs['prior_revision'] = data['prior_revision']
+        if 'base_model_id' in data:
+            kwargs['base_model_id'] = data['base_model_id']
+        return cls(**kwargs)
+
+@dataclass
 class StartPluginOauthRequest:
     provider: Any
     redirect_uri: str
@@ -6821,6 +7000,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ListModelsResponse',
     'ListObservationsRequest',
     'ListObservationsResponse',
+    'ListOnboardingBaseModelsRequest',
+    'ListOnboardingBaseModelsResponse',
     'ListPluginOauthProvidersRequest',
     'ListPluginOauthProvidersResponse',
     'ListPluginsRequest',
@@ -6830,6 +7011,7 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'McpJsonRpcError',
     'ModelCapabilities',
     'ModelSummary',
+    'OnboardingBaseModel',
     'PairCloudVmChannelRequest',
     'PairCloudVmChannelRequestBody',
     'PairCloudVmChannelResponse',
@@ -6881,6 +7063,8 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'SendCloudVmInputResponse',
     'SharingDisposition',
     'SharingLabel',
+    'StartOnboardingModelCreationRequest',
+    'StartOnboardingModelCreationResponse',
     'StartPluginOauthRequest',
     'StartPluginOauthRequestBody',
     'StartPluginOauthResponse',
@@ -6969,6 +7153,8 @@ OPENAPI_OPERATIONS: dict[str, tuple[str, str]] = {
     "submitFeedback": ("POST", "/v1/feedback"),
     "createImageGeneration": ("POST", "/v1/images/generations"),
     "listModels": ("GET", "/v1/models"),
+    "listOnboardingBaseModels": ("GET", "/v1/onboarding/base-models"),
+    "startOnboardingModelCreation": ("POST", "/v1/onboarding/model-creations"),
     "listPlugins": ("GET", "/v1/plugins"),
     "exchangePluginOauthHandoff": ("POST", "/v1/plugins/oauth/exchange"),
     "listPluginOauthProviders": ("GET", "/v1/plugins/oauth/providers"),

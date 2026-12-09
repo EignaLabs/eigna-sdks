@@ -54,6 +54,9 @@
       "name": "Models"
     },
     {
+      "name": "Onboarding"
+    },
+    {
       "name": "Platform"
     },
     {
@@ -5056,6 +5059,167 @@
                 "schema": {
                   "$ref": "#/components/schemas/ErrorResponse"
                 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/onboarding/base-models": {
+      "get": {
+        "operationId": "listOnboardingBaseModels",
+        "summary": "List onboarding base models",
+        "description": "Returns commercial-safe open-weight base models with GPU VRAM requirements and deterministic kind-aware recommendations for authenticated onboarding.",
+        "tags": [
+          "Onboarding"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListOnboardingBaseModelsResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "kinds",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Optional comma-separated list of up to 12 onboarding pack kinds used to rank recommendations."
+          }
+        ]
+      }
+    },
+    "/v1/onboarding/model-creations": {
+      "post": {
+        "operationId": "startOnboardingModelCreation",
+        "summary": "Start onboarding model creation",
+        "description": "Admits a tenant-scoped model creation bound to the saved onboarding quote and an optional commercial-safe starting base model identifier.",
+        "tags": [
+          "Onboarding"
+        ],
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "PqPopAuth": []
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Request accepted.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartOnboardingModelCreationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request payload or parameter.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Authenticated principal lacks entitlement or cross-tenant access was refused.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Backing service or model serving capacity is unavailable.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartOnboardingModelCreationRequest"
               }
             }
           }
@@ -12364,6 +12528,55 @@
         ],
         "description": "Response body for GET /v1/collector/observations."
       },
+      "ListOnboardingBaseModelsRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "kinds": {
+            "type": "string",
+            "description": "Optional comma-separated list of up to 12 onboarding pack kinds used to rank recommendations."
+          }
+        },
+        "description": "Request parameters for GET /v1/onboarding/base-models."
+      },
+      "ListOnboardingBaseModelsResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "type": "string",
+            "description": "Object discriminator: onboarding_base_models."
+          },
+          "selected_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Validated onboarding pack kinds used to compute the ranking."
+          },
+          "recommended_model_id": {
+            "type": "string",
+            "description": "Canonical identifier of the primary recommended base model."
+          },
+          "recommendation_summary": {
+            "type": "string",
+            "description": "Short summary explaining the primary recommendation for the selected kinds."
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OnboardingBaseModel"
+            },
+            "description": "Commercial-safe open-weight base models ordered by relevance to selected_kinds."
+          }
+        },
+        "required": [
+          "object",
+          "recommended_model_id",
+          "recommendation_summary"
+        ],
+        "description": "Response body for GET /v1/onboarding/base-models."
+      },
       "ListPluginOauthProvidersRequest": {
         "type": "object",
         "additionalProperties": false,
@@ -12680,6 +12893,97 @@
           "owned_by"
         ],
         "description": "Public model summary entry returned by GET /v1/models."
+      },
+      "OnboardingBaseModel": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Canonical open-weight repository identifier."
+          },
+          "name": {
+            "type": "string",
+            "description": "Human-readable display name."
+          },
+          "family": {
+            "type": "string",
+            "description": "Model family label."
+          },
+          "icon_key": {
+            "type": "string",
+            "description": "Icon key used for UI badge rendering."
+          },
+          "param_billions": {
+            "type": "number",
+            "description": "Approximate total parameter count in billions."
+          },
+          "context_tokens": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Supported context window length in tokens."
+          },
+          "license": {
+            "type": "string",
+            "description": "Commercial-safe license identifier."
+          },
+          "modality": {
+            "type": "string",
+            "description": "Primary capability modality such as text, multimodal, image, video, audio, 3d, or time_series."
+          },
+          "supported_kinds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Onboarding pack kinds supported by this base model."
+          },
+          "min_run_vram_gb": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Minimum dedicated GPU memory in GB required for serving."
+          },
+          "min_train_vram_gb": {
+            "type": "integer",
+            "format": "int32",
+            "minimum": 0,
+            "description": "Minimum dedicated GPU memory in GB required for training."
+          },
+          "recommended": {
+            "type": "boolean",
+            "description": "True when this base model is the primary recommendation for the selected kinds."
+          },
+          "recommendation_reason": {
+            "type": "string",
+            "description": "Optional short explanation when highlighted for the selected kinds."
+          },
+          "cost_tier": {
+            "type": "string",
+            "description": "Relative dedicated GPU cost tier: economy, standard, or performance."
+          },
+          "summary": {
+            "type": "string",
+            "description": "Concise description of the base model strengths and GPU sizing profile."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "family",
+          "icon_key",
+          "param_billions",
+          "context_tokens",
+          "license",
+          "modality",
+          "min_run_vram_gb",
+          "min_train_vram_gb",
+          "recommended",
+          "cost_tier",
+          "summary"
+        ],
+        "description": "Commercial-safe open-weight base model option available during authenticated onboarding."
       },
       "PairCloudVmChannelRequest": {
         "type": "object",
@@ -14339,6 +14643,111 @@
           "sharing_reason"
         ],
         "description": "Mandatory sharing classification carried by collected items and observations."
+      },
+      "StartOnboardingModelCreationRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "description": "Client-generated UUIDv4 idempotency key for this start operation."
+          },
+          "expected_first_visit_revision": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Expected saved onboarding first-visit revision for optimistic concurrency."
+          },
+          "expected_quote_id": {
+            "type": "string",
+            "description": "Expected priced quote digest returned by onboarding run options."
+          },
+          "model_name": {
+            "type": "string",
+            "description": "Optional human-readable name for the new organization model."
+          },
+          "base_model_id": {
+            "type": "string",
+            "description": "Optional commercial-safe base model identifier from GET /v1/onboarding/base-models. Defaults to the kind-aware recommendation when omitted."
+          }
+        },
+        "required": [
+          "request_id",
+          "expected_first_visit_revision",
+          "expected_quote_id"
+        ],
+        "description": "Request body for POST /v1/onboarding/model-creations."
+      },
+      "StartOnboardingModelCreationResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "object": {
+            "type": "string",
+            "description": "Object discriminator: model_creation.accepted."
+          },
+          "creation_id": {
+            "type": "string",
+            "description": "Accepted model creation UUID."
+          },
+          "org_id": {
+            "type": "string",
+            "description": "Owning organization identifier."
+          },
+          "request_id": {
+            "type": "string",
+            "description": "Echoed client idempotency request UUID."
+          },
+          "operation": {
+            "type": "string",
+            "description": "Accepted operation name (start or retry)."
+          },
+          "prior_revision": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Prior creation revision for retries; absent on initial start."
+          },
+          "first_visit_revision": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Saved onboarding first-visit revision bound at admission."
+          },
+          "quote_id": {
+            "type": "string",
+            "description": "Priced quote digest bound at admission."
+          },
+          "revision": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Accepted creation revision."
+          },
+          "attempt": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Accepted creation attempt number."
+          },
+          "recorded_at": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Unix timestamp in milliseconds when admission was recorded."
+          },
+          "base_model_id": {
+            "type": "string",
+            "description": "Resolved commercial-safe open-weight base model identifier bound to this creation."
+          }
+        },
+        "required": [
+          "object",
+          "creation_id",
+          "org_id",
+          "request_id",
+          "operation",
+          "first_visit_revision",
+          "quote_id",
+          "revision",
+          "attempt",
+          "recorded_at"
+        ],
+        "description": "Response body for POST /v1/onboarding/model-creations."
       },
       "StartPluginOauthRequest": {
         "type": "object",
