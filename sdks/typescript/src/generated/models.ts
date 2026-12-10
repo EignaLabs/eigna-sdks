@@ -2244,6 +2244,24 @@ export interface ModelCapabilities {
   character_swap: boolean;
 }
 
+/** Provider-sanitized hardware and quantization telemetry for a public model record. */
+export interface ModelHardwareTelemetry {
+  /** Sanitized GPU product name (never a cloud provider or data center name). */
+  gpu_name: string;
+  /** Sanitized Eigna machine identifier. */
+  machine_id: string;
+  /** Active VRAM used by the loaded model in gigabytes, when known. */
+  vram_used_gb?: number;
+  /** Total GPU VRAM capacity in gigabytes, when known. */
+  vram_total_gb?: number;
+  /** Normalized weight precision label (FP32, BF16, FP16, FP8, INT8, FP4, INT4, Sub-Quant). */
+  precision: string;
+  /** Effective bits per weight. */
+  bits_per_weight: number;
+  /** Canonical quantization slug (fp32, bf16, fp16, fp8, int8, fp4, int4, sub-quant). */
+  quantization: string;
+}
+
 /** Public model summary entry returned by GET /v1/models. */
 export interface ModelSummary {
   /** Public Eigna model identifier. */
@@ -2272,6 +2290,8 @@ export interface ModelSummary {
   can_share?: boolean;
   /** Dynamic model capability flags. */
   capabilities?: ModelCapabilities;
+  /** Provider-sanitized GPU, machine ID, VRAM usage, and precision telemetry. */
+  hardware?: ModelHardwareTelemetry;
 }
 
 /** Commercial-safe open-weight base model option available during authenticated onboarding. */
@@ -3605,6 +3625,7 @@ export const OPENAPI_SCHEMA_NAMES = [
   "ListVaultRecordsResponse",
   "McpJsonRpcError",
   "ModelCapabilities",
+  "ModelHardwareTelemetry",
   "ModelSummary",
   "OnboardingBaseModel",
   "PairCloudVmChannelRequest",

@@ -4512,6 +4512,40 @@ class ModelCapabilities:
         return cls(**kwargs)
 
 @dataclass
+class ModelHardwareTelemetry:
+    gpu_name: str
+    machine_id: str
+    precision: str
+    bits_per_weight: float
+    quantization: str
+    vram_used_gb: float | None = None
+    vram_total_gb: float | None = None
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _model_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ModelHardwareTelemetry:
+        kwargs: dict[str, Any] = {}
+        if 'gpu_name' in data:
+            kwargs['gpu_name'] = data['gpu_name']
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'precision' in data:
+            kwargs['precision'] = data['precision']
+        if 'bits_per_weight' in data:
+            kwargs['bits_per_weight'] = data['bits_per_weight']
+        if 'quantization' in data:
+            kwargs['quantization'] = data['quantization']
+        if 'vram_used_gb' in data:
+            kwargs['vram_used_gb'] = data['vram_used_gb']
+        if 'vram_total_gb' in data:
+            kwargs['vram_total_gb'] = data['vram_total_gb']
+        return cls(**kwargs)
+
+@dataclass
 class ModelSummary:
     id: str
     object: str
@@ -4526,6 +4560,7 @@ class ModelSummary:
     version: str | None = None
     can_share: bool | None = None
     capabilities: Any | None = None
+    hardware: Any | None = None
 
     _WIRE_MAP = {}
 
@@ -4561,6 +4596,8 @@ class ModelSummary:
             kwargs['can_share'] = data['can_share']
         if 'capabilities' in data:
             kwargs['capabilities'] = data['capabilities']
+        if 'hardware' in data:
+            kwargs['hardware'] = data['hardware']
         return cls(**kwargs)
 
 @dataclass
@@ -7013,6 +7050,7 @@ OPENAPI_SCHEMA_NAMES: tuple[str, ...] = (
     'ListVaultRecordsResponse',
     'McpJsonRpcError',
     'ModelCapabilities',
+    'ModelHardwareTelemetry',
     'ModelSummary',
     'OnboardingBaseModel',
     'PairCloudVmChannelRequest',

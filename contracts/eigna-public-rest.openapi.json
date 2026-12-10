@@ -12824,6 +12824,48 @@
         ],
         "description": "Supported capability flags for a public model record."
       },
+      "ModelHardwareTelemetry": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "gpu_name": {
+            "type": "string",
+            "description": "Sanitized GPU product name (never a cloud provider or data center name)."
+          },
+          "machine_id": {
+            "type": "string",
+            "description": "Sanitized Eigna machine identifier."
+          },
+          "vram_used_gb": {
+            "type": "number",
+            "description": "Active VRAM used by the loaded model in gigabytes, when known."
+          },
+          "vram_total_gb": {
+            "type": "number",
+            "description": "Total GPU VRAM capacity in gigabytes, when known."
+          },
+          "precision": {
+            "type": "string",
+            "description": "Normalized weight precision label (FP32, BF16, FP16, FP8, INT8, FP4, INT4, Sub-Quant)."
+          },
+          "bits_per_weight": {
+            "type": "number",
+            "description": "Effective bits per weight."
+          },
+          "quantization": {
+            "type": "string",
+            "description": "Canonical quantization slug (fp32, bf16, fp16, fp8, int8, fp4, int4, sub-quant)."
+          }
+        },
+        "required": [
+          "gpu_name",
+          "machine_id",
+          "precision",
+          "bits_per_weight",
+          "quantization"
+        ],
+        "description": "Provider-sanitized hardware and quantization telemetry for a public model record."
+      },
       "ModelSummary": {
         "type": "object",
         "additionalProperties": false,
@@ -12888,6 +12930,14 @@
               }
             ],
             "description": "Dynamic model capability flags."
+          },
+          "hardware": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ModelHardwareTelemetry"
+              }
+            ],
+            "description": "Provider-sanitized GPU, machine ID, VRAM usage, and precision telemetry."
           }
         },
         "required": [

@@ -243,6 +243,8 @@ message ModelSummary {
   optional bool can_share = 12 [json_name = "can_share"];
   // Dynamic model capability flags.
   optional ModelCapabilities capabilities = 13 [json_name = "capabilities"];
+  // Provider-sanitized GPU, machine ID, VRAM usage, and precision telemetry.
+  optional ModelHardwareTelemetry hardware = 14 [json_name = "hardware"];
 }
 
 // Request for GET /v1/models.

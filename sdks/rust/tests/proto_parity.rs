@@ -744,3 +744,39 @@ fn parity_create_cloud_vm_request_parent_bot_id() {
         legacy_req
     );
 }
+
+#[test]
+fn parity_model_summary_hardware_telemetry() {
+    let summary = proto::ModelSummary {
+        id: "eigna-edel-mm-ncm-v1".into(),
+        object: "model".into(),
+        created: 0,
+        owned_by: "eigna-recursive".into(),
+        readiness: Some("ready".into()),
+        hardware: MessageField::some(proto::ModelHardwareTelemetry {
+            gpu_name: "NVIDIA GB10 (DGX Spark)".into(),
+            machine_id: "eigna-node-spark-01".into(),
+            vram_used_gb: Some(15.3),
+            vram_total_gb: Some(128.0),
+            precision: "BF16".into(),
+            bits_per_weight: 16.0,
+            quantization: "bf16".into(),
+            ..Default::default()
+        }),
+        ..Default::default()
+    };
+    let wire = roundtrip_binary_and_json(&summary);
+    let summary_view = view::ModelSummaryView::decode_view(&wire).expect("model summary view");
+    assert_borrowed_from_wire(summary_view.id, &wire, "model.id");
+    assert_eq!(summary_view.hardware.gpu_name, "NVIDIA GB10 (DGX Spark)");
+    assert_eq!(summary_view.hardware.machine_id, "eigna-node-spark-01");
+    assert_eq!(summary_view.hardware.vram_used_gb, Some(15.3));
+    assert_eq!(summary_view.hardware.vram_total_gb, Some(128.0));
+    assert_eq!(summary_view.hardware.precision, "BF16");
+    assert_eq!(summary_view.hardware.bits_per_weight, 16.0);
+    assert_eq!(summary_view.hardware.quantization, "bf16");
+    assert_eq!(
+        summary_view.to_owned_message().expect("to_owned_message"),
+        summary
+    );
+}

@@ -52,9 +52,9 @@ function channelToCamel(channel: string): string {
 }
 
 describe("100% OpenAPI and AsyncAPI contract coverage (TypeScript SDK)", () => {
-  test("covers all 255 schemas and mock-invokes all 83 REST operations", async () => {
+  test("covers all 256 schemas and mock-invokes all 83 REST operations", async () => {
     const specSchemas = Object.keys(OPENAPI_SPEC.components.schemas).sort();
-    assert.equal(specSchemas.length, 255);
+    assert.equal(specSchemas.length, 256);
     assert.deepEqual([...OPENAPI_SCHEMA_NAMES], specSchemas);
 
     const specOps: Array<{

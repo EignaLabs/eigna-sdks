@@ -3517,6 +3517,40 @@ class ModelCapabilities:
         return cls(**kwargs)
 
 @dataclass
+class ModelHardwareTelemetry:
+    gpu_name: str = ""
+    machine_id: str = ""
+    vram_used_gb: float | None = None
+    vram_total_gb: float | None = None
+    precision: str = ""
+    bits_per_weight: float = 0.0
+    quantization: str = ""
+
+    _WIRE_MAP = {}
+
+    def to_dict(self) -> dict[str, Any]:
+        return _proto_to_dict(self, self._WIRE_MAP)
+
+    @classmethod
+    def from_dict(cls, data: dict[str, Any]) -> ModelHardwareTelemetry:
+        kwargs: dict[str, Any] = {}
+        if 'gpu_name' in data:
+            kwargs['gpu_name'] = data['gpu_name']
+        if 'machine_id' in data:
+            kwargs['machine_id'] = data['machine_id']
+        if 'vram_used_gb' in data:
+            kwargs['vram_used_gb'] = data['vram_used_gb']
+        if 'vram_total_gb' in data:
+            kwargs['vram_total_gb'] = data['vram_total_gb']
+        if 'precision' in data:
+            kwargs['precision'] = data['precision']
+        if 'bits_per_weight' in data:
+            kwargs['bits_per_weight'] = data['bits_per_weight']
+        if 'quantization' in data:
+            kwargs['quantization'] = data['quantization']
+        return cls(**kwargs)
+
+@dataclass
 class CapabilityModelSummary:
     id: str = ""
     name: str = ""
@@ -4735,6 +4769,7 @@ class ModelSummary:
     version: str | None = None
     can_share: bool | None = None
     capabilities: ModelCapabilities | None = None
+    hardware: ModelHardwareTelemetry | None = None
 
     _WIRE_MAP = {}
 
@@ -4770,6 +4805,8 @@ class ModelSummary:
             kwargs['can_share'] = data['can_share']
         if 'capabilities' in data:
             kwargs['capabilities'] = data['capabilities']
+        if 'hardware' in data:
+            kwargs['hardware'] = data['hardware']
         return cls(**kwargs)
 
 @dataclass
@@ -7267,6 +7304,7 @@ PROTO_MESSAGE_NAMES: tuple[str, ...] = (
     'CapabilityEntry',
     'ExpertSummary',
     'ModelCapabilities',
+    'ModelHardwareTelemetry',
     'CapabilityModelSummary',
     'GetCapabilitiesRequest',
     'GetCapabilitiesResponse',

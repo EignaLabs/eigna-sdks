@@ -163,6 +163,49 @@ class TestEignaSdk(unittest.TestCase):
         self.assertIsNone(legacy_proto.parent_bot_id)
         self.assertNotIn("parent_bot_id", legacy_proto.to_dict())
 
+    def test_model_summary_preserves_optional_hardware_telemetry(self) -> None:
+        hw_payload = {
+            "gpu_name": "NVIDIA GB10 (DGX Spark)",
+            "machine_id": "eigna-node-spark-01",
+            "vram_used_gb": 15.3,
+            "vram_total_gb": 128.0,
+            "precision": "BF16",
+            "bits_per_weight": 16.0,
+            "quantization": "bf16",
+        }
+        rest_summary = rest_models.ModelSummary.from_dict(
+            {
+                "id": "eigna-edel-mm-ncm-v1",
+                "object": "model",
+                "created": 0,
+                "owned_by": "eigna-recursive",
+                "hardware": hw_payload,
+            }
+        )
+        assert rest_summary.hardware is not None
+        rest_hw = rest_models.ModelHardwareTelemetry.from_dict(rest_summary.hardware)
+        self.assertEqual(rest_hw.gpu_name, "NVIDIA GB10 (DGX Spark)")
+        self.assertEqual(rest_hw.machine_id, "eigna-node-spark-01")
+        self.assertEqual(rest_hw.vram_used_gb, 15.3)
+        self.assertEqual(rest_hw.vram_total_gb, 128.0)
+        self.assertEqual(rest_hw.precision, "BF16")
+        self.assertEqual(rest_hw.bits_per_weight, 16.0)
+        self.assertEqual(rest_hw.quantization, "bf16")
+
+        proto_summary = proto_models.ModelSummary.from_dict(
+            {
+                "id": "eigna-edel-mm-ncm-v1",
+                "object": "model",
+                "created": 0,
+                "owned_by": "eigna-recursive",
+                "hardware": hw_payload,
+            }
+        )
+        assert proto_summary.hardware is not None
+        proto_hw = proto_models.ModelHardwareTelemetry.from_dict(proto_summary.hardware)
+        self.assertEqual(proto_hw.precision, "BF16")
+        self.assertEqual(proto_summary.to_dict()["hardware"]["machine_id"], "eigna-node-spark-01")
+
 
 if __name__ == "__main__":
     unittest.main()

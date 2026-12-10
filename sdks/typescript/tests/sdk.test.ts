@@ -199,6 +199,49 @@ describe("EignaClient core behavior", () => {
     assert.equal(sentBodies[1].bot_id, "subbot-audit-1");
     assert.equal(sentBodies[1].parent_bot_id, "cw-general");
   });
+
+  test("listModels preserves optional ModelHardwareTelemetry on ModelSummary", async () => {
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          object: "list",
+          data: [
+            {
+              id: "eigna-edel-mm-ncm-v1",
+              object: "model",
+              created: 0,
+              owned_by: "eigna-recursive",
+              readiness: "ready",
+              hardware: {
+                gpu_name: "NVIDIA GB10 (DGX Spark)",
+                machine_id: "eigna-node-spark-01",
+                vram_used_gb: 15.3,
+                vram_total_gb: 128.0,
+                precision: "BF16",
+                bits_per_weight: 16.0,
+                quantization: "bf16",
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "content-type": "application/json" } },
+      );
+
+    const client = new EignaClient({
+      baseUrl: "https://api.eigna.ai",
+      apiKey: "eigna_test_key",
+      fetchImpl: mockFetch,
+    });
+
+    const resp = await client.operations.listModels();
+    assert.equal(resp.data?.[0]?.hardware?.gpu_name, "NVIDIA GB10 (DGX Spark)");
+    assert.equal(resp.data?.[0]?.hardware?.machine_id, "eigna-node-spark-01");
+    assert.equal(resp.data?.[0]?.hardware?.vram_used_gb, 15.3);
+    assert.equal(resp.data?.[0]?.hardware?.vram_total_gb, 128.0);
+    assert.equal(resp.data?.[0]?.hardware?.precision, "BF16");
+    assert.equal(resp.data?.[0]?.hardware?.bits_per_weight, 16.0);
+    assert.equal(resp.data?.[0]?.hardware?.quantization, "bf16");
+  });
 });
 
 describe("EignaRealtimeClient", () => {

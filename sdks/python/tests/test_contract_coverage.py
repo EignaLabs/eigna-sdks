@@ -39,7 +39,7 @@ class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
             )
         )
         spec_schemas = tuple(sorted(openapi["components"]["schemas"].keys()))
-        self.assertEqual(len(spec_schemas), 255)
+        self.assertEqual(len(spec_schemas), 256)
         self.assertEqual(rest_models.OPENAPI_SCHEMA_NAMES, spec_schemas)
 
         proto_files = sorted(
