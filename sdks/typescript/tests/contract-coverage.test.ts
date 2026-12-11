@@ -293,3 +293,11 @@ describe("100% OpenAPI and AsyncAPI contract coverage (TypeScript SDK)", () => {
     rt.close();
   });
 });
+
+test("recorded learning status", () => {
+  const status: import("../src/index.js").GetAutoLearningStatusResponse = JSON.parse(
+    readFileSync(resolve(findContractsDir(), "../sdks/fixtures/auto_learning_status.json"), "utf8"),
+  );
+  assert.equal(status.private_only_count, 5);
+  assert.equal(status.current_version, "v1");
+});

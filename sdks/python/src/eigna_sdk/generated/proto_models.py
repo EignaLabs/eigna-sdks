@@ -3139,6 +3139,13 @@ class GetAutoLearningStatusResponse:
     training_mode: str = ""
     full_weights_only: bool = False
     latest_cycle: AutoLearningCycle | None = None
+    current_version: str = ""
+    observations_since_last_version: int = 0
+    next_version_threshold: int = 0
+    latest_batch_at: str | None = None
+    auto_learning_enabled: bool = False
+    shareable_count: int = 0
+    private_only_count: int = 0
 
     _WIRE_MAP = {}
 
@@ -3166,6 +3173,20 @@ class GetAutoLearningStatusResponse:
             kwargs['full_weights_only'] = data['full_weights_only']
         if 'latest_cycle' in data:
             kwargs['latest_cycle'] = data['latest_cycle']
+        if 'current_version' in data:
+            kwargs['current_version'] = data['current_version']
+        if 'observations_since_last_version' in data:
+            kwargs['observations_since_last_version'] = data['observations_since_last_version']
+        if 'next_version_threshold' in data:
+            kwargs['next_version_threshold'] = data['next_version_threshold']
+        if 'latest_batch_at' in data:
+            kwargs['latest_batch_at'] = data['latest_batch_at']
+        if 'auto_learning_enabled' in data:
+            kwargs['auto_learning_enabled'] = data['auto_learning_enabled']
+        if 'shareable_count' in data:
+            kwargs['shareable_count'] = data['shareable_count']
+        if 'private_only_count' in data:
+            kwargs['private_only_count'] = data['private_only_count']
         return cls(**kwargs)
 
 @dataclass

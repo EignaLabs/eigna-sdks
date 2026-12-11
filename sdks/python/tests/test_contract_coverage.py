@@ -32,6 +32,12 @@ def _to_snake(name: str) -> str:
 
 
 class TestContractCoverage(unittest.IsolatedAsyncioTestCase):
+    def test_recorded_learning_status(self):
+        record = CONTRACTS_DIR.parent / "sdks/fixtures/auto_learning_status.json"
+        status = rest_models.GetAutoLearningStatusResponse.from_dict(json.loads(record.read_text()))
+        self.assertEqual(status.private_only_count, 5)
+        self.assertEqual(status.current_version, "v1")
+
     def test_covers_all_255_schemas_and_17_proto_files(self) -> None:
         openapi = json.loads(
             (CONTRACTS_DIR / "eigna-public-rest.openapi.json").read_text(

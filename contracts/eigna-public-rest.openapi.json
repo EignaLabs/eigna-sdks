@@ -10574,6 +10574,38 @@
               }
             ],
             "description": "Latest recorded cycle for this model when present."
+          },
+          "current_version": {
+            "type": "string",
+            "description": "Last promoted version, defaulting to the initial version."
+          },
+          "observations_since_last_version": {
+            "type": "integer",
+            "format": "int64",
+            "description": "All observations since promotion, including those awaiting feedback."
+          },
+          "next_version_threshold": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Accepted observations required to evaluate a candidate."
+          },
+          "latest_batch_at": {
+            "type": "string",
+            "description": "Most recent observation batch timestamp in UTC, absent before first ingest."
+          },
+          "auto_learning_enabled": {
+            "type": "boolean",
+            "description": "Collection enabled for this organization and model."
+          },
+          "shareable_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Shareable observations since promotion."
+          },
+          "private_only_count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Private observations since promotion."
           }
         },
         "required": [
@@ -10584,7 +10616,13 @@
           "min_observations_required",
           "ready_for_training",
           "training_mode",
-          "full_weights_only"
+          "full_weights_only",
+          "current_version",
+          "observations_since_last_version",
+          "next_version_threshold",
+          "auto_learning_enabled",
+          "shareable_count",
+          "private_only_count"
         ],
         "description": "Response body for GET /v1/auto-learning/status."
       },

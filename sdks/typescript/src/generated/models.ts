@@ -1356,6 +1356,20 @@ export interface GetAutoLearningStatusResponse {
   full_weights_only: boolean;
   /** Latest recorded cycle for this model when present. */
   latest_cycle?: AutoLearningCycle;
+  /** Last promoted version, defaulting to the initial version. */
+  current_version: string;
+  /** All observations since promotion, including those awaiting feedback. */
+  observations_since_last_version: number;
+  /** Accepted observations required to evaluate a candidate. */
+  next_version_threshold: number;
+  /** Most recent observation batch timestamp in UTC, absent before first ingest. */
+  latest_batch_at?: string;
+  /** Collection enabled for this organization and model. */
+  auto_learning_enabled: boolean;
+  /** Shareable observations since promotion. */
+  shareable_count: number;
+  /** Private observations since promotion. */
+  private_only_count: number;
 }
 
 /** Request for GET /v1/settings/theme. */

@@ -785,3 +785,12 @@ fn parity_model_summary_hardware_telemetry() {
         summary
     );
 }
+
+#[test]
+fn recorded_learning_status() {
+    let status: proto::GetAutoLearningStatusResponse =
+        serde_json::from_str(include_str!("../../fixtures/auto_learning_status.json")).unwrap();
+    assert_eq!(status.private_only_count, 5);
+    assert_eq!(status.current_version, "v1");
+    roundtrip_binary_and_json(&status);
+}
