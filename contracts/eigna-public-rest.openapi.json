@@ -12938,6 +12938,13 @@
               }
             ],
             "description": "Provider-sanitized GPU, machine ID, VRAM usage, and precision telemetry."
+          },
+          "base_models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Starting open-weight base models for authenticated client views (omitted when empty)."
           }
         },
         "required": [

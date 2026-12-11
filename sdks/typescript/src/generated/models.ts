@@ -2292,6 +2292,8 @@ export interface ModelSummary {
   capabilities?: ModelCapabilities;
   /** Provider-sanitized GPU, machine ID, VRAM usage, and precision telemetry. */
   hardware?: ModelHardwareTelemetry;
+  /** Starting open-weight base models for authenticated client views (omitted when empty). */
+  base_models?: string[];
 }
 
 /** Commercial-safe open-weight base model option available during authenticated onboarding. */

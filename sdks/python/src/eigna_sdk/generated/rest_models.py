@@ -4561,6 +4561,7 @@ class ModelSummary:
     can_share: bool | None = None
     capabilities: Any | None = None
     hardware: Any | None = None
+    base_models: list[str] | None = None
 
     _WIRE_MAP = {}
 
@@ -4598,6 +4599,8 @@ class ModelSummary:
             kwargs['capabilities'] = data['capabilities']
         if 'hardware' in data:
             kwargs['hardware'] = data['hardware']
+        if 'base_models' in data:
+            kwargs['base_models'] = data['base_models']
         return cls(**kwargs)
 
 @dataclass

@@ -221,6 +221,7 @@ describe("EignaClient core behavior", () => {
                 bits_per_weight: 16.0,
                 quantization: "bf16",
               },
+              base_models: ["Gemma-4-E4B", "TimesFM-2.5"],
             },
           ],
         }),
@@ -241,6 +242,7 @@ describe("EignaClient core behavior", () => {
     assert.equal(resp.data?.[0]?.hardware?.precision, "BF16");
     assert.equal(resp.data?.[0]?.hardware?.bits_per_weight, 16.0);
     assert.equal(resp.data?.[0]?.hardware?.quantization, "bf16");
+    assert.deepEqual(resp.data?.[0]?.base_models, ["Gemma-4-E4B", "TimesFM-2.5"]);
   });
 });
 

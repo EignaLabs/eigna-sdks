@@ -180,6 +180,7 @@ class TestEignaSdk(unittest.TestCase):
                 "created": 0,
                 "owned_by": "eigna-recursive",
                 "hardware": hw_payload,
+                "base_models": ["Gemma-4-E4B", "TimesFM-2.5"],
             }
         )
         assert rest_summary.hardware is not None
@@ -191,6 +192,7 @@ class TestEignaSdk(unittest.TestCase):
         self.assertEqual(rest_hw.precision, "BF16")
         self.assertEqual(rest_hw.bits_per_weight, 16.0)
         self.assertEqual(rest_hw.quantization, "bf16")
+        self.assertEqual(rest_summary.base_models, ["Gemma-4-E4B", "TimesFM-2.5"])
 
         proto_summary = proto_models.ModelSummary.from_dict(
             {
@@ -199,12 +201,18 @@ class TestEignaSdk(unittest.TestCase):
                 "created": 0,
                 "owned_by": "eigna-recursive",
                 "hardware": hw_payload,
+                "base_models": ["Gemma-4-E4B", "TimesFM-2.5"],
             }
         )
         assert proto_summary.hardware is not None
         proto_hw = proto_models.ModelHardwareTelemetry.from_dict(proto_summary.hardware)
         self.assertEqual(proto_hw.precision, "BF16")
         self.assertEqual(proto_summary.to_dict()["hardware"]["machine_id"], "eigna-node-spark-01")
+        self.assertEqual(proto_summary.base_models, ["Gemma-4-E4B", "TimesFM-2.5"])
+        self.assertEqual(
+            proto_summary.to_dict()["base_models"],
+            ["Gemma-4-E4B", "TimesFM-2.5"],
+        )
 
 
 if __name__ == "__main__":

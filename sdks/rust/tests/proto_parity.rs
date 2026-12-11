@@ -763,6 +763,7 @@ fn parity_model_summary_hardware_telemetry() {
             quantization: "bf16".into(),
             ..Default::default()
         }),
+        base_models: vec!["Gemma-4-E4B".into(), "TimesFM-2.5".into()],
         ..Default::default()
     };
     let wire = roundtrip_binary_and_json(&summary);
@@ -775,6 +776,10 @@ fn parity_model_summary_hardware_telemetry() {
     assert_eq!(summary_view.hardware.precision, "BF16");
     assert_eq!(summary_view.hardware.bits_per_weight, 16.0);
     assert_eq!(summary_view.hardware.quantization, "bf16");
+    assert_eq!(
+        summary_view.base_models.iter().copied().collect::<Vec<_>>(),
+        vec!["Gemma-4-E4B", "TimesFM-2.5"]
+    );
     assert_eq!(
         summary_view.to_owned_message().expect("to_owned_message"),
         summary
